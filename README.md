@@ -15,7 +15,7 @@ I'm a junior Python backend developer and a fourth-year Computer Science student
 | Project | What it is | Links |
 | :-- | :-- | :-- |
 | **Undercut** | Formula 1 stats since 1950, race analysis and replay, and a podium prediction game. Django modular monolith with a PostgreSQL transactional outbox, Next.js frontend, self-hosted. | [Try it live](https://undercut.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/undercut) |
-| **pytest-queryguard** | pytest plugin that fails a test when it sends N+1 queries (a lazy load or the same statement once per row) and points to the line and the fix. SQLAlchemy 2 (sync, async, FastAPI, Flask, Litestar), Django experimental, query budgets, a missing-index check for PostgreSQL. Stable 1.0.0 since November 2026, 20 releases, 270 merged pull requests, external contributors. | [Source](https://github.com/MaciejZiel/pytest-queryguard) · [PyPI](https://pypi.org/project/pytest-queryguard/) · [Docs](https://maciejziel.github.io/pytest-queryguard/) |
+| **pytest-queryguard** | pytest plugin that fails a test when it sends N+1 queries (a lazy load or the same statement once per row) and points to the line and the fix. SQLAlchemy 2 (sync, async, FastAPI, Flask, Litestar) and Django, query and route budgets, a missing-index check (PostgreSQL, SQLite, MySQL), a per-request mode for running apps, a VS Code extension and a GitHub Action. Stable since 1.0.0 (November 2026), 1.2.0 in release candidates, 24 releases, 311 merged pull requests. | [Source](https://github.com/MaciejZiel/pytest-queryguard) · [PyPI](https://pypi.org/project/pytest-queryguard/) · [Docs](https://maciejziel.github.io/pytest-queryguard/) |
 | **Contrail** | Self-hosted real-time flight tracker with a WebGL map, a photo per aircraft, the full track and the route ahead. | [Try it live](https://contrail.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/contrail) |
 | **Reroute** | Live Warsaw transit map with delays, plus a LightGBM model that predicts arrival delays (about 9% lower error than a persistence baseline on held-out data). | [Try it live](https://reroute.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/Reroute) |
 | **clip_to_text** | Local video-to-text transcription with queued jobs, live progress and SRT export. | [Source](https://github.com/MaciejZiel/clip_to_text) |
@@ -31,13 +31,16 @@ Work that came out of building and testing pytest-queryguard.
 
 Merged:
 
+- [SQLAdmin #1173](https://github.com/smithyhq/sqladmin/pull/1173): eager-loads relationships on dotted list columns, fixing a per-row lazy load (N+1) on the list page and in exports, found by running pytest-queryguard on SQLAdmin's test suite.
 - [litestar-org/awesome-litestar #23](https://github.com/litestar-org/awesome-litestar/pull/23): added pytest-queryguard to Developer Tools.
 - [cleder/awesome-python-testing #135](https://github.com/cleder/awesome-python-testing/pull/135): added pytest-queryguard to the Tools list.
 - [sqlalchemy-utils #838](https://github.com/kvesteri/sqlalchemy-utils/pull/838): fixed the Read the Docs build so autodoc can import the package.
 
 Open:
 
-- [SQLAdmin #1173](https://github.com/smithyhq/sqladmin/pull/1173): eager-load relationships on dotted list columns; fixes a per-row lazy load (N+1) on the list page and in exports, found by running pytest-queryguard on SQLAdmin's test suite.
+- [Mealie #9173](https://github.com/mealie-recipes/mealie/pull/9173): reload the rows created by `create_many` in one query instead of one per row.
+- [Baby Buddy #1207](https://github.com/babybuddy/babybuddy/pull/1207): load the child and tags of list entries with the page instead of per row.
+- [conda-forge staged-recipes #35938](https://github.com/conda-forge/staged-recipes/pull/35938): a conda-forge package for pytest-queryguard.
 - [pytest #15164](https://github.com/pytest-dev/pytest/pull/15164): make `Pytester.syspathinsert()` affect subprocesses.
 - [pytest-xdist #1397](https://github.com/pytest-dev/pytest-xdist/issues/1397): reported the `is_xdist_controller()` problem and proposed the fix; the maintainer's [PR #1398](https://github.com/pytest-dev/pytest-xdist/pull/1398) follows it.
 - [openFEC #6782](https://github.com/fecgov/openFEC/issues/6782): showed that the project's test-time nplusone check reports nothing on SQLAlchemy 2.0.
