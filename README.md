@@ -40,6 +40,8 @@ Open:
 
 - [Mealie #9173](https://github.com/mealie-recipes/mealie/pull/9173): reload the rows created by `create_many` in one query instead of one per row.
 - [Baby Buddy #1207](https://github.com/babybuddy/babybuddy/pull/1207): load the child and tags of list entries with the page instead of per row.
+- [SQLAdmin #1182](https://github.com/smithyhq/sqladmin/pull/1182), [#1183](https://github.com/smithyhq/sqladmin/pull/1183): stop running sync-session queries on the event loop (filter lookups, RBAC edits).
+- [starlette-admin #970](https://github.com/jowilf/starlette-admin/pull/970), [#971](https://github.com/jowilf/starlette-admin/pull/971): savepoint release off the event loop; read the primary key before commit so async create/edit don't fail with `MissingGreenlet`.
 - [conda-forge staged-recipes #35938](https://github.com/conda-forge/staged-recipes/pull/35938): a conda-forge package for pytest-queryguard.
 - [pytest #15164](https://github.com/pytest-dev/pytest/pull/15164): make `Pytester.syspathinsert()` affect subprocesses.
 - [pytest-xdist #1397](https://github.com/pytest-dev/pytest-xdist/issues/1397): reported the `is_xdist_controller()` problem and proposed the fix; the maintainer's [PR #1398](https://github.com/pytest-dev/pytest-xdist/pull/1398) follows it.
