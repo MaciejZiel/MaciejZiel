@@ -42,6 +42,7 @@ Open:
 - [Baby Buddy #1207](https://github.com/babybuddy/babybuddy/pull/1207): load the child and tags of list entries with the page instead of per row.
 - [MLflow #28458](https://github.com/mlflow/mlflow/pull/28458): N+1 fix in the tracking store (`batch_get_trace_infos`: queries per trace → a constant number).
 - [django-guardian #1080](https://github.com/django-guardian/django-guardian/pull/1080): orphan permission cleanup looked up each object on its own (200 permissions: 202 → 3 queries).
+- [wger #2630](https://github.com/wger-project/wger/pull/2630): ingredient overview loaded each image on its own (20 rows: 22 → 2 queries).
 - [SQLAdmin #1182](https://github.com/smithyhq/sqladmin/pull/1182), [#1183](https://github.com/smithyhq/sqladmin/pull/1183): stop running sync-session queries on the event loop (filter lookups, RBAC edits).
 - [starlette-admin #970](https://github.com/jowilf/starlette-admin/pull/970), [#971](https://github.com/jowilf/starlette-admin/pull/971): savepoint release off the event loop; read the primary key before commit so async create/edit don't fail with `MissingGreenlet`.
 - [conda-forge staged-recipes #35938](https://github.com/conda-forge/staged-recipes/pull/35938): a conda-forge package for pytest-queryguard.
