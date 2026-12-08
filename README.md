@@ -41,6 +41,7 @@ Open:
 - [Mealie #9173](https://github.com/mealie-recipes/mealie/pull/9173): reload the rows created by `create_many` in one query instead of one per row.
 - [Baby Buddy #1207](https://github.com/babybuddy/babybuddy/pull/1207): load the child and tags of list entries with the page instead of per row.
 - [MLflow #28458](https://github.com/mlflow/mlflow/pull/28458): N+1 fix in the tracking store (`batch_get_trace_infos`: queries per trace → a constant number).
+- [pretix #6856](https://github.com/pretix/pretix/pull/6856): organizer-level order and invoice lists in the API ran one event query per row (50 orders: 367 → 25 queries).
 - [django-guardian #1080](https://github.com/django-guardian/django-guardian/pull/1080): orphan permission cleanup looked up each object on its own (200 permissions: 202 → 3 queries).
 - [wger #2630](https://github.com/wger-project/wger/pull/2630): ingredient overview loaded each image on its own (20 rows: 22 → 2 queries).
 - [SQLAdmin #1182](https://github.com/smithyhq/sqladmin/pull/1182), [#1183](https://github.com/smithyhq/sqladmin/pull/1183): stop running sync-session queries on the event loop (filter lookups, RBAC edits).
