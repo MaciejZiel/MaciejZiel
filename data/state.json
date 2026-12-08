@@ -1,0 +1,38 @@
+{
+  "discovered": {
+    "mlflow/mlflow#28459": {
+      "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
+    }
+  },
+  "live": {
+    "contrail": true,
+    "gravity": true,
+    "reroute": true,
+    "undercut": true
+  },
+  "prs": {
+    "babybuddy/babybuddy#1207": "open",
+    "cleder/awesome-python-testing#135": "merged",
+    "conda-forge/staged-recipes#35938": "open",
+    "dahlia/awesome-sqlalchemy#85": "open",
+    "django-guardian/django-guardian#1080": "open",
+    "jowilf/starlette-admin#970": "open",
+    "jowilf/starlette-admin#971": "open",
+    "kvesteri/sqlalchemy-utils#838": "merged",
+    "litestar-org/awesome-litestar#23": "merged",
+    "mealie-recipes/mealie#9173": "open",
+    "mjhea0/awesome-flask#59": "open",
+    "mlflow/mlflow#28458": "open",
+    "mlflow/mlflow#28459": "closed",
+    "pretix/pretix#6856": "open",
+    "pytest-dev/pytest#15164": "open",
+    "smithyhq/sqladmin#1173": "merged",
+    "smithyhq/sqladmin#1182": "open",
+    "smithyhq/sqladmin#1183": "open",
+    "wger-project/wger#2630": "open"
+  },
+  "pypi": {
+    "latest": "1.1.0",
+    "releases": 25
+  }
+}

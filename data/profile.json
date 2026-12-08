@@ -1,0 +1,193 @@
+{
+  "name": "MACIEJ ZIELIŃSKI",
+  "first": "MACIEJ",
+  "last": "ZIELIŃSKI",
+  "city": "WARSAW",
+  "tagline": "PYTHON BACKEND · OPEN TO JUNIOR ROLES",
+  "lines": [
+    {
+      "id": "queryguard",
+      "code": "N+1",
+      "name": "PYTEST-QUERYGUARD",
+      "color": "#f2d76b",
+      "about": "PYTEST PLUGIN · CATCHES N+1 QUERIES",
+      "pypi": "pytest-queryguard"
+    },
+    {
+      "id": "undercut",
+      "code": "F1",
+      "name": "UNDERCUT",
+      "color": "#7be4b8",
+      "about": "F1 STATS SINCE 1950 · REPLAY · PREDICTIONS",
+      "live": "https://undercut.maciejzielinski.dev",
+      "shot": {
+        "repo": "MaciejZiel/undercut",
+        "path": "docs/img/home.png"
+      }
+    },
+    {
+      "id": "contrail",
+      "code": "747",
+      "name": "CONTRAIL",
+      "color": "#f07887",
+      "about": "REAL-TIME FLIGHT TRACKER · WEBGL MAP",
+      "live": "https://contrail.maciejzielinski.dev",
+      "shot": {
+        "repo": "MaciejZiel/contrail",
+        "path": "docs/screenshots/live-panel.webp"
+      }
+    },
+    {
+      "id": "reroute",
+      "code": "175",
+      "name": "REROUTE",
+      "color": "#82b1ff",
+      "about": "WARSAW TRANSIT · DELAY PREDICTION",
+      "live": "https://reroute.maciejzielinski.dev",
+      "shot": {
+        "repo": "MaciejZiel/Reroute",
+        "path": "docs/screenshots/line.png"
+      }
+    },
+    {
+      "id": "gravity",
+      "code": "SOL",
+      "name": "GRAVITY STUDIO",
+      "color": "#d4a5e0",
+      "about": "SOLAR SYSTEM · JPL ORBITS · THREE.JS",
+      "live": "https://gravity.maciejzielinski.dev",
+      "shot": {
+        "live": true
+      }
+    }
+  ],
+  "upstream": [
+    {
+      "repo": "smithyhq/sqladmin",
+      "number": 1173,
+      "project": "SQLADMIN",
+      "result": "LIST N+1",
+      "text": "eager-loads relationships on dotted list columns, fixing a per-row lazy load (N+1) on the list page and in exports"
+    },
+    {
+      "repo": "kvesteri/sqlalchemy-utils",
+      "number": 838,
+      "project": "SQLALCHEMY-UTILS",
+      "result": "DOCS BUILD",
+      "text": "fixed the Read the Docs build so autodoc can import the package"
+    },
+    {
+      "repo": "pretix/pretix",
+      "number": 6856,
+      "project": "PRETIX",
+      "result": "367→25 QUERIES",
+      "text": "organizer-level order and invoice lists in the API ran one event query per row (50 orders: 367 → 25 queries)"
+    },
+    {
+      "repo": "django-guardian/django-guardian",
+      "number": 1080,
+      "project": "DJANGO-GUARDIAN",
+      "result": "202→3 QUERIES",
+      "text": "orphan permission cleanup looked up each object on its own (200 permissions: 202 → 3 queries)"
+    },
+    {
+      "repo": "wger-project/wger",
+      "number": 2630,
+      "project": "WGER",
+      "result": "22→2 QUERIES",
+      "text": "ingredient overview loaded each image on its own (20 rows: 22 → 2 queries)"
+    },
+    {
+      "repo": "mlflow/mlflow",
+      "number": 28458,
+      "project": "MLFLOW",
+      "result": "TRACE N+1",
+      "text": "N+1 fix in the tracking store (`batch_get_trace_infos`: queries per trace → a constant number)"
+    },
+    {
+      "repo": "mealie-recipes/mealie",
+      "number": 9173,
+      "project": "MEALIE",
+      "result": "BULK RELOAD",
+      "text": "reload the rows created by `create_many` in one query instead of one per row"
+    },
+    {
+      "repo": "babybuddy/babybuddy",
+      "number": 1207,
+      "project": "BABY BUDDY",
+      "result": "LIST N+1",
+      "text": "load the child and tags of list entries with the page instead of per row"
+    },
+    {
+      "repo": "smithyhq/sqladmin",
+      "number": 1182,
+      "project": "SQLADMIN",
+      "result": "ASYNC SAFETY",
+      "text": "run sync-session queries in a worker thread instead of on the event loop"
+    },
+    {
+      "repo": "smithyhq/sqladmin",
+      "number": 1183,
+      "project": "SQLADMIN",
+      "result": "ASYNC SAFETY",
+      "text": "load form relations before `on_model_change` for sync sessions"
+    },
+    {
+      "repo": "jowilf/starlette-admin",
+      "number": 970,
+      "project": "STARLETTE-ADMIN",
+      "result": "ASYNC SAFETY",
+      "text": "release the create/edit savepoint off the event loop for sync sessions"
+    },
+    {
+      "repo": "jowilf/starlette-admin",
+      "number": 971,
+      "project": "STARLETTE-ADMIN",
+      "result": "ASYNC COMMIT",
+      "text": "read the primary key before commit so async create/edit don't fail with `MissingGreenlet`"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 15164,
+      "project": "PYTEST",
+      "result": "PYTESTER PATH",
+      "text": "make `Pytester.syspathinsert()` affect subprocesses"
+    },
+    {
+      "repo": "conda-forge/staged-recipes",
+      "number": 35938,
+      "project": "CONDA-FORGE",
+      "result": "PACKAGE",
+      "text": "a conda-forge package for pytest-queryguard"
+    },
+    {
+      "repo": "litestar-org/awesome-litestar",
+      "number": 23,
+      "kind": "list",
+      "text": "added pytest-queryguard to Developer Tools"
+    },
+    {
+      "repo": "cleder/awesome-python-testing",
+      "number": 135,
+      "kind": "list",
+      "text": "added pytest-queryguard to the Tools list"
+    },
+    {
+      "repo": "dahlia/awesome-sqlalchemy",
+      "number": 85,
+      "kind": "list",
+      "text": "added pytest-queryguard to the Testing section"
+    },
+    {
+      "repo": "mjhea0/awesome-flask",
+      "number": 59,
+      "kind": "list",
+      "text": "added pytest-queryguard to Developer Tools > Testing"
+    }
+  ],
+  "exclude_owners": [
+    "MaciejZiel",
+    "Rinvo-AI",
+    "ASI-PJATK-PK"
+  ]
+}
