@@ -20,7 +20,7 @@ I'm a junior Python backend developer and a fourth-year Computer Science student
 
 <p align="center"><a href="https://github.com/MaciejZiel/pytest-queryguard"><img src="./assets/line-queryguard.svg" width="100%" alt="pytest-queryguard on the board: a test of pretix's organizer-level order list fails with an N+1, then passes after the fix with 25 queries for 50 orders instead of 367." /></a></p>
 
-**pytest-queryguard** fails a test when it sends N+1 queries (a lazy load or the same statement once per row) and points to the line and the fix. It covers SQLAlchemy 2 (sync, async, FastAPI, Flask, Litestar) and Django, with query and route budgets, a missing-index check for PostgreSQL, SQLite and MySQL, a VS Code extension and a GitHub Action. Stable since 1.0.0 (November 2026), with 311 merged pull requests. The run above is real: pretix's test suite, fixed upstream in [pretix#6856](https://github.com/pretix/pretix/pull/6856).
+**pytest-queryguard** fails a test when it sends N+1 queries and points to the line and the fix. SQLAlchemy 2 (sync and async) and Django, query budgets, a missing-index check, a VS Code extension and a GitHub Action. The run above is real: pretix's test suite, fixed upstream in [pretix#6856](https://github.com/pretix/pretix/pull/6856).
 [Source](https://github.com/MaciejZiel/pytest-queryguard) · [PyPI](https://pypi.org/project/pytest-queryguard/) · [Docs](https://maciejziel.github.io/pytest-queryguard/)
 
 <p align="center"><a href="https://undercut.maciejzielinski.dev"><img src="./assets/line-undercut.svg" width="100%" alt="Undercut: F1 stats since 1950, race replay and predictions. Screenshot of the race weekend page." /></a></p>
@@ -54,7 +54,8 @@ Also on GitHub: [clip_to_text](https://github.com/MaciejZiel/clip_to_text), loca
   </picture>
 </p>
 
-Most of these came out of running pytest-queryguard on other projects' test suites. The board and the list below refresh every day.
+<details>
+  <summary>All pull requests and issues, with links</summary>
 
 <!-- upstream:start -->
 **Merged**
@@ -82,8 +83,7 @@ Most of these came out of running pytest-queryguard on other projects' test suit
 - [awesome-flask #59](https://github.com/mjhea0/awesome-flask/pull/59): added pytest-queryguard to Developer Tools > Testing.
 <!-- upstream:end -->
 
-<details>
-  <summary>Issues, list entries and other notes</summary>
+**Issues, list entries and other notes**
 
 - [pytest-xdist #1397](https://github.com/pytest-dev/pytest-xdist/issues/1397): reported the `is_xdist_controller()` problem and proposed the fix, which the maintainer's [PR #1398](https://github.com/pytest-dev/pytest-xdist/pull/1398) follows.
 - [openFEC #6782](https://github.com/fecgov/openFEC/issues/6782): showed that the project's test-time nplusone check reports nothing on SQLAlchemy 2.0.

@@ -502,57 +502,80 @@ def alt_hero(state: dict) -> str:
 
 
 def banner(title: str, sub: str, name: str) -> None:
-    b = Board(840, 24)
+    b = Board(840, 16, pad=8)
     last = b.cols - 4
-    b.add(b.text(title, 4, 5, TEXT, scale=2))
-    b.add(b.text(sub, last, 10, LIME, align="right"))
+    b.add(b.text(title, 4, 1, TEXT, scale=2))
+    b.add(b.text(sub, last, 5, LIME, align="right"))
     (ASSETS / f"{name}.svg").write_text(b.svg(f"{title.title()}: {sub.lower()}"), encoding="utf-8")
 
 
-def card_header(b: Board, line: dict, state: dict) -> None:
-    last = b.cols - 4
-    status, color = status_of(line, state)
-    b.add(b.badge(line["code"], 4, 5, line["color"]))
-    b.add(b.text(line["name"], 32, 5, TEXT))
-    b.add(b.text(status, last, 5, color, align="right"))
-    if "live" in line:
-        b.lamp(last - width(status) - 4, 5, color)
-    b.add(b.text(line["about"], 32, 17, MUTED))
-    b.add(b.rule(28, 4, last))
+def wrap(text: str, cols: int) -> list[str]:
+    lines, cur = [], ""
+    for word in text.split():
+        trial = f"{cur} {word}".strip()
+        if width(trial) <= cols or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = word
+    return lines + [cur] if cur else lines
 
 
-def project_card(line: dict, state: dict) -> str:
-    b = Board(840, 33 + 172)
-    card_header(b, line, state)
+def project_card(line: dict, state: dict, flip: bool = False) -> str:
+    """Board on one side, the app's screenshot on the other."""
     shot = ASSETS / "shots" / f"{line['id']}.jpg"
-    if not shot.exists():
+    has_shot = shot.exists()
+    if not has_shot:
         print(f"{line['id']}: no screenshot yet; drawing the card without one", file=sys.stderr)
-        b.rows = 30
-        b.h = int(round(b.oy + b.rows * b.p + 8 + b.pad))
-        return b.svg(f"{line['name'].title()}: {line['about'].lower()}.")
+    b = Board(840, 92)
+    shot_cols = 144 if has_shot else 0
+    gap = 8 if has_shot else 0
+    if flip and has_shot:
+        tx, tend = 4 + shot_cols + gap, b.cols - 4
+        sx = 4
+    else:
+        tx, tend = 4, b.cols - 4 - shot_cols - gap
+        sx = b.cols - 4 - shot_cols
+    status, color = status_of(line, state)
+    b.add(b.badge(line["code"], tx, 4, line["color"]))
+    b.add(b.text(status, tend, 4, color, align="right"))
+    if "live" in line:
+        b.lamp(tend - width(status) - 4, 4, color)
+    b.add(b.text(fit(line["name"], tend - tx), tx, 19, TEXT))
+    row = 33
+    for part in line["about"].split(" · "):
+        for piece in wrap(part, tend - tx):
+            b.add(b.text(piece, tx, row, MUTED))
+            row += 10
+    alt = f"{line['name'].title()}: {line['about'].lower()}."
+    if not has_shot:
+        return b.svg(alt)
     data = base64.b64encode(shot.read_bytes()).decode()
-    x = b.ox + 4 * b.p
-    y = b.oy + 33 * b.p
-    w = (b.cols - 8) * b.p
+    x = b.ox + sx * b.p
+    w = shot_cols * b.p
     h = w * 10 / 16
-    b.rows = int((y + h - b.oy) / b.p) + 4
-    b.h = int(round(b.oy + b.rows * b.p + 8 + b.pad))
+    y = b.oy + (b.rows * b.p - h) / 2
     clip = b.uid("shot")
     b.defs.append(f'<clipPath id="{clip}"><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6"/></clipPath>')
-    img = (
+    b.over.append(
         f'<image href="data:image/jpeg;base64,{data}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
         f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip})"/>'
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="none" stroke="{line["color"]}" stroke-opacity=".55" stroke-width="1.5"/>'
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="none" '
+        f'stroke="{line["color"]}" stroke-opacity=".55" stroke-width="1.5"/>'
     )
-    b.over.append(img)  # outside the glow filter
-    return b.svg(f"{line['name'].title()}: {line['about'].lower()}. Screenshot of the app.")
+    return b.svg(alt + " Screenshot of the app.")
 
 
 def queryguard_card(line: dict, state: dict) -> str:
     """The pretix run that led to pretix#6856, played on the board."""
-    b = Board(840, 205)
-    card_header(b, line, state)
+    b = Board(840, 122)
     last = b.cols - 4
+    status, color = status_of(line, state)
+    b.add(b.badge(line["code"], 4, 4, line["color"]))
+    b.add(b.text(line["name"], 32, 4, TEXT))
+    b.add(b.text(status, last, 4, color, align="right"))
+    b.add(b.text(line["about"], 32, 15, MUTED))
+    b.add(b.rule(25, 4, last))
     b.css.append(
         ".fail{animation:fail 11s infinite}"
         "@keyframes fail{0%,46%{opacity:1}48%{opacity:.2}50%,100%{opacity:0}}"
@@ -561,46 +584,32 @@ def queryguard_card(line: dict, state: dict) -> str:
         ".bar{transform-box:fill-box;transform-origin:left center;animation:bar 11s infinite}"
         "@keyframes bar{0%{transform:scaleX(0)}16%,100%{transform:scaleX(1)}}"
     )
-    b.add(b.text("$ PYTEST TESTS/API/TEST_ORDERS.PY", 4, 36, MUTED))
+    b.add(b.text("$ PYTEST TESTS/API/TEST_ORDERS.PY", 4, 31, MUTED))
+    b.add(b.text("QUERIES FOR 2 · 5 · 10 · 50 ORDERS", 4, 72, MUTED))
     fail = [
-        b.text("FAILED  N+1 DETECTED", 4, 50, CORAL, scale=2),
-        b.text("ORDER.EVENT WAS LAZY-LOADED ONCE PER ORDER", 4, 72, TEXT),
-        b.text("FIRST AT PRETIX/API/SERIALIZERS/ORDER.PY:838", 4, 83, MUTED),
-        b.text("FIX: PREFETCH EVENT WITH THE ORGANIZER'S EVENTS", 4, 94, MUTED),
+        b.text("FAILED  N+1 DETECTED", 4, 42, CORAL, scale=2),
+        b.text("ORDER.EVENT WAS LAZY-LOADED ONCE PER ORDER", 4, 61, TEXT),
     ]
     passed = [
-        b.text("PASSED", 4, 50, LIME, scale=2),
-        b.text("QUERY COUNT NO LONGER GROWS WITH ORDERS", 4, 72, TEXT),
-        b.text("PRETIX/PRETIX#6856 · ORGANIZER-LEVEL ORDER LIST", 4, 83, MUTED),
+        b.text("PASSED", 4, 42, LIME, scale=2),
+        b.text("QUERY COUNT NO LONGER GROWS · PRETIX#6856", 4, 61, TEXT),
     ]
-    bx = 46
-    head = [b.text("ORDERS", 4, 110, MUTED), b.text("QUERIES", bx, 110, MUTED)]
-    before = [(2, 31), (5, 52), (10, 87), (50, 367)]
-    scale_cols = 150 / 367
-    fail_bars, pass_bars = [], []
-    for i, (orders, queries) in enumerate(before):
-        row = 122 + i * 12
-        fail_bars.append(b.text(str(orders), 4, row, TEXT))
-        pass_bars.append(b.text(str(orders), 4, row, TEXT))
+    bx = 18
+    scale_cols = 140 / 367
+    for i, (orders, queries) in enumerate([(2, 31), (5, 52), (10, 87), (50, 367)]):
+        row = 84 + i * 9
+        b.add(b.text(str(orders), 4, row, TEXT))
         n = max(2, round(queries * scale_cols))
         pts = [(bx + c, row + r) for c in range(n) for r in range(1, 6)]
-        fail_bars.append(
-            f'<g class="bar" style="animation-delay:{i * 0.18:.2f}s">{b.path(pts, CORAL, b.p * 0.43)}</g>'
-        )
-        fail_bars.append(b.text(str(queries), bx + n + 3, row, CORAL))
+        fail.append(f'<g class="bar" style="animation-delay:{i * 0.18:.2f}s">{b.path(pts, CORAL, b.p * 0.43)}</g>')
+        fail.append(b.text(str(queries), bx + n + 3, row, CORAL))
         m = round(25 * scale_cols)
-        pts = [(bx + c, row + r) for c in range(m) for r in range(1, 6)]
-        pass_bars.append(b.path(pts, LIME, b.p * 0.43))
-        pass_bars.append(b.text("25", bx + m + 3, row, LIME))
-    big = "367 → 25"
-    passed.append(b.text(big, last, 126, LIME, scale=3, align="right"))
-    passed.append(b.text("QUERIES FOR 50 ORDERS", last, 155, MUTED, align="right"))
-    b.add(*head)
-    b.anim(fail + fail_bars, "fail")
-    b.anim(passed + pass_bars, "pass")
-    b.add(b.rule(178, 4, last))
-    b.add(b.text("A REAL RUN ON PRETIX'S TEST SUITE", 4, 186, MUTED))
-    b.add(b.text("SQLALCHEMY 2 · DJANGO · FASTAPI · FLASK", 4, 196, MUTED))
+        passed.append(b.path([(bx + c, row + r) for c in range(m) for r in range(1, 6)], LIME, b.p * 0.43))
+        passed.append(b.text("25", bx + m + 3, row, LIME))
+    passed.append(b.text("367 → 25", last, 84, LIME, scale=3, align="right"))
+    passed.append(b.text("QUERIES FOR 50 ORDERS", last, 109, MUTED, align="right"))
+    b.anim(fail, "fail")
+    b.anim(passed, "pass")
     return b.svg(
         "pytest-queryguard on the board: a test of pretix's organizer-level order list fails with an N+1 "
         "(Order.event loaded once per order; 2, 5, 10 and 50 orders cost 31, 52, 87 and 367 queries), "
@@ -625,15 +634,15 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
             part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
             if e["result"]:
                 part.append(b.text(fit(e["result"], last - 3), 3, row + 10, MUTED))
-            b.anim(part, "boot", f"animation-delay:{i * 0.06:.2f}s")
+            b.add(*part)
         return b.svg(alt_upstream(rows))
-    step = 12
-    b = Board(840, 30 + len(rows) * step + 2)
+    step = 10
+    b = Board(840, 28 + len(rows) * step)
     last = b.cols - 4
-    b.add(b.text("PROJECT", 4, 5, MUTED), b.text("RESULT", 108, 5, MUTED), b.text("STATUS", last, 5, MUTED, align="right"))
-    b.add(b.rule(17, 4, last))
+    b.add(b.text("PROJECT", 4, 4, MUTED), b.text("RESULT", 108, 4, MUTED), b.text("STATUS", last, 4, MUTED, align="right"))
+    b.add(b.rule(15, 4, last))
     for i, e in enumerate(rows):
-        row = 24 + i * step
+        row = 21 + i * step
         merged = e["state"] == "merged"
         st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
         label = fit(e["project"], 100)
@@ -641,7 +650,7 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
         parts = [b.text(label, 4, row, TEXT), b.text(result, 108, row, MUTED if not merged else TEXT)]
         parts.append(b.text(st, last, row, color, align="right"))
         b.lamp(last - width(st) - 4, row, color, blink=not merged)
-        b.anim(parts, "boot", f"animation-delay:{i * 0.07:.2f}s")
+        b.add(*parts)
     return b.svg(alt_upstream(rows))
 
 
@@ -682,8 +691,13 @@ def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / "hero.svg").write_text(hero(state, entries), encoding="utf-8")
     (ASSETS / "hero-mobile.svg").write_text(hero_mobile(state, entries), encoding="utf-8")
+    flip = True
     for line in DATA["lines"]:
-        svg = queryguard_card(line, state) if line["id"] == "queryguard" else project_card(line, state)
+        if line["id"] == "queryguard":
+            svg = queryguard_card(line, state)
+        else:
+            flip = not flip
+            svg = project_card(line, state, flip)
         (ASSETS / f"line-{line['id']}.svg").write_text(svg, encoding="utf-8")
     (ASSETS / "upstream.svg").write_text(upstream_board(entries), encoding="utf-8")
     (ASSETS / "upstream-mobile.svg").write_text(upstream_board(entries, mobile=True), encoding="utf-8")
