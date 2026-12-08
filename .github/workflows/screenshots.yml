@@ -14,14 +14,15 @@ concurrency:
 
 jobs:
   shots:
-    runs-on: ubuntu-latest
+    # Playwright supports the LTS images
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install pillow==12.* playwright==1.58.*
+      - run: pip install pillow==12.* playwright
       - run: python -m playwright install --with-deps chromium-headless-shell
       - run: python tools/shots.py
       - run: python tools/build.py
