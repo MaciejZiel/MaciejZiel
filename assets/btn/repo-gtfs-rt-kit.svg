@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="217" height="52" viewBox="0 0 217 52" role="img" aria-label="Gtfs-Rt-Kit">
+<title>Gtfs-Rt-Kit</title>
+<defs>
+<pattern id="grid" x="12.25" y="12.00" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r="0.75" fill="#161e1a"/></pattern>
+<clipPath id="panel"><rect x="10.2" y="10.0" width="196.5" height="31.5" rx="6"/></clipPath>
+<linearGradient id="sweepfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f958" stop-opacity="0"/><stop offset=".85" stop-color="#c8f958" stop-opacity=".05"/><stop offset="1" stop-color="#c8f958" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-2%" y="-10%" width="104%" height="120%"><feGaussianBlur stdDeviation="1.38" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>
+.blink{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.boot{animation:boot .9s linear both}
+@keyframes boot{0%{opacity:0}35%{opacity:1}48%{opacity:.25}62%,100%{opacity:1}}
+.sweep{animation:sweep 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%{transform:translateY(-40px)}60%,100%{transform:translateY(68px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tick{transform:none!important}.fail{opacity:0!important}.pass{opacity:1!important}}
+</style>
+<rect x="1" y="1" width="215" height="50" rx="10" fill="#111613" stroke="#26302b" stroke-width="2"/>
+<rect x="4.2" y="4.0" width="208.5" height="43.5" rx="10" fill="#090c0b"/>
+<rect x="12.2" y="12.0" width="192.5" height="27.5" fill="url(#grid)"/>
+<g filter="url(#glow)"><path d="M23.5 18.2h0M26.0 18.2h0M28.5 18.2h0M21.0 20.8h0M31.0 20.8h0M21.0 23.2h0M21.0 25.8h0M26.0 25.8h0M28.5 25.8h0M31.0 25.8h0M21.0 28.2h0M31.0 28.2h0M21.0 30.8h0M31.0 30.8h0M23.5 33.2h0M26.0 33.2h0M28.5 33.2h0M31.0 33.2h0M36.0 18.2h0M38.5 18.2h0M41.0 18.2h0M43.5 18.2h0M46.0 18.2h0M41.0 20.8h0M41.0 23.2h0M41.0 25.8h0M41.0 28.2h0M41.0 30.8h0M41.0 33.2h0M51.0 18.2h0M53.5 18.2h0M56.0 18.2h0M58.5 18.2h0M61.0 18.2h0M51.0 20.8h0M51.0 23.2h0M51.0 25.8h0M53.5 25.8h0M56.0 25.8h0M58.5 25.8h0M51.0 28.2h0M51.0 30.8h0M51.0 33.2h0M68.5 18.2h0M71.0 18.2h0M73.5 18.2h0M76.0 18.2h0M66.0 20.8h0M66.0 23.2h0M68.5 25.8h0M71.0 25.8h0M73.5 25.8h0M76.0 28.2h0M76.0 30.8h0M66.0 33.2h0M68.5 33.2h0M71.0 33.2h0M73.5 33.2h0M81.0 25.8h0M83.5 25.8h0M86.0 25.8h0M88.5 25.8h0M93.5 18.2h0M96.0 18.2h0M98.5 18.2h0M101.0 18.2h0M93.5 20.8h0M103.5 20.8h0M93.5 23.2h0M103.5 23.2h0M93.5 25.8h0M96.0 25.8h0M98.5 25.8h0M101.0 25.8h0M93.5 28.2h0M98.5 28.2h0M93.5 30.8h0M101.0 30.8h0M93.5 33.2h0M103.5 33.2h0M108.5 18.2h0M111.0 18.2h0M113.5 18.2h0M116.0 18.2h0M118.5 18.2h0M113.5 20.8h0M113.5 23.2h0M113.5 25.8h0M113.5 28.2h0M113.5 30.8h0M113.5 33.2h0M123.5 25.8h0M126.0 25.8h0M128.5 25.8h0M131.0 25.8h0M136.0 18.2h0M146.0 18.2h0M136.0 20.8h0M143.5 20.8h0M136.0 23.2h0M141.0 23.2h0M136.0 25.8h0M138.5 25.8h0M136.0 28.2h0M141.0 28.2h0M136.0 30.8h0M143.5 30.8h0M136.0 33.2h0M146.0 33.2h0M151.0 18.2h0M153.5 18.2h0M156.0 18.2h0M153.5 20.8h0M153.5 23.2h0M153.5 25.8h0M153.5 28.2h0M153.5 30.8h0M151.0 33.2h0M153.5 33.2h0M156.0 33.2h0M161.0 18.2h0M163.5 18.2h0M166.0 18.2h0M168.5 18.2h0M171.0 18.2h0M166.0 20.8h0M166.0 23.2h0M166.0 25.8h0M166.0 28.2h0M166.0 30.8h0M166.0 33.2h0M191.0 20.8h0M193.5 23.2h0M186.0 25.8h0M188.5 25.8h0M191.0 25.8h0M193.5 25.8h0M196.0 25.8h0M193.5 28.2h0M191.0 30.8h0" fill="none" stroke="#f3f5f1" stroke-width="2.15" stroke-linecap="round"/></g>
+
+
+</svg>

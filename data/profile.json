@@ -1,4 +1,5 @@
 {
+  "login": "MaciejZiel",
   "name": "MACIEJ ZIELIŃSKI",
   "first": "MACIEJ",
   "last": "ZIELIŃSKI",
@@ -6,100 +7,62 @@
   "tagline": "PYTHON BACKEND ENGINEER · BUILDS · SHIPS · RUNS",
   "role": "PYTHON BACKEND ENGINEER",
   "motto": "BUILDS · SHIPS · RUNS",
-  "lines": [
-    {
+  "app_domain": "maciejzielinski.dev",
+  "website": "https://maciejzielinski.dev",
+  "email": "zielinski.macio@gmail.com",
+  "stackoverflow_user": 33199657,
+  "styles": {
+    "pytest-queryguard": {
       "id": "queryguard",
+      "repo": "MaciejZiel/pytest-queryguard",
       "code": "N+1",
-      "name": "PYTEST-QUERYGUARD",
       "color": "#f2d76b",
+      "name": "PYTEST-QUERYGUARD",
       "about": "PYTEST PLUGIN · CATCHES N+1 QUERIES",
       "pypi": "pytest-queryguard"
     },
-    {
+    "undercut": {
       "id": "undercut",
+      "repo": "MaciejZiel/undercut",
       "code": "F1",
-      "name": "UNDERCUT",
       "color": "#7be4b8",
-      "about": "F1 SINCE 1950 · RACE REPLAY · PREDICTIONS",
-      "live": "https://undercut.maciejzielinski.dev",
-      "shot": {
-        "repo": "MaciejZiel/undercut",
-        "path": "docs/img/home.png"
-      },
-      "stack": [
-        "DJANGO",
-        "POSTGRESQL",
-        "NEXT.JS"
-      ]
+      "name": "UNDERCUT",
+      "live": "https://undercut.maciejzielinski.dev"
     },
-    {
+    "contrail": {
       "id": "contrail",
+      "repo": "MaciejZiel/contrail",
       "code": "747",
-      "name": "CONTRAIL",
       "color": "#f07887",
-      "about": "LIVE FLIGHT MAP · WEBGL",
-      "live": "https://contrail.maciejzielinski.dev",
-      "shot": {
-        "repo": "MaciejZiel/contrail",
-        "path": "docs/screenshots/live-panel.webp"
-      },
-      "stack": [
-        "STARLETTE",
-        "SVELTE",
-        "MAPLIBRE"
-      ]
+      "name": "CONTRAIL"
     },
-    {
+    "reroute": {
       "id": "reroute",
+      "repo": "MaciejZiel/Reroute",
       "code": "175",
-      "name": "REROUTE",
       "color": "#82b1ff",
-      "about": "WARSAW TRANSIT · DELAY PREDICTION",
-      "live": "https://reroute.maciejzielinski.dev",
-      "shot": {
-        "repo": "MaciejZiel/Reroute",
-        "path": "docs/screenshots/line.png"
-      },
-      "stack": [
-        "FASTAPI",
-        "LIGHTGBM",
-        "MAPLIBRE"
-      ]
+      "name": "REROUTE"
     },
-    {
+    "gravity_studio": {
       "id": "gravity",
+      "repo": "MaciejZiel/gravity_studio",
       "code": "SOL",
-      "name": "GRAVITY STUDIO",
       "color": "#d4a5e0",
-      "about": "SOLAR SYSTEM · JPL ORBITS",
-      "live": "https://gravity.maciejzielinski.dev",
-      "shot": {
-        "live": true
-      },
-      "stack": [
-        "THREE.JS",
-        "PYGAME",
-        "JPL"
-      ]
-    }
-  ],
-  "depot": [
-    {
-      "name": "PGQUEUE",
-      "about": "JOB QUEUE ON POSTGRESQL · SKIP LOCKED · LEASES",
-      "repo": "MaciejZiel/pgqueue"
+      "name": "GRAVITY STUDIO"
     },
-    {
-      "name": "CLIP_TO_TEXT",
-      "about": "LOCAL TRANSCRIPTION · SRT EXPORT",
-      "repo": "MaciejZiel/clip_to_text"
-    },
-    {
-      "name": "PLAN-BOT",
-      "about": "TIMETABLE BOT · TELEGRAM · DISCORD",
-      "repo": "MaciejZiel/plan-bot"
+    "pgqueue": {
+      "id": "pgqueue",
+      "repo": "MaciejZiel/pgqueue",
+      "code": "PG",
+      "color": "#f5a97f",
+      "name": "PGQUEUE"
     }
+  },
+  "depot_exclude": [
+    "MaciejZiel",
+    "maciej-zielinski-portfolio"
   ],
+  "depot_size": 6,
   "upstream": [
     {
       "repo": "smithyhq/sqladmin",
@@ -224,6 +187,11 @@
       "text": "added pytest-queryguard to Developer Tools > Testing"
     }
   ],
+  "notes": {
+    "pytest-dev/pytest-xdist#1397": "reported the `is_xdist_controller()` problem and proposed the fix, which the maintainer's [PR #1398](https://github.com/pytest-dev/pytest-xdist/pull/1398) follows",
+    "fecgov/openFEC#6782": "showed that the project's test-time nplusone check reports nothing on SQLAlchemy 2.0",
+    "humiaozuzu/awesome-flask#274": "list submission for pytest-queryguard"
+  },
   "exclude_owners": [
     "MaciejZiel",
     "Rinvo-AI",

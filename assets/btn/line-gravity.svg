@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="52" viewBox="0 0 324 52" role="img" aria-label="Gravity Studio (SOL)">
+<title>Gravity Studio (SOL)</title>
+<defs>
+<pattern id="grid" x="12.00" y="12.00" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r="0.75" fill="#161e1a"/></pattern>
+<clipPath id="panel"><rect x="10.0" y="10.0" width="304.0" height="31.5" rx="6"/></clipPath>
+<linearGradient id="sweepfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f958" stop-opacity="0"/><stop offset=".85" stop-color="#c8f958" stop-opacity=".05"/><stop offset="1" stop-color="#c8f958" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-2%" y="-10%" width="104%" height="120%"><feGaussianBlur stdDeviation="1.38" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>
+.blink{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.boot{animation:boot .9s linear both}
+@keyframes boot{0%{opacity:0}35%{opacity:1}48%{opacity:.25}62%,100%{opacity:1}}
+.sweep{animation:sweep 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%{transform:translateY(-40px)}60%,100%{transform:translateY(68px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tick{transform:none!important}.fail{opacity:0!important}.pass{opacity:1!important}}
+</style>
+<rect x="1" y="1" width="322" height="50" rx="10" fill="#111613" stroke="#26302b" stroke-width="2"/>
+<rect x="4.0" y="4.0" width="316.0" height="43.5" rx="10" fill="#090c0b"/>
+<rect x="12.0" y="12.0" width="300.0" height="27.5" fill="url(#grid)"/>
+<g filter="url(#glow)"><rect x="19.5" y="12.0" width="57.5" height="27.5" rx="4.0" fill="#d4a5e0"/><path d="M30.8 18.2h0M33.2 18.2h0M35.8 18.2h0M38.2 18.2h0M28.2 20.8h0M28.2 23.2h0M30.8 25.8h0M33.2 25.8h0M35.8 25.8h0M38.2 28.2h0M38.2 30.8h0M28.2 33.2h0M30.8 33.2h0M33.2 33.2h0M35.8 33.2h0M45.8 18.2h0M48.2 18.2h0M50.8 18.2h0M43.2 20.8h0M53.2 20.8h0M43.2 23.2h0M53.2 23.2h0M43.2 25.8h0M53.2 25.8h0M43.2 28.2h0M53.2 28.2h0M43.2 30.8h0M53.2 30.8h0M45.8 33.2h0M48.2 33.2h0M50.8 33.2h0M58.2 18.2h0M58.2 20.8h0M58.2 23.2h0M58.2 25.8h0M58.2 28.2h0M58.2 30.8h0M58.2 33.2h0M60.8 33.2h0M63.2 33.2h0M65.8 33.2h0M68.2 33.2h0" fill="none" stroke="#090c0b" stroke-width="2.15" stroke-linecap="round"/><path d="M90.8 18.2h0M93.2 18.2h0M95.8 18.2h0M88.2 20.8h0M98.2 20.8h0M88.2 23.2h0M88.2 25.8h0M93.2 25.8h0M95.8 25.8h0M98.2 25.8h0M88.2 28.2h0M98.2 28.2h0M88.2 30.8h0M98.2 30.8h0M90.8 33.2h0M93.2 33.2h0M95.8 33.2h0M98.2 33.2h0M103.2 18.2h0M105.8 18.2h0M108.2 18.2h0M110.8 18.2h0M103.2 20.8h0M113.2 20.8h0M103.2 23.2h0M113.2 23.2h0M103.2 25.8h0M105.8 25.8h0M108.2 25.8h0M110.8 25.8h0M103.2 28.2h0M108.2 28.2h0M103.2 30.8h0M110.8 30.8h0M103.2 33.2h0M113.2 33.2h0M120.8 18.2h0M123.2 18.2h0M125.8 18.2h0M118.2 20.8h0M128.2 20.8h0M118.2 23.2h0M128.2 23.2h0M118.2 25.8h0M120.8 25.8h0M123.2 25.8h0M125.8 25.8h0M128.2 25.8h0M118.2 28.2h0M128.2 28.2h0M118.2 30.8h0M128.2 30.8h0M118.2 33.2h0M128.2 33.2h0M133.2 18.2h0M143.2 18.2h0M133.2 20.8h0M143.2 20.8h0M133.2 23.2h0M143.2 23.2h0M133.2 25.8h0M143.2 25.8h0M133.2 28.2h0M143.2 28.2h0M135.8 30.8h0M140.8 30.8h0M138.2 33.2h0M148.2 18.2h0M150.8 18.2h0M153.2 18.2h0M150.8 20.8h0M150.8 23.2h0M150.8 25.8h0M150.8 28.2h0M150.8 30.8h0M148.2 33.2h0M150.8 33.2h0M153.2 33.2h0M158.2 18.2h0M160.8 18.2h0M163.2 18.2h0M165.8 18.2h0M168.2 18.2h0M163.2 20.8h0M163.2 23.2h0M163.2 25.8h0M163.2 28.2h0M163.2 30.8h0M163.2 33.2h0M173.2 18.2h0M183.2 18.2h0M173.2 20.8h0M183.2 20.8h0M175.8 23.2h0M180.8 23.2h0M178.2 25.8h0M178.2 28.2h0M178.2 30.8h0M178.2 33.2h0M200.8 18.2h0M203.2 18.2h0M205.8 18.2h0M208.2 18.2h0M198.2 20.8h0M198.2 23.2h0M200.8 25.8h0M203.2 25.8h0M205.8 25.8h0M208.2 28.2h0M208.2 30.8h0M198.2 33.2h0M200.8 33.2h0M203.2 33.2h0M205.8 33.2h0M213.2 18.2h0M215.8 18.2h0M218.2 18.2h0M220.8 18.2h0M223.2 18.2h0M218.2 20.8h0M218.2 23.2h0M218.2 25.8h0M218.2 28.2h0M218.2 30.8h0M218.2 33.2h0M228.2 18.2h0M238.2 18.2h0M228.2 20.8h0M238.2 20.8h0M228.2 23.2h0M238.2 23.2h0M228.2 25.8h0M238.2 25.8h0M228.2 28.2h0M238.2 28.2h0M228.2 30.8h0M238.2 30.8h0M230.8 33.2h0M233.2 33.2h0M235.8 33.2h0M243.2 18.2h0M245.8 18.2h0M248.2 18.2h0M250.8 18.2h0M243.2 20.8h0M253.2 20.8h0M243.2 23.2h0M253.2 23.2h0M243.2 25.8h0M253.2 25.8h0M243.2 28.2h0M253.2 28.2h0M243.2 30.8h0M253.2 30.8h0M243.2 33.2h0M245.8 33.2h0M248.2 33.2h0M250.8 33.2h0M258.2 18.2h0M260.8 18.2h0M263.2 18.2h0M260.8 20.8h0M260.8 23.2h0M260.8 25.8h0M260.8 28.2h0M260.8 30.8h0M258.2 33.2h0M260.8 33.2h0M263.2 33.2h0M270.8 18.2h0M273.2 18.2h0M275.8 18.2h0M268.2 20.8h0M278.2 20.8h0M268.2 23.2h0M278.2 23.2h0M268.2 25.8h0M278.2 25.8h0M268.2 28.2h0M278.2 28.2h0M268.2 30.8h0M278.2 30.8h0M270.8 33.2h0M273.2 33.2h0M275.8 33.2h0M298.2 20.8h0M300.8 23.2h0M293.2 25.8h0M295.8 25.8h0M298.2 25.8h0M300.8 25.8h0M303.2 25.8h0M300.8 28.2h0M298.2 30.8h0" fill="none" stroke="#f3f5f1" stroke-width="2.15" stroke-linecap="round"/></g>
+
+
+</svg>

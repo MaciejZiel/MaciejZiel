@@ -5,21 +5,27 @@ Every board is an SVG of LED dots: text is set in a 5x7 dot font drawn as
 round-capped zero-length strokes on the same grid as the unlit dots, so no
 font file is needed and GitHub's image proxy renders it the same everywhere.
 
+The whole README is generated: the lines are my pinned repositories, the
+numbers come from each app's public API, and pull requests, issues and
+answers are found on GitHub and Stack Overflow. data/profile.json only holds
+the look (codes, colours, wording) and the hand-written PR results.
+
 Run: python tools/build.py [--offline]
-Live data (app status, PyPI release, PR states) is cached in data/state.json,
-so an offline run, or a failed request, reuses the last known values.
+Live data is cached in data/state.json, so an offline run, or a failed
+request, reuses the last known values.
 """
 
 from __future__ import annotations
 
-import base64
 import datetime as dt
+import html
 import json
 import math
 import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -37,6 +43,8 @@ MUTED = "#8b9991"
 LIME = "#c8f958"
 GOLD = "#f2d76b"
 CORAL = "#f07887"
+# For pinned repositories that data/profile.json has no colour for.
+AUTO_COLORS = ["#f5a97f", "#9ad1d4", "#b8e986", "#f3a6c8"]
 
 # 5x7 dot font. Narrow glyphs set their own width; an 8-row glyph carries an
 # accent in a row above the cap height.
@@ -123,13 +131,22 @@ def esc(text: str) -> str:
 class Board:
     """A framed LED panel; positions are grid columns and rows."""
 
-    def __init__(self, w: int, rows: int, pitch: float = 3.0, pad: int = 16, title: str = "", reveal: bool = False):
+    def __init__(
+        self,
+        w: int,
+        rows: int,
+        pitch: float = 3.0,
+        pad: int = 16,
+        reveal: bool = False,
+        sweep: bool = True,
+        radius: int = 16,
+    ):
         self.w, self.p, self.pad, self.rows = w, pitch, pad, rows
         self.cols = int((w - 2 * pad - 2 * 8) // pitch)
         self.ox = (w - self.cols * pitch) / 2
         self.oy = pad + 8
         self.h = int(round(self.oy + rows * pitch + 8 + pad))
-        self.title = title
+        self.sweep, self.radius = sweep, radius
         self.body: list[str] = []
         self.css: list[str] = []
         self.defs: list[str] = []
@@ -226,7 +243,9 @@ class Board:
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.tick{{transform:none!important}}.fail{{opacity:0!important}}.pass{{opacity:1!important}}}}
 """
         sweep = (
-            f'<g clip-path="url(#panel)"><rect class="sweep" x="{px:.1f}" y="{py - 40:.1f}" '
+            ""
+            if not self.sweep
+            else f'<g clip-path="url(#panel)"><rect class="sweep" x="{px:.1f}" y="{py - 40:.1f}" '
             f'width="{pw:.1f}" height="40" fill="url(#sweepfill)"/></g>'
         )
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{esc(alt)}">
@@ -239,7 +258,7 @@ class Board:
 {''.join(self.defs)}
 </defs>
 <style>{base_css}{''.join(self.css)}</style>
-<rect x="1" y="1" width="{self.w - 2}" height="{self.h - 2}" rx="16" fill="{FRAME}" stroke="{EDGE}" stroke-width="2"/>
+<rect x="1" y="1" width="{self.w - 2}" height="{self.h - 2}" rx="{self.radius}" fill="{FRAME}" stroke="{EDGE}" stroke-width="2"/>
 <rect x="{px - 8:.1f}" y="{py - 8:.1f}" width="{pw + 16:.1f}" height="{ph + 16:.1f}" rx="10" fill="{BG}"/>
 <rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="url(#grid)"/>
 <g filter="url(#glow)">{''.join(self.body)}</g>
@@ -251,72 +270,256 @@ class Board:
 
 # ---------------------------------------------------------------- live data
 
+GH = "https://api.github.com"
+ERRORS = (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError, TypeError, IndexError)
 
-def fetch(url: str, token: str | None = None, timeout: int = 20):
-    req = urllib.request.Request(url, headers={"User-Agent": "profile-readme-builder"})
+
+def fetch(url: str, token: str | None = None, timeout: int = 20, data: bytes | None = None):
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": "profile-readme-builder"})
     if token:
         req.add_header("Authorization", f"Bearer {token}")
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.status, resp.read()
+
+
+def get_json(url: str, token: str | None = None):
+    _s, body = fetch(url, token)
+    return json.loads(body)
+
+
+def search(query: str, token: str | None) -> list[dict]:
+    q = urllib.parse.quote(query)
+    return get_json(f"{GH}/search/issues?q={q}&per_page=100", token)["items"]
+
+
+def outside() -> str:
+    """Search qualifiers that leave out my own repositories and organisations."""
+    return " ".join(f"-user:{o}" for o in DATA["exclude_owners"])
+
+
+def repo_of(item: dict) -> str:
+    return item["repository_url"].split("/repos/", 1)[1]
+
+
+def refresh_github(state: dict, token: str | None) -> None:
+    """Pinned repositories, other public repositories, links, issues and answers.
+    Each part keeps its last value when its request fails."""
+    g = state.setdefault("github", {})
+    login = DATA["login"]
+    if token:
+        query = (
+            '{ user(login: "%s") { websiteUrl pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository '
+            "{ name nameWithOwner url homepageUrl description } } } } }" % login
+        )
+        try:
+            _s, body = fetch(f"{GH}/graphql", token, data=json.dumps({"query": query}).encode())
+            user = json.loads(body)["data"]["user"]
+            g["pinned"] = [
+                {
+                    "name": n["name"],
+                    "repo": n["nameWithOwner"],
+                    "url": n["url"],
+                    "homepage": n.get("homepageUrl") or "",
+                    "description": n.get("description") or "",
+                }
+                for n in user["pinnedItems"]["nodes"]
+                if n
+            ]
+            if user.get("websiteUrl"):
+                g["website"] = user["websiteUrl"]
+        except ERRORS:
+            pass
+    try:
+        repos = get_json(f"{GH}/users/{login}/repos?per_page=100&type=owner&sort=pushed", token)
+        g["repos"] = [
+            {
+                "name": r["name"],
+                "url": r["html_url"],
+                "homepage": r.get("homepage") or "",
+                "description": r.get("description") or "",
+            }
+            for r in repos
+            if not r["fork"] and not r["archived"] and not r["private"]
+        ]
+    except ERRORS:
+        pass
+    try:
+        g["social"] = [[a["provider"], a["url"]] for a in get_json(f"{GH}/users/{login}/social_accounts", token)]
+    except ERRORS:
+        pass
+    releases = g.setdefault("releases", {})
+    for line in lines(state):
+        if "pypi" in line or "live" in line:
+            continue
+        try:
+            releases[line["repo"]] = get_json(f"{GH}/repos/{line['repo']}/releases/latest", token)["tag_name"]
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                releases.pop(line["repo"], None)
+        except ERRORS:
+            pass
+    try:
+        g["issues"] = [
+            {"repo": repo_of(i), "number": i["number"], "title": i["title"], "url": i["html_url"]}
+            for i in search(f"author:{login} type:issue {outside()}", token)
+        ]
+    except ERRORS:
+        pass
+    try:
+        g["comments"] = [
+            {"repo": repo_of(i), "number": i["number"], "title": i["title"], "url": i["html_url"]}
+            for i in search(f"commenter:{login} type:issue -author:{login} {outside()}", token)
+        ]
+    except ERRORS:
+        pass
+    so = DATA.get("stackoverflow_user")
+    if so:
+        try:
+            se = "https://api.stackexchange.com/2.3"
+            answers = [
+                a for a in get_json(f"{se}/users/{so}/answers?site=stackoverflow&pagesize=100")["items"] if a["score"] >= 0
+            ]
+            titles = {}
+            if answers:
+                ids = ";".join(str(a["question_id"]) for a in answers)
+                titles = {q["question_id"]: q["title"] for q in get_json(f"{se}/questions/{ids}?site=stackoverflow&pagesize=100")["items"]}
+            g["answers"] = [
+                {
+                    "title": html.unescape(titles.get(a["question_id"], "a question")),
+                    "url": f"https://stackoverflow.com/a/{a['answer_id']}",
+                    "score": a["score"],
+                }
+                for a in answers
+            ]
+        except ERRORS:
+            pass
+
+
+def is_app(url: str) -> bool:
+    host = urllib.parse.urlparse(url).hostname or ""
+    return host.endswith(DATA["app_domain"])
+
+
+def lines(state: dict) -> list[dict]:
+    """The board's lines: my pinned repositories, styled by data/profile.json."""
+    styles = DATA["styles"]
+    pinned = state.get("github", {}).get("pinned") or [
+        {"name": s["repo"].split("/")[1], "repo": s["repo"], "url": f"https://github.com/{s['repo']}", "homepage": "", "description": ""}
+        for s in styles.values()
+        if "repo" in s
+    ]
+    out = []
+    for i, p in enumerate(pinned):
+        st = styles.get(p["name"].lower(), {})
+        name = st.get("name") or p["name"].upper().replace("_", " ")
+        line = {
+            "id": st.get("id") or p["name"].lower(),
+            "repo": p["repo"],
+            "url": p["url"],
+            "name": name,
+            "code": st.get("code") or re.sub(r"[^A-Z0-9]", "", name)[:3],
+            "color": st.get("color") or AUTO_COLORS[i % len(AUTO_COLORS)],
+            "about": st.get("about") or p["description"].rstrip(".").upper(),
+        }
+        live = st.get("live") or (p["homepage"] if is_app(p["homepage"]) else "")
+        if live:
+            line["live"] = live.rstrip("/")
+        if st.get("pypi"):
+            line["pypi"] = st["pypi"]
+        line["link"] = line.get("live") or p["url"]
+        out.append(line)
+    return out
+
+
+def depot(state: dict) -> list[dict]:
+    """My other public repositories, most recently pushed first."""
+    g = state.get("github", {})
+    taken = {line["repo"].split("/")[1].lower() for line in lines(state)}
+    skip = {n.lower() for n in DATA["depot_exclude"]} | taken
+    return [r for r in g.get("repos", []) if r["name"].lower() not in skip][: DATA.get("depot_size", 6)]
+
+
+def contacts(state: dict) -> list[tuple[str, str]]:
+    g = state.get("github", {})
+    out = []
+    site = g.get("website") or DATA.get("website")
+    if site:
+        out.append(("PORTFOLIO", site if site.startswith("http") else f"https://{site}"))
+    social = g.get("social", [])
+    if isinstance(social, dict):  # older state.json
+        social = list(social.items())
+    for provider, url in social:
+        if provider == "generic":
+            host = (urllib.parse.urlparse(url).hostname or "LINK").removeprefix("www.")
+            provider = host.split(".")[0]
+        out.append((provider.upper(), urllib.parse.quote(url, safe=":/@")))
+    if DATA.get("email"):
+        out.append(("EMAIL", f"mailto:{DATA['email']}"))
+    return out
+
+
+def pr_result(title: str, body: str) -> str:
+    """A short result for the board, from the numbers in the description or else the title."""
+    m = re.search(r"(\d[\d,]*)\s*(?:→|->|to)\s*(\d[\d,]*)\s+quer", body or "", re.I)
+    if m:
+        return f"{m[1].replace(',', '')}→{m[2].replace(',', '')} QUERIES"
+    return re.sub(r"^\w+(\([^)]*\))?!?:\s*", "", title).upper()
+
+
+def check_live(url: str) -> bool:
+    for _ in range(2):
+        try:
+            status, _body = fetch(url + "/", timeout=15)
+            if status < 400:
+                return True
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass
+    return False
 
 
 def refresh_state(offline: bool) -> dict:
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
     state.setdefault("live", {})
     state.setdefault("prs", {})
+    state.setdefault("pr_info", {})
+    if not isinstance(state.get("pypi"), dict) or "latest" in state["pypi"]:
+        state["pypi"] = {}
     if offline:
         return state
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    for line in DATA["lines"]:
+    refresh_github(state, token)
+    current = lines(state)
+    for line in current:
         if "live" in line:
-            ok = False
-            for _ in range(2):
-                try:
-                    status, _body = fetch(line["live"] + "/", timeout=15)
-                    ok = status < 400
-                except (urllib.error.URLError, TimeoutError, OSError):
-                    ok = False
-                if ok:
-                    break
-            state["live"][line["id"]] = ok
+            state["live"][line["id"]] = check_live(line["live"])
         if "pypi" in line:
             try:
-                _s, body = fetch(f"https://pypi.org/pypi/{line['pypi']}/json")
-                info = json.loads(body)
-                releases = sum(1 for files in info["releases"].values() if files)
-                state["pypi"] = {"latest": info["info"]["version"], "releases": releases}
-            except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
+                info = get_json(f"https://pypi.org/pypi/{line['pypi']}/json")
+                state["pypi"][line["pypi"]] = info["info"]["version"]
+            except ERRORS:
                 pass
-    refresh_metrics(state)
-    known ={f"{u['repo']}#{u['number']}" for u in DATA["upstream"]}
+    refresh_metrics(state, current)
+    known = {f"{u['repo']}#{u['number']}" for u in DATA["upstream"]}
     try:
-        q = "author:MaciejZiel+type:pr+is:public"
-        _s, body = fetch(f"https://api.github.com/search/issues?q={q}&per_page=100", token)
-        for item in json.loads(body)["items"]:
-            repo = item["repository_url"].split("/repos/", 1)[1]
-            if repo.split("/")[0] in DATA["exclude_owners"]:
-                continue
-            key = f"{repo}#{item['number']}"
+        for item in search(f"author:{DATA['login']} type:pr is:public {outside()}", token):
+            key = f"{repo_of(item)}#{item['number']}"
             if key not in known:
                 state.setdefault("discovered", {})[key] = {"title": item["title"]}
-    except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
+    except ERRORS:
         pass
     for key in known & set(state.get("discovered", {})):
         del state["discovered"][key]
     for key in sorted(known | set(state.get("discovered", {}))):
         repo, number = key.split("#")
         try:
-            _s, body = fetch(f"https://api.github.com/repos/{repo}/pulls/{number}", token)
-            pr = json.loads(body)
+            pr = get_json(f"{GH}/repos/{repo}/pulls/{number}", token)
             state["prs"][key] = "merged" if pr.get("merged_at") else pr["state"]
-        except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
+            state["pr_info"][key] = {"title": pr["title"], "result": pr_result(pr["title"], pr.get("body") or "")}
+        except ERRORS:
             pass
     return state
-
-
-def get_json(url: str):
-    _s, body = fetch(url, timeout=20)
-    return json.loads(body)
 
 
 def sun_distance_au(day: dt.date) -> float:
@@ -326,11 +529,11 @@ def sun_distance_au(day: dt.date) -> float:
     return 1.00014 - 0.01671 * math.cos(g) - 0.00014 * math.cos(2 * g)
 
 
-def refresh_metrics(state: dict) -> None:
+def refresh_metrics(state: dict, current: list[dict]) -> None:
     """One real number per app, read from its public API. A failed request keeps the last value."""
     metrics = state.setdefault("metrics", {})
     now = dt.datetime.now(dt.timezone.utc)
-    sources = {line["id"]: line for line in DATA["lines"]}
+    sources = {line["id"]: line for line in current}
     errors = (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError, TypeError, IndexError)
 
     if "queryguard" in sources:
@@ -385,50 +588,6 @@ def refresh_metrics(state: dict) -> None:
             pass
 
 
-def refresh_shots() -> None:
-    """Take each card's screenshot from its project's README, when that file changed.
-
-    Cards marked live are refreshed by tools/shots.py instead.
-    """
-    try:
-        from PIL import Image
-    except ImportError:
-        print("pillow is missing; keeping the screenshots", file=sys.stderr)
-        return
-    import hashlib
-    import io
-
-    stamps_file = ROOT / "data" / "shots.json"
-    stamps = json.loads(stamps_file.read_text(encoding="utf-8")) if stamps_file.exists() else {}
-    for line in DATA["lines"]:
-        src = line.get("shot", {})
-        if "repo" not in src:
-            continue
-        url = f"https://raw.githubusercontent.com/{src['repo']}/HEAD/{src['path']}"
-        try:
-            _s, body = fetch(url)
-        except (urllib.error.URLError, TimeoutError, OSError):
-            continue
-        digest = hashlib.sha256(body).hexdigest()
-        target = ASSETS / "shots" / f"{line['id']}.jpg"
-        if stamps.get(line["id"]) == digest and target.exists():
-            continue
-        try:
-            im = Image.open(io.BytesIO(body)).convert("RGB")
-        except (OSError, ValueError) as exc:  # PIL.UnidentifiedImageError is an OSError
-            print(f"{line['id']}: cannot read {src['path']} ({exc}); keeping the old shot", file=sys.stderr)
-            continue
-        w, h = im.size
-        if h * 16 > w * 10:  # taller than 16:10: keep the top
-            im = im.crop((0, 0, w, w * 10 // 16))
-        elif h * 16 < w * 10:  # wider: keep the middle
-            nw = h * 16 // 10
-            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
-        im.resize((1000, 625), Image.Resampling.LANCZOS).save(target, quality=72, optimize=True, progressive=True)
-        stamps[line["id"]] = digest
-    stamps_file.write_text(json.dumps(stamps, indent=2, sort_keys=True) + "\n")
-
-
 def md_escape(text: str) -> str:
     return re.sub(r"([\\`*_\[\]<>#|])", r"\\\1", text)
 
@@ -450,17 +609,19 @@ def upstream_entries(state: dict) -> list[dict]:
         if key in known:
             continue
         repo, number = key.split("#")
-        entries.append(
-            {
-                "repo": repo,
-                "number": int(number),
-                "project": repo.split("/")[1].upper(),
-                "result": "",
-                "text": md_escape(info["title"].rstrip(".")),
-                "key": key,
-                "state": state["prs"].get(key, "open"),
-            }
-        )
+        extra = state.get("pr_info", {}).get(key, {})
+        entry = {
+            "repo": repo,
+            "number": int(number),
+            "project": repo.split("/")[1].upper(),
+            "result": extra.get("result", ""),
+            "text": md_escape(info["title"].rstrip(".")),
+            "key": key,
+            "state": state["prs"].get(key, "open"),
+        }
+        if repo.split("/")[1].lower().startswith("awesome"):
+            entry["kind"] = "list"
+        entries.append(entry)
     return [e for e in entries if e["state"] != "closed"]
 
 
@@ -469,12 +630,187 @@ def upstream_entries(state: dict) -> list[dict]:
 
 def status_of(line: dict, state: dict, short: bool = False) -> tuple[str, str]:
     if "pypi" in line:
-        latest = state.get("pypi", {}).get("latest", "")
+        latest = state.get("pypi", {}).get(line["pypi"], "")
         return ("V" + latest.upper(), LIME) if latest and not short else ("", LIME)
-    m = state.get("metrics", {}).get(line["id"], {})
-    fresh = "at" in m and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(m["at"])).days < 2
-    up = state["live"].get(line["id"], True) and (m.get("ok", True) or not fresh)
-    return ("LIVE", LIME) if up else ("DELAYED", GOLD)
+    if "live" in line:
+        m = state.get("metrics", {}).get(line["id"], {})
+        fresh = "at" in m and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(m["at"])).days < 2
+        up = state["live"].get(line["id"], True) and (m.get("ok", True) or not fresh)
+        return ("LIVE", LIME) if up else ("DELAYED", GOLD)
+    tag = state.get("github", {}).get("releases", {}).get(line["repo"])
+    if tag:
+        return (tag.upper() if tag[:1] in "vV" else "V" + tag.upper(), LIME)
+    return ("SOURCE", MUTED)
+
+
+def now_text(line: dict, state: dict, cols: int) -> str:
+    metric = metric_of(line, state)
+    if not metric or cols <= 0:
+        return ""
+    big, first, _second = metric
+    options = tuple(f"{big} {f}" for f in first) + (big,)
+    return pick(options, cols) if width(big) <= cols else ""
+
+
+def hero(state: dict, entries: list[dict]) -> str:
+    current = lines(state)
+    rule = 57 + len(current) * 13 + 2
+    b = Board(840, rule + 14, reveal=True)
+    last = b.cols - 4
+    head = [
+        b.text(DATA["name"], 4, 5, TEXT, scale=2),
+        b.text(DATA["city"], last, 5, LIME, align="right"),
+        b.text("52.23N 21.01E", last, 13, MUTED, align="right"),
+        b.text(DATA["tagline"], 4, 26, MUTED),
+    ]
+    b.anim(head, "boot")
+    b.add(b.rule(38, 4, last))
+    name_room = min(max((width(line["name"]) for line in current), default=60), 110)
+    now_col = 32 + name_room + 7
+    b.anim(
+        [
+            b.text("LINE", 4, 44, MUTED),
+            b.text("DESTINATION", 32, 44, MUTED),
+            b.text("NOW", now_col, 44, MUTED),
+            b.text("STATUS", last, 44, MUTED, align="right"),
+        ],
+        "boot",
+        "animation-delay:.15s",
+    )
+    for i, line in enumerate(current):
+        row = 57 + i * 13
+        status, color = status_of(line, state)
+        right = last - width(status) - (8 if "live" in line else 0) - 6
+        parts = [b.badge(line["code"], 4, row, line["color"]), b.text(fit(line["name"], name_room), 32, row, TEXT)]
+        now = now_text(line, state, right - now_col)
+        if now:
+            parts.append(b.text(now, now_col, row, line["color"]))
+        parts.append(b.text(status, last, row, color, align="right"))
+        if "live" in line:
+            b.lamp(last - width(status) - 4, row, color)
+        b.anim(parts, "boot", f"animation-delay:{0.3 + i * 0.12:.2f}s")
+    b.add(b.rule(rule, 4, last))
+    ticker(b, ticker_text(entries), rule + 5, LIME, 4)
+    return b.svg(alt_hero(state))
+
+
+def hero_mobile(state: dict, entries: list[dict]) -> str:
+    current = lines(state)
+    step = 20
+    rule = 83 + len(current) * step - 2
+    b = Board(400, rule + 26, pitch=2.5, pad=12)
+    last = b.cols - 3
+    b.anim(
+        [
+            b.text(DATA["first"], 3, 5, TEXT, scale=2),
+            b.text(DATA["last"], 3, 23, TEXT, scale=2),
+            b.text(DATA["city"], 3, 43, LIME),
+            b.text(DATA["role"], 3, 53, MUTED),
+            b.text(DATA["motto"], 3, 63, MUTED),
+        ],
+        "boot",
+    )
+    b.add(b.rule(75, 3, last))
+    for i, line in enumerate(current):
+        row = 83 + i * step
+        status, color = status_of(line, state)
+        parts = [b.badge(line["code"], 3, row, line["color"], w=21), b.text(fit(line["name"], last - 36), 28, row, TEXT)]
+        now = now_text(line, state, last - 28 - width(status) - (8 if "live" in line else 0) - 6)
+        if now:
+            parts.append(b.text(now, 28, row + 9, line["color"]))
+        parts.append(b.text(status, last, row + 9, color, align="right"))
+        if "live" in line:
+            b.lamp(last - width(status) - 4, row + 9, color)
+        b.anim(parts, "boot", f"animation-delay:{0.2 + i * 0.12:.2f}s")
+    b.add(b.rule(rule, 3, last))
+    ticker(b, ticker_text(entries), rule + 8, LIME, 3)
+    return b.svg(alt_hero(state))
+
+
+def alt_hero(state: dict) -> str:
+    items = []
+    for line in lines(state):
+        status, _ = status_of(line, state)
+        metric = metric_of(line, state)
+        now = f", {metric[0]} {metric[1][0].lower()}" if metric else ""
+        items.append(f"{line['repo'].split('/')[1]} ({status.lower()}{now})")
+    role = DATA["role"].lower()
+    return (
+        f"Departure board: {DATA['name'].title()}, {role[:1].upper() + role[1:]} in {DATA['city'].title()}. Lines: "
+        + "; ".join(items)
+        + ". A ticker scrolls through upstream fixes."
+    )
+
+
+def button(text: str, color: str = TEXT, code: str = "", code_color: str = "", arrow: bool = True) -> str:
+    """A small LED plate used as a link."""
+    pitch, pad = 2.5, 4
+    label = f"{text} →" if arrow else text
+    badge = width(code) + 6 if code else 0
+    cols = 3 + (badge + 4 if code else 0) + width(label) + 3
+    w = int(math.ceil(cols * pitch + 2 * pad + 16))
+    b = Board(w, 11, pitch=pitch, pad=pad, sweep=False, radius=10)
+    col = 3
+    if code:
+        b.add(b.badge(code, col, 2, code_color or color, w=badge))
+        col += badge + 4
+    b.add(b.text(label, col, 2, color))
+    return b.svg(text.title() if not code else f"{text.title()} ({code})")
+
+
+def upstream_board(entries: list[dict], mobile: bool = False) -> str:
+    rows = [e for e in entries if e.get("kind") != "list"]
+    order = {f"{u['repo']}#{u['number']}": i for i, u in enumerate(DATA["upstream"])}
+    rows.sort(key=lambda e: (e["state"] != "merged", order.get(e["key"], len(order))))
+    lists = [e for e in entries if e.get("kind") == "list"]
+    if lists:
+        listed = sum(e["state"] == "merged" for e in lists)
+        rows.append(
+            {
+                "project": "AWESOME LISTS",
+                "result": f"{len(lists)} ENTRIES",
+                "state": "merged" if listed else "open",
+                "status": f"{listed} MERGED" if listed else "IN REVIEW",
+            }
+        )
+    title, sub = "ARRIVALS", "MY FIXES IN OTHER PROJECTS"
+    if mobile:
+        step = 22
+        top = 34
+        b = Board(400, top + len(rows) * step - 4, pitch=2.5, pad=12)
+        last = b.cols - 3
+        b.add(b.text(title, 3, 3, TEXT, scale=2))
+        b.add(b.text(pick((sub, "FIXES IN OTHER PROJECTS"), last - 3), 3, 21, LIME))
+        for i, e in enumerate(rows):
+            row = top + i * step
+            merged = e["state"] == "merged"
+            st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
+            st = e.get("status", st)
+            label = fit(e["project"], last - width(st) - 8)
+            part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
+            if e["result"]:
+                part.append(b.text(pick((e["result"],), last - 3), 3, row + 10, MUTED))
+            b.add(*part)
+        return b.svg(alt_upstream(rows))
+    step = 10
+    top = 39
+    b = Board(840, top + len(rows) * step + 4)
+    last = b.cols - 4
+    b.add(b.text(title, 4, 2, TEXT, scale=2), b.text(sub, last, 9, LIME, align="right"))
+    b.add(b.text("PROJECT", 4, 24, MUTED), b.text("RESULT", 108, 24, MUTED), b.text("STATUS", last, 24, MUTED, align="right"))
+    b.add(b.rule(34, 4, last))
+    for i, e in enumerate(rows):
+        row = top + i * step
+        merged = e["state"] == "merged"
+        st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
+        st = e.get("status", st)
+        label = fit(e["project"], 100)
+        result = pick((e["result"],), last - width(st) - 8 - 108)
+        parts = [b.text(label, 4, row, TEXT), b.text(result, 108, row, MUTED if not merged else TEXT)]
+        parts.append(b.text(st, last, row, color, align="right"))
+        b.lamp(last - width(st) - 4, row, color, blink=not merged)
+        b.add(*parts)
+    return b.svg(alt_upstream(rows))
 
 
 def grouped(n: int) -> str:
@@ -507,7 +843,7 @@ def metric_of(line: dict, state: dict, today: dt.date | None = None) -> tuple[st
         return None
     checked = (f"CHECKED AT {local_time(m['at'])}", f"AT {local_time(m['at'])}")
     if lid == "queryguard":
-        return grouped(m["downloads"]), ("DOWNLOADS FROM PYPI", "PYPI DOWNLOADS", "DOWNLOADS"), ("IN THE LAST 30 DAYS", "IN 30 DAYS", "/ 30 DAYS", "/MO")
+        return grouped(m["downloads"]), ("DOWNLOADS FROM PYPI", "PYPI DOWNLOADS", "DOWNLOADS", "DL/MO"), ("IN THE LAST 30 DAYS", "IN 30 DAYS", "/ 30 DAYS", "/MO")
     if lid == "undercut":
         if m.get("next"):
             days = (dt.datetime.fromisoformat(m["next"].replace("Z", "+00:00")).date() - today).days
@@ -543,7 +879,9 @@ def window(minutes: int) -> str:
 def metric_line(metric: tuple[str, tuple[str, ...], tuple[str, ...]]) -> tuple[str, ...]:
     """The metric on one line, longest wording first."""
     big, first, second = metric
-    return tuple(dict.fromkeys(f"{big} {a}{'' if b.startswith('/M') else ' '}{b}" for a in first for b in second))
+    return tuple(
+        dict.fromkeys(f"{big} {a}{'' if b.startswith('/M') else ' '}{b}" for a in first for b in second if "/" not in a)
+    )
 
 
 def shortenings(parts: list[str]) -> tuple[str, ...]:
@@ -594,196 +932,6 @@ def ticker(b: Board, text: str, row: int, color: str, col0: int = 0) -> None:
     b.over.append(
         f'<g clip-path="url(#{clip})"><g class="tick"><g filter="url(#glow)">{b.path(pts, color, b.p * 0.43)}</g></g></g>'
     )
-
-
-def hero(state: dict, entries: list[dict]) -> str:
-    b = Board(840, 138, reveal=True)
-    last = b.cols - 4
-    head = [
-        b.text(DATA["name"], 4, 5, TEXT, scale=2),
-        b.text(DATA["city"], last, 5, LIME, align="right"),
-        b.text("52.23N 21.01E", last, 13, MUTED, align="right"),
-        b.text(DATA["tagline"], 4, 26, MUTED),
-    ]
-    b.anim(head, "boot")
-    b.add(b.rule(38, 4, last))
-    b.anim(
-        [b.text("LINE", 4, 44, MUTED), b.text("DESTINATION", 32, 44, MUTED), b.text("STATUS", last, 44, MUTED, align="right")],
-        "boot",
-        "animation-delay:.15s",
-    )
-    for i, line in enumerate(DATA["lines"]):
-        row = 57 + i * 13
-        status, color = status_of(line, state)
-        parts = [b.badge(line["code"], 4, row, line["color"]), b.text(line["name"], 32, row, TEXT)]
-        parts.append(b.text(status, last, row, color, align="right"))
-        if "live" in line:
-            b.lamp(last - width(status) - 4, row, color)
-        b.anim(parts, "boot", f"animation-delay:{0.3 + i * 0.12:.2f}s")
-    b.add(b.rule(124, 4, last))
-    ticker(b, ticker_text(entries), 129, LIME, 4)
-    return b.svg(alt_hero(state))
-
-
-def hero_mobile(state: dict, entries: list[dict]) -> str:
-    b = Board(400, 176, pitch=2.5, pad=12)
-    last = b.cols - 3
-    b.anim(
-        [
-            b.text(DATA["first"], 3, 5, TEXT, scale=2),
-            b.text(DATA["last"], 3, 23, TEXT, scale=2),
-            b.text(DATA["city"], 3, 43, LIME),
-            b.text(DATA["role"], 3, 53, MUTED),
-            b.text(DATA["motto"], 3, 63, MUTED),
-        ],
-        "boot",
-    )
-    b.add(b.rule(75, 3, last))
-    for i, line in enumerate(DATA["lines"]):
-        row = 83 + i * 13
-        status, color = status_of(line, state, short=True)
-        parts = [b.badge(line["code"], 3, row, line["color"], w=21), b.text(line["name"], 28, row, TEXT)]
-        if "live" in line:
-            b.lamp(last - 1, row, color)
-        b.anim(parts, "boot", f"animation-delay:{0.2 + i * 0.12:.2f}s")
-    b.add(b.rule(150, 3, last))
-    ticker(b, ticker_text(entries), 158, LIME, 3)
-    return b.svg(alt_hero(state))
-
-
-def alt_hero(state: dict) -> str:
-    lines = []
-    for line in DATA["lines"]:
-        status, _ = status_of(line, state)
-        lines.append(f"{line['name'].title()} ({status.lower()})")
-    return (
-        "Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: "
-        + ", ".join(lines)
-        + ". A ticker scrolls through upstream fixes."
-    )
-
-
-def banner(title: str, sub: str, name: str, short: str = "") -> None:
-    b = Board(840, 16, pad=8)
-    last = b.cols - 4
-    b.add(b.text(title, 4, 1, TEXT, scale=2))
-    b.add(b.text(sub, last, 5, LIME, align="right"))
-    (ASSETS / f"{name}.svg").write_text(b.svg(f"{title.title()}: {sub.lower()}"), encoding="utf-8")
-    m = Board(400, 22, pitch=2.5, pad=8)
-    m.add(m.text(title, 3, 1, TEXT, scale=2))
-    m.add(m.text(pick((sub, short or sub), m.cols - 6), 3, 17, LIME))
-    (ASSETS / f"{name}-mobile.svg").write_text(m.svg(f"{title.title()}: {sub.lower()}"), encoding="utf-8")
-
-
-def wrap(text: str, cols: int) -> list[str]:
-    lines, cur = [], ""
-    for word in text.split():
-        trial = f"{cur} {word}".strip()
-        if width(trial) <= cols or not cur:
-            cur = trial
-        else:
-            lines.append(cur)
-            cur = word
-    return lines + [cur] if cur else lines
-
-
-def place_shot(b: Board, line: dict, col: int, top: float, cols: int, rows: float) -> None:
-    """The app's screenshot in a rounded frame; the image is cropped to fill the box."""
-    data = base64.b64encode((ASSETS / "shots" / f"{line['id']}.jpg").read_bytes()).decode()
-    x, y, w, h = b.ox + col * b.p, top, cols * b.p, rows * b.p
-    clip = b.uid("shot")
-    b.defs.append(f'<clipPath id="{clip}"><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6"/></clipPath>')
-    b.over.append(
-        f'<image href="data:image/jpeg;base64,{data}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
-        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip})"/>'
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="none" '
-        f'stroke="{line["color"]}" stroke-opacity=".55" stroke-width="1.5"/>'
-    )
-
-
-def card_alt(line: dict, state: dict) -> str:
-    alt = f"{line['name'].title()}: {line['about'].lower().replace(' · ', ', ')}."
-    metric = metric_of(line, state)
-    if metric:
-        big, first, second = metric
-        alt += f" {big} {first[0].lower()}, {second[0].lower()}."
-    if (ASSETS / "shots" / f"{line['id']}.jpg").exists():
-        alt += " Screenshot of the app."
-    return alt
-
-
-def project_card(line: dict, state: dict, flip: bool = False) -> str:
-    """Board on one side, the app's screenshot on the other; the app's number under its name."""
-    has_shot = (ASSETS / "shots" / f"{line['id']}.jpg").exists()
-    if not has_shot:
-        print(f"{line['id']}: no screenshot yet; drawing the card without one", file=sys.stderr)
-    b = Board(840, 96)
-    shot_cols = 144 if has_shot else 0
-    gap = 8 if has_shot else 0
-    if flip and has_shot:
-        tx, tend, sx = 4 + shot_cols + gap, b.cols - 4, 4
-    else:
-        tx, tend, sx = 4, b.cols - 4 - shot_cols - gap, b.cols - 4 - shot_cols
-    room = tend - tx
-    status, color = status_of(line, state)
-    b.add(b.badge(line["code"], tx, 4, line["color"]))
-    b.add(b.text(status, tend, 4, color, align="right"))
-    if "live" in line:
-        b.lamp(tend - width(status) - 4, 4, color)
-    b.add(b.text(fit(line["name"], room), tx, 19, TEXT))
-    metric = metric_of(line, state)
-    b.add(b.text(pick(shortenings(line["about"].split(" · ")), room), tx, 31, MUTED))
-    if line.get("stack"):
-        b.add(b.text(pick(shortenings(line["stack"]), room), tx, 41, line["color"]))
-    if metric:
-        big, first, second = metric
-        b.add(b.rule(52, tx, tend))
-        b.add(b.text(fit(big, room // 2), tx, 59, line["color"], scale=2))
-        b.add(b.text(pick(first, room), tx, 78, TEXT))
-        b.add(b.text(pick(second, room), tx, 87, MUTED))
-    if has_shot:
-        h = shot_cols * 10 / 16
-        place_shot(b, line, sx, b.oy + (b.rows - h) * b.p / 2, shot_cols, h)
-    return b.svg(card_alt(line, state))
-
-
-def b_cols_mobile() -> int:
-    return Board(400, 1, pitch=2.5, pad=12).cols
-
-
-def project_card_mobile(line: dict, state: dict) -> str:
-    """Phone version: name, a wide crop of the screenshot, then the number."""
-    has_shot = (ASSETS / "shots" / f"{line['id']}.jpg").exists()
-    metric = metric_of(line, state)
-    shot_rows = 60 if has_shot else 0
-    below = 16 + shot_rows + (6 if has_shot else 0)
-    stacked = False
-    if metric:
-        room = b_cols_mobile() - 3 - 3 - width(fit(metric[0], 70), 2) - 8
-        stacked = width(metric[1][-1]) > room or width(metric[2][-1]) > room
-    b = Board(400, below + (31 if stacked else 22 if metric else 10), pitch=2.5, pad=12)
-    last = b.cols - 3
-    status, color = status_of(line, state)
-    b.add(b.badge(line["code"], 3, 3, line["color"], w=21), b.text(fit(line["name"], last - 36), 28, 3, TEXT))
-    if "live" in line:
-        b.lamp(last - 1, 3, color)
-    else:
-        b.add(b.text(status, last, 3, color, align="right"))
-    if has_shot:
-        place_shot(b, line, 3, b.oy + 16 * b.p, last - 2, shot_rows)
-    if metric:
-        big, first, second = metric
-        big = fit(big, 70)
-        b.add(b.text(big, 3, below, line["color"], scale=2))
-        room = last - 3 - width(big, 2) - 8
-        if width(first[-1]) <= room and width(second[-1]) <= room:
-            b.add(b.text(pick(first, room), last, below, TEXT, align="right"))
-            b.add(b.text(pick(second, room), last, below + 9, MUTED, align="right"))
-        else:  # no room beside the number: one line under it
-            b.add(b.text(pick(metric_line(("", first, second)), last - 3).strip(), 3, below + 18, TEXT))
-    else:
-        b.add(b.text(fit(line["about"].split(" · ")[0], last - 3), 3, below, MUTED))
-    return b.svg(card_alt(line, state))
 
 
 def queryguard_card(line: dict, state: dict) -> str:
@@ -903,78 +1051,6 @@ def queryguard_card_mobile(line: dict, state: dict) -> str:
     )
 
 
-def depot_board(mobile: bool = False) -> str:
-    """Smaller repos, one row each."""
-    items = DATA.get("depot", [])
-    alt = "Also in the depot: " + "; ".join(f"{d['name'].lower()}, {d['about'].lower()}" for d in items) + "."
-    if mobile:
-        b = Board(400, 16 + len(items) * 21, pitch=2.5, pad=12)
-        last = b.cols - 3
-        b.add(b.text("ALSO IN THE DEPOT", 3, 3, MUTED))
-        for i, d in enumerate(items):
-            row = 16 + i * 21
-            b.add(b.text(fit(d["name"], last - 3), 3, row, TEXT))
-            b.add(b.text(pick(shortenings(d["about"].split(" · ")), last - 3), 3, row + 9, MUTED))
-        return b.svg(alt)
-    b = Board(840, 24 + len(items) * 10)
-    last = b.cols - 4
-    b.add(b.text("ALSO IN THE DEPOT", 4, 4, MUTED), b.rule(14, 4, last))
-    for i, d in enumerate(items):
-        row = 20 + i * 10
-        b.add(b.text(fit(d["name"], 76), 4, row, TEXT))
-        b.add(b.text(pick(shortenings(d["about"].split(" · ")), last - 84), 84, row, MUTED))
-    return b.svg(alt)
-
-
-def upstream_board(entries: list[dict], mobile: bool = False) -> str:
-    rows = [e for e in entries if e.get("kind") != "list"]
-    order = {f"{u['repo']}#{u['number']}": i for i, u in enumerate(DATA["upstream"])}
-    rows.sort(key=lambda e: (e["state"] != "merged", order.get(e["key"], len(order))))
-    lists = [e for e in entries if e.get("kind") == "list"]
-    if lists:
-        listed = sum(e["state"] == "merged" for e in lists)
-        rows.append(
-            {
-                "project": "AWESOME LISTS",
-                "result": f"{len(lists)} ENTRIES",
-                "state": "merged" if listed else "open",
-                "status": f"{listed} MERGED" if listed else "IN REVIEW",
-            }
-        )
-    if mobile:
-        step = 22
-        b = Board(400, len(rows) * step, pitch=2.5, pad=12)
-        last = b.cols - 3
-        for i, e in enumerate(rows):
-            row = 3 + i * step
-            merged = e["state"] == "merged"
-            st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
-            st = e.get("status", st)
-            label = fit(e["project"], last - width(st) - 8)
-            part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
-            if e["result"]:
-                part.append(b.text(fit(e["result"], last - 3), 3, row + 10, MUTED))
-            b.add(*part)
-        return b.svg(alt_upstream(rows))
-    step = 10
-    b = Board(840, 28 + len(rows) * step)
-    last = b.cols - 4
-    b.add(b.text("PROJECT", 4, 4, MUTED), b.text("RESULT", 108, 4, MUTED), b.text("STATUS", last, 4, MUTED, align="right"))
-    b.add(b.rule(15, 4, last))
-    for i, e in enumerate(rows):
-        row = 21 + i * step
-        merged = e["state"] == "merged"
-        st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
-        st = e.get("status", st)
-        label = fit(e["project"], 100)
-        result = fit(e["result"], last - width(st) - 8 - 108)
-        parts = [b.text(label, 4, row, TEXT), b.text(result, 108, row, MUTED if not merged else TEXT)]
-        parts.append(b.text(st, last, row, color, align="right"))
-        b.lamp(last - width(st) - 4, row, color, blink=not merged)
-        b.add(*parts)
-    return b.svg(alt_upstream(rows))
-
-
 def alt_upstream(rows: list[dict]) -> str:
     items = [
         f"{e['project'].title()} {e['result'].lower()} ({e.get('status', 'merged' if e['state'] == 'merged' else 'in review').lower()})"
@@ -986,52 +1062,128 @@ def alt_upstream(rows: list[dict]) -> str:
 # ------------------------------------------------------------------- readme
 
 
-def upstream_markdown(entries: list[dict]) -> str:
+def upstream_markdown(entries: list[dict], state: dict) -> str:
     def item(e: dict) -> str:
         repo, n = e["repo"], e["number"]
-        label = repo.split("/")[1]
-        return f"- [{label} #{n}](https://github.com/{repo}/pull/{n}): {e['text']}."
+        return f"- [{repo.split('/')[1]} #{n}](https://github.com/{repo}/pull/{n}): {e['text']}."
 
+    g = state.get("github", {})
     merged = [e for e in entries if e["state"] == "merged"]
     review = [e for e in entries if e["state"] != "merged"]
     out = ["**Merged**", ""] + [item(e) for e in merged] + ["", "**In review**", ""] + [item(e) for e in review]
+    issues = g.get("issues", [])
+    if issues:
+        out += ["", "**Issues I opened**", ""]
+        for i in issues:
+            key = f"{i['repo']}#{i['number']}"
+            text = DATA.get("notes", {}).get(key) or md_escape(i["title"].rstrip("."))
+            out.append(f"- [{i['repo'].split('/')[1]} #{i['number']}]({i['url']}): {text}.")
+    comments = g.get("comments", [])
+    if comments:
+        out += ["", "**Analyses in other projects' issues**", ""]
+        out += [f"- [{c['repo'].split('/')[1]} #{c['number']}]({c['url']}): {md_escape(c['title'].rstrip('.'))}." for c in comments]
+    answers = g.get("answers", [])
+    if answers:
+        out += ["", "**Stack Overflow**", ""]
+        out += [f"- [{md_escape(a['title'])}]({a['url']})" for a in answers]
     return "\n".join(out)
 
 
-def write_readme(entries: list[dict]) -> None:
-    readme = ROOT / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    block = "<!-- upstream:start -->\n" + upstream_markdown(entries) + "\n<!-- upstream:end -->"
-    text = re.sub(r"<!-- upstream:start -->.*?<!-- upstream:end -->", lambda _m: block, text, flags=re.S)
-    readme.write_text(text, encoding="utf-8")
+def picture(name: str, alt: str, href: str = "") -> str:
+    img = (
+        f'<picture>\n    <source media="(max-width: 600px)" srcset="./assets/{name}-mobile.svg" />\n'
+        f'    <img src="./assets/{name}.svg" width="100%" alt="{esc(alt)}" />\n  </picture>'
+    )
+    if href:
+        img = f'<a href="{esc(href)}">\n  {img}\n  </a>'
+    return f'<p align="center">\n  {img}\n</p>'
+
+
+def buttons(items: list[tuple[str, str, str]]) -> str:
+    """items: (asset name, link, alt)."""
+    links = [
+        f'<a href="{esc(href)}"><img src="./assets/{name}.svg" height="40" alt="{esc(alt)}" /></a>' for name, href, alt in items
+    ]
+    return '<p align="center">\n  ' + "\n  ".join(links) + "\n</p>"
+
+
+def write_buttons(state: dict) -> dict[str, list[tuple[str, str, str]]]:
+    """Draw every link plate and return them grouped for the README."""
+    out: dict[str, list[tuple[str, str, str]]] = {"lines": [], "contact": [], "depot": []}
+    btn = ASSETS / "btn"
+    btn.mkdir(exist_ok=True)
+    for old in btn.glob("*.svg"):
+        old.unlink()
+    for line in lines(state):
+        name = f"btn/line-{line['id']}"
+        (ASSETS / f"{name}.svg").write_text(button(line["name"], TEXT, line["code"], line["color"]), encoding="utf-8")
+        what = "Open the app" if "live" in line else "Open the repository"
+        out["lines"].append((name, line["link"], f"{what}: {line['repo'].split('/')[1]}"))
+    for label, href in contacts(state):
+        name = f"btn/contact-{label.lower()}"
+        (ASSETS / f"{name}.svg").write_text(button(label, LIME), encoding="utf-8")
+        out["contact"].append((name, href, {"LINKEDIN": "LinkedIn"}.get(label, label.title())))
+    (ASSETS / "btn/depot.svg").write_text(button("ALSO ON GITHUB", MUTED, arrow=False), encoding="utf-8")
+    for repo in depot(state):
+        name = f"btn/repo-{re.sub(r'[^a-z0-9-]', '-', repo['name'].lower())}"
+        (ASSETS / f"{name}.svg").write_text(button(repo["name"].upper(), TEXT), encoding="utf-8")
+        href = repo["homepage"] if is_app(repo["homepage"]) else repo["url"]
+        out["depot"].append((name, href, f"{repo['name']}: {repo['description']}"))
+    return out
+
+
+def write_readme(state: dict, entries: list[dict], plates: dict) -> None:
+    qg = next((line for line in lines(state) if line["id"] == "queryguard"), None)
+    parts = [
+        "<!-- Generated by tools/build.py; edit data/profile.json or the generator, not this file. -->",
+        picture("hero", alt_hero(state)),
+        buttons(plates["lines"]),
+        buttons(plates["contact"]),
+    ]
+    if qg:
+        parts.append(
+            picture(
+                "line-queryguard",
+                "pytest-queryguard: a test of pretix's organizer-level order list fails with an N+1, "
+                "then passes after the fix with 25 queries for 50 orders instead of 367.",
+                qg["url"],
+            )
+        )
+    parts.append(picture("upstream", alt_upstream_short(entries)))
+    parts.append(
+        "<details>\n  <summary>All pull requests, issues and answers, with links</summary>\n\n"
+        + upstream_markdown(entries, state)
+        + "\n\n</details>"
+    )
+    if plates["depot"]:
+        depot_plates = [("btn/depot", f"https://github.com/{DATA['login']}?tab=repositories", "All repositories")]
+        parts.append(buttons(depot_plates + plates["depot"]))
+    parts.append(
+        '<p align="center"><sub>Drawn by <a href="./tools/build.py">tools/build.py</a> and refreshed daily by GitHub Actions '
+        "from GitHub, PyPI and each app's own API.</sub></p>"
+    )
+    (ROOT / "README.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+
+
+def alt_upstream_short(entries: list[dict]) -> str:
+    merged = sum(e["state"] == "merged" for e in entries)
+    return f"Arrivals board of my pull requests to other projects: {merged} merged, {len(entries) - merged} in review."
 
 
 def main() -> None:
     offline = "--offline" in sys.argv
     state = refresh_state(offline)
-    if not offline:
-        refresh_shots()
     entries = upstream_entries(state)
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / "hero.svg").write_text(hero(state, entries), encoding="utf-8")
     (ASSETS / "hero-mobile.svg").write_text(hero_mobile(state, entries), encoding="utf-8")
-    flip = True
-    for line in DATA["lines"]:
-        if line["id"] == "queryguard":
-            svg, mobile = queryguard_card(line, state), queryguard_card_mobile(line, state)
-        else:
-            flip = not flip
-            svg, mobile = project_card(line, state, flip), project_card_mobile(line, state)
-        (ASSETS / f"line-{line['id']}.svg").write_text(svg, encoding="utf-8")
-        (ASSETS / f"line-{line['id']}-mobile.svg").write_text(mobile, encoding="utf-8")
-    (ASSETS / "depot.svg").write_text(depot_board(), encoding="utf-8")
-    (ASSETS / "depot-mobile.svg").write_text(depot_board(mobile=True), encoding="utf-8")
+    qg = next((line for line in lines(state) if line["id"] == "queryguard"), None)
+    if qg:
+        (ASSETS / "line-queryguard.svg").write_text(queryguard_card(qg, state), encoding="utf-8")
+        (ASSETS / "line-queryguard-mobile.svg").write_text(queryguard_card_mobile(qg, state), encoding="utf-8")
     (ASSETS / "upstream.svg").write_text(upstream_board(entries), encoding="utf-8")
     (ASSETS / "upstream-mobile.svg").write_text(upstream_board(entries, mobile=True), encoding="utf-8")
-    banner("LINES", "WHAT I BUILD AND RUN", "banner-lines")
-    banner("ARRIVALS", "MY FIXES IN OTHER PROJECTS", "banner-upstream", "FIXES IN OTHER PROJECTS")
-    banner("TERMINUS", "THANKS FOR RIDING", "banner-end")
-    write_readme(entries)
+    write_readme(state, entries, write_buttons(state))
     STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

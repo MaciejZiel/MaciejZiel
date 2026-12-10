@@ -4,6 +4,219 @@
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
     }
   },
+  "github": {
+    "answers": [],
+    "comments": [
+      {
+        "number": 1064,
+        "repo": "AutomatosAI/automatos-ai",
+        "title": "Marketplace list: 2 extra queries per agent, and fetches every row when `type` is omitted",
+        "url": "https://github.com/AutomatosAI/automatos-ai/issues/1064"
+      },
+      {
+        "number": 18118,
+        "repo": "mrveiss/AutoBot-AI",
+        "title": "perf(db): audit list endpoints for N+1 queries — 79 relationships, loader options in 5 files, no per-request statement count",
+        "url": "https://github.com/mrveiss/AutoBot-AI/issues/18118"
+      },
+      {
+        "number": 1509,
+        "repo": "crocodilestick/Calibre-Web-Automated",
+        "title": "[bug] get_filtered_book() eager-loads 9 relationships on every /cover/ request — ~550 ms per cover on large libraries",
+        "url": "https://github.com/crocodilestick/Calibre-Web-Automated/issues/1509"
+      },
+      {
+        "number": 23038,
+        "repo": "galaxyproject/galaxy",
+        "title": "History export/archive hangs with many datasets due to N+1 lazy-load queries (~9N extra SQL round-trips)",
+        "url": "https://github.com/galaxyproject/galaxy/issues/23038"
+      },
+      {
+        "number": 492,
+        "repo": "the-momentum/open-wearables",
+        "title": "N+1 query in sync_vendor_data - batch data_source lookups and event_record inserts",
+        "url": "https://github.com/the-momentum/open-wearables/issues/492"
+      },
+      {
+        "number": 1239,
+        "repo": "django-commons/django-simple-history",
+        "title": "bulk_create_with_history N+1 when model has unique_together constraint",
+        "url": "https://github.com/django-commons/django-simple-history/issues/1239"
+      },
+      {
+        "number": 10651,
+        "repo": "pytest-dev/pytest",
+        "title": "Pytester.syspathinsert() has no effect when using runpytest_subprocess()",
+        "url": "https://github.com/pytest-dev/pytest/issues/10651"
+      }
+    ],
+    "issues": [
+      {
+        "number": 274,
+        "repo": "humiaozuzu/awesome-flask",
+        "title": "Add: pytest-queryguard",
+        "url": "https://github.com/humiaozuzu/awesome-flask/issues/274"
+      },
+      {
+        "number": 6782,
+        "repo": "fecgov/openFEC",
+        "title": "The test-time nplusone check does not detect anything on SQLAlchemy 2.0",
+        "url": "https://github.com/fecgov/openFEC/issues/6782"
+      },
+      {
+        "number": 1397,
+        "repo": "pytest-dev/pytest-xdist",
+        "title": "is_xdist_controller() can't be used from config-only hooks and raises when xdist is disabled",
+        "url": "https://github.com/pytest-dev/pytest-xdist/issues/1397"
+      }
+    ],
+    "pinned": [
+      {
+        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
+        "homepage": "https://contrail.maciejzielinski.dev",
+        "name": "contrail",
+        "repo": "MaciejZiel/contrail",
+        "url": "https://github.com/MaciejZiel/contrail"
+      },
+      {
+        "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
+        "homepage": "https://gravity.maciejzielinski.dev",
+        "name": "gravity_studio",
+        "repo": "MaciejZiel/gravity_studio",
+        "url": "https://github.com/MaciejZiel/gravity_studio"
+      },
+      {
+        "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
+        "homepage": "",
+        "name": "pgqueue",
+        "repo": "MaciejZiel/pgqueue",
+        "url": "https://github.com/MaciejZiel/pgqueue"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "repo": "MaciejZiel/pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
+        "homepage": "https://reroute.maciejzielinski.dev",
+        "name": "Reroute",
+        "repo": "MaciejZiel/Reroute",
+        "url": "https://github.com/MaciejZiel/Reroute"
+      },
+      {
+        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
+        "homepage": "",
+        "name": "undercut",
+        "repo": "MaciejZiel/undercut",
+        "url": "https://github.com/MaciejZiel/undercut"
+      }
+    ],
+    "releases": {
+      "MaciejZiel/pgqueue": "v0.1.0"
+    },
+    "repos": [
+      {
+        "description": "Personal GitHub profile README – junior backend developer focused on Python.",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
+        "homepage": "",
+        "name": "pgqueue",
+        "url": "https://github.com/MaciejZiel/pgqueue"
+      },
+      {
+        "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
+        "homepage": "https://gravity.maciejzielinski.dev",
+        "name": "gravity_studio",
+        "url": "https://github.com/MaciejZiel/gravity_studio"
+      },
+      {
+        "description": "Interactive desktop visualizer for hydrogen-like atomic orbitals built with Python, PySide6, NumPy, and ModernGL.",
+        "homepage": "",
+        "name": "quantum_orbital_visualizer",
+        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
+      },
+      {
+        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
+        "homepage": "https://status.maciejzielinski.dev",
+        "name": "server-status",
+        "url": "https://github.com/MaciejZiel/server-status"
+      },
+      {
+        "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
+        "homepage": "https://maciejziel.github.io/gtfs-rt-kit/",
+        "name": "gtfs-rt-kit",
+        "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
+      },
+      {
+        "description": "Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord",
+        "homepage": "",
+        "name": "plan-bot",
+        "url": "https://github.com/MaciejZiel/plan-bot"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
+        "homepage": "",
+        "name": "pytest-pghealth",
+        "url": "https://github.com/MaciejZiel/pytest-pghealth"
+      },
+      {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
+      },
+      {
+        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
+        "homepage": "",
+        "name": "undercut",
+        "url": "https://github.com/MaciejZiel/undercut"
+      },
+      {
+        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
+        "homepage": "https://reroute.maciejzielinski.dev",
+        "name": "Reroute",
+        "url": "https://github.com/MaciejZiel/Reroute"
+      },
+      {
+        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
+        "homepage": "",
+        "name": "verso",
+        "url": "https://github.com/MaciejZiel/verso"
+      },
+      {
+        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
+        "homepage": "https://contrail.maciejzielinski.dev",
+        "name": "contrail",
+        "url": "https://github.com/MaciejZiel/contrail"
+      },
+      {
+        "description": "Personal portfolio website built with Vite, React and TypeScript",
+        "homepage": "https://maciejzielinski.dev",
+        "name": "maciej-zielinski-portfolio",
+        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
+      }
+    ],
+    "social": [
+      [
+        "linkedin",
+        "https://www.linkedin.com/in/maciej-zieliński-28669b3a4/"
+      ]
+    ],
+    "website": "maciejzielinski.dev"
+  },
   "live": {
     "contrail": true,
     "gravity": true,
@@ -12,26 +225,104 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 9246,
-      "at": "2026-12-10T21:44:43.744702+00:00",
+      "aircraft": 8601,
+      "at": "2026-12-10T22:33:45.508596+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-10T21:44:43.744702+00:00",
+      "at": "2026-12-10T22:33:45.508596+00:00",
       "downloads": 1268
     },
     "reroute": {
-      "at": "2026-12-10T21:44:43.744702+00:00",
-      "on_time": 0.7050021383799099,
-      "vehicles": 882,
+      "at": "2026-12-10T22:33:45.508596+00:00",
+      "on_time": 0.7216201887931857,
+      "vehicles": 666,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-10T21:44:43.744702+00:00",
+      "at": "2026-12-10T22:33:45.508596+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
       "season_over": true
+    }
+  },
+  "pr_info": {
+    "babybuddy/babybuddy#1207": {
+      "result": "LOAD THE CHILD AND TAGS OF LIST ENTRIES WITH THE PAGE",
+      "title": "fix(core): load the child and tags of list entries with the page"
+    },
+    "cleder/awesome-python-testing#135": {
+      "result": "ADD PYTEST-QUERYGUARD TO TOOLS",
+      "title": "Add pytest-queryguard to Tools"
+    },
+    "conda-forge/staged-recipes#35938": {
+      "result": "ADD PYTEST-QUERYGUARD",
+      "title": "Add pytest-queryguard"
+    },
+    "dahlia/awesome-sqlalchemy#85": {
+      "result": "ADD PYTEST-QUERYGUARD TO TESTING SECTION",
+      "title": "Add pytest-queryguard to Testing section"
+    },
+    "django-guardian/django-guardian#1080": {
+      "result": "LOOK UP ORPHAN OBJECT PERMISSIONS PER CONTENT TYPE, NOT PER PERMISSION",
+      "title": "Look up orphan object permissions per content type, not per permission"
+    },
+    "jowilf/starlette-admin#970": {
+      "result": "RUN THE CREATE/EDIT SAVEPOINT OFF THE EVENT LOOP FOR SYNC SESSIONS",
+      "title": "fix(sqla): run the create/edit savepoint off the event loop for sync sessions"
+    },
+    "jowilf/starlette-admin#971": {
+      "result": "READ THE PK FOR COMMITTED EVENTS BEFORE THE COMMIT",
+      "title": "fix(sqla): read the pk for committed events before the commit"
+    },
+    "kvesteri/sqlalchemy-utils#838": {
+      "result": "INSTALL THE PACKAGE ON READ THE DOCS SO AUTODOC CAN IMPORT IT",
+      "title": "Install the package on Read the Docs so autodoc can import it"
+    },
+    "litestar-org/awesome-litestar#23": {
+      "result": "ADD PYTEST-QUERYGUARD TO DEVELOPER TOOLS",
+      "title": "docs: add pytest-queryguard to Developer Tools"
+    },
+    "mealie-recipes/mealie#9173": {
+      "result": "RELOAD ROWS FROM CREATE_MANY IN ONE QUERY",
+      "title": "fix: reload rows from create_many in one query"
+    },
+    "mjhea0/awesome-flask#59": {
+      "result": "ADD PYTEST-QUERYGUARD TO DEVELOPER TOOLS > TESTING",
+      "title": "Add pytest-queryguard to Developer Tools > Testing"
+    },
+    "mlflow/mlflow#28458": {
+      "result": "EAGER-LOAD TRACE RELATIONSHIPS IN `BATCH_GET_TRACE_INFOS`",
+      "title": "Eager-load trace relationships in `batch_get_trace_infos`"
+    },
+    "mlflow/mlflow#28459": {
+      "result": "EAGER-LOAD RESOLVED VERSION TAGS AND SERVER ALIASES IN `SEARCH_MCP_ACCESS_ENDPOINTS`",
+      "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
+    },
+    "pretix/pretix#6856": {
+      "result": "8→6 QUERIES",
+      "title": "API: Avoid one event query per row in organizer-level order and invoice lists"
+    },
+    "pytest-dev/pytest#15164": {
+      "result": "MAKE PYTESTER.SYSPATHINSERT() AFFECT SUBPROCESSES",
+      "title": "Make Pytester.syspathinsert() affect subprocesses"
+    },
+    "smithyhq/sqladmin#1173": {
+      "result": "EAGER-LOAD RELATIONSHIPS ON DOTTED LIST COLUMNS",
+      "title": "fix: eager-load relationships on dotted list columns"
+    },
+    "smithyhq/sqladmin#1182": {
+      "result": "RUN ARBITRARY QUERIES IN A WORKER THREAD FOR SYNC SESSIONS",
+      "title": "fix: run arbitrary queries in a worker thread for sync sessions"
+    },
+    "smithyhq/sqladmin#1183": {
+      "result": "LOAD FORM RELATIONS BEFORE ON_MODEL_CHANGE FOR SYNC SESSIONS",
+      "title": "fix: load form relations before on_model_change for sync sessions"
+    },
+    "wger-project/wger#2630": {
+      "result": "LOAD INGREDIENT IMAGES WITH THE INGREDIENT OVERVIEW",
+      "title": "Load ingredient images with the ingredient overview"
     }
   },
   "prs": {
@@ -56,7 +347,6 @@
     "wger-project/wger#2630": "open"
   },
   "pypi": {
-    "latest": "1.1.0",
-    "releases": 25
+    "pytest-queryguard": "1.1.0"
   }
 }

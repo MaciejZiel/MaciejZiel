@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="52" viewBox="0 0 232 52" role="img" aria-label="Also On Github">
+<title>Also On Github</title>
+<defs>
+<pattern id="grid" x="12.25" y="12.00" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r="0.75" fill="#161e1a"/></pattern>
+<clipPath id="panel"><rect x="10.2" y="10.0" width="211.5" height="31.5" rx="6"/></clipPath>
+<linearGradient id="sweepfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f958" stop-opacity="0"/><stop offset=".85" stop-color="#c8f958" stop-opacity=".05"/><stop offset="1" stop-color="#c8f958" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-2%" y="-10%" width="104%" height="120%"><feGaussianBlur stdDeviation="1.38" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>
+.blink{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.boot{animation:boot .9s linear both}
+@keyframes boot{0%{opacity:0}35%{opacity:1}48%{opacity:.25}62%,100%{opacity:1}}
+.sweep{animation:sweep 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%{transform:translateY(-40px)}60%,100%{transform:translateY(68px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tick{transform:none!important}.fail{opacity:0!important}.pass{opacity:1!important}}
+</style>
+<rect x="1" y="1" width="230" height="50" rx="10" fill="#111613" stroke="#26302b" stroke-width="2"/>
+<rect x="4.2" y="4.0" width="223.5" height="43.5" rx="10" fill="#090c0b"/>
+<rect x="12.2" y="12.0" width="207.5" height="27.5" fill="url(#grid)"/>
+<g filter="url(#glow)"><path d="M23.5 18.2h0M26.0 18.2h0M28.5 18.2h0M21.0 20.8h0M31.0 20.8h0M21.0 23.2h0M31.0 23.2h0M21.0 25.8h0M23.5 25.8h0M26.0 25.8h0M28.5 25.8h0M31.0 25.8h0M21.0 28.2h0M31.0 28.2h0M21.0 30.8h0M31.0 30.8h0M21.0 33.2h0M31.0 33.2h0M36.0 18.2h0M36.0 20.8h0M36.0 23.2h0M36.0 25.8h0M36.0 28.2h0M36.0 30.8h0M36.0 33.2h0M38.5 33.2h0M41.0 33.2h0M43.5 33.2h0M46.0 33.2h0M53.5 18.2h0M56.0 18.2h0M58.5 18.2h0M61.0 18.2h0M51.0 20.8h0M51.0 23.2h0M53.5 25.8h0M56.0 25.8h0M58.5 25.8h0M61.0 28.2h0M61.0 30.8h0M51.0 33.2h0M53.5 33.2h0M56.0 33.2h0M58.5 33.2h0M68.5 18.2h0M71.0 18.2h0M73.5 18.2h0M66.0 20.8h0M76.0 20.8h0M66.0 23.2h0M76.0 23.2h0M66.0 25.8h0M76.0 25.8h0M66.0 28.2h0M76.0 28.2h0M66.0 30.8h0M76.0 30.8h0M68.5 33.2h0M71.0 33.2h0M73.5 33.2h0M93.5 18.2h0M96.0 18.2h0M98.5 18.2h0M91.0 20.8h0M101.0 20.8h0M91.0 23.2h0M101.0 23.2h0M91.0 25.8h0M101.0 25.8h0M91.0 28.2h0M101.0 28.2h0M91.0 30.8h0M101.0 30.8h0M93.5 33.2h0M96.0 33.2h0M98.5 33.2h0M106.0 18.2h0M116.0 18.2h0M106.0 20.8h0M116.0 20.8h0M106.0 23.2h0M108.5 23.2h0M116.0 23.2h0M106.0 25.8h0M111.0 25.8h0M116.0 25.8h0M106.0 28.2h0M113.5 28.2h0M116.0 28.2h0M106.0 30.8h0M116.0 30.8h0M106.0 33.2h0M116.0 33.2h0M133.5 18.2h0M136.0 18.2h0M138.5 18.2h0M131.0 20.8h0M141.0 20.8h0M131.0 23.2h0M131.0 25.8h0M136.0 25.8h0M138.5 25.8h0M141.0 25.8h0M131.0 28.2h0M141.0 28.2h0M131.0 30.8h0M141.0 30.8h0M133.5 33.2h0M136.0 33.2h0M138.5 33.2h0M141.0 33.2h0M146.0 18.2h0M148.5 18.2h0M151.0 18.2h0M148.5 20.8h0M148.5 23.2h0M148.5 25.8h0M148.5 28.2h0M148.5 30.8h0M146.0 33.2h0M148.5 33.2h0M151.0 33.2h0M156.0 18.2h0M158.5 18.2h0M161.0 18.2h0M163.5 18.2h0M166.0 18.2h0M161.0 20.8h0M161.0 23.2h0M161.0 25.8h0M161.0 28.2h0M161.0 30.8h0M161.0 33.2h0M171.0 18.2h0M181.0 18.2h0M171.0 20.8h0M181.0 20.8h0M171.0 23.2h0M181.0 23.2h0M171.0 25.8h0M173.5 25.8h0M176.0 25.8h0M178.5 25.8h0M181.0 25.8h0M171.0 28.2h0M181.0 28.2h0M171.0 30.8h0M181.0 30.8h0M171.0 33.2h0M181.0 33.2h0M186.0 18.2h0M196.0 18.2h0M186.0 20.8h0M196.0 20.8h0M186.0 23.2h0M196.0 23.2h0M186.0 25.8h0M196.0 25.8h0M186.0 28.2h0M196.0 28.2h0M186.0 30.8h0M196.0 30.8h0M188.5 33.2h0M191.0 33.2h0M193.5 33.2h0M201.0 18.2h0M203.5 18.2h0M206.0 18.2h0M208.5 18.2h0M201.0 20.8h0M211.0 20.8h0M201.0 23.2h0M211.0 23.2h0M201.0 25.8h0M203.5 25.8h0M206.0 25.8h0M208.5 25.8h0M201.0 28.2h0M211.0 28.2h0M201.0 30.8h0M211.0 30.8h0M201.0 33.2h0M203.5 33.2h0M206.0 33.2h0M208.5 33.2h0" fill="none" stroke="#8b9991" stroke-width="2.15" stroke-linecap="round"/></g>
+
+
+</svg>
