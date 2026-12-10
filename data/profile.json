@@ -3,7 +3,9 @@
   "first": "MACIEJ",
   "last": "ZIELIŃSKI",
   "city": "WARSAW",
-  "tagline": "PYTHON BACKEND · OPEN TO JUNIOR ROLES",
+  "tagline": "PYTHON BACKEND ENGINEER · BUILDS · SHIPS · RUNS",
+  "role": "PYTHON BACKEND ENGINEER",
+  "motto": "BUILDS · SHIPS · RUNS",
   "lines": [
     {
       "id": "queryguard",
@@ -18,24 +20,34 @@
       "code": "F1",
       "name": "UNDERCUT",
       "color": "#7be4b8",
-      "about": "F1 STATS SINCE 1950 · REPLAY · PREDICTIONS",
+      "about": "F1 SINCE 1950 · RACE REPLAY · PREDICTIONS",
       "live": "https://undercut.maciejzielinski.dev",
       "shot": {
         "repo": "MaciejZiel/undercut",
         "path": "docs/img/home.png"
-      }
+      },
+      "stack": [
+        "DJANGO",
+        "POSTGRESQL",
+        "NEXT.JS"
+      ]
     },
     {
       "id": "contrail",
       "code": "747",
       "name": "CONTRAIL",
       "color": "#f07887",
-      "about": "REAL-TIME FLIGHT TRACKER · WEBGL MAP",
+      "about": "LIVE FLIGHT MAP · WEBGL",
       "live": "https://contrail.maciejzielinski.dev",
       "shot": {
         "repo": "MaciejZiel/contrail",
         "path": "docs/screenshots/live-panel.webp"
-      }
+      },
+      "stack": [
+        "STARLETTE",
+        "SVELTE",
+        "MAPLIBRE"
+      ]
     },
     {
       "id": "reroute",
@@ -47,18 +59,45 @@
       "shot": {
         "repo": "MaciejZiel/Reroute",
         "path": "docs/screenshots/line.png"
-      }
+      },
+      "stack": [
+        "FASTAPI",
+        "LIGHTGBM",
+        "MAPLIBRE"
+      ]
     },
     {
       "id": "gravity",
       "code": "SOL",
       "name": "GRAVITY STUDIO",
       "color": "#d4a5e0",
-      "about": "SOLAR SYSTEM · JPL ORBITS · THREE.JS",
+      "about": "SOLAR SYSTEM · JPL ORBITS",
       "live": "https://gravity.maciejzielinski.dev",
       "shot": {
         "live": true
-      }
+      },
+      "stack": [
+        "THREE.JS",
+        "PYGAME",
+        "JPL"
+      ]
+    }
+  ],
+  "depot": [
+    {
+      "name": "PGQUEUE",
+      "about": "JOB QUEUE ON POSTGRESQL · SKIP LOCKED · LEASES",
+      "repo": "MaciejZiel/pgqueue"
+    },
+    {
+      "name": "CLIP_TO_TEXT",
+      "about": "LOCAL TRANSCRIPTION · SRT EXPORT",
+      "repo": "MaciejZiel/clip_to_text"
+    },
+    {
+      "name": "PLAN-BOT",
+      "about": "TIMETABLE BOT · TELEGRAM · DISCORD",
+      "repo": "MaciejZiel/plan-bot"
     }
   ],
   "upstream": [

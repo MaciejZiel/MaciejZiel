@@ -1,51 +1,83 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend developer in Warsaw, open to junior roles. Lines: pytest-queryguard, Undercut, Contrail, Reroute and Gravity Studio, each with its live status. A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: pytest-queryguard, Undercut, Contrail, Reroute and Gravity Studio, each with its live status. A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
-I'm a junior Python backend developer and a fourth-year Computer Science student at PJATK in Warsaw. I write REST APIs, data pipelines and test tooling, and I host and run everything on this board myself.
-
-**Looking for a junior backend / Python role or internship, in Warsaw or remote.**
+<p align="center"><a href="https://maciejzielinski.dev/">Portfolio</a> · <a href="https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/">LinkedIn</a> · <a href="mailto:zielinski.macio@gmail.com">zielinski.macio@gmail.com</a> · <a href="https://status.maciejzielinski.dev">System status</a></p>
 
 <p align="center">
-  <a href="https://maciejzielinski.dev/">Portfolio</a> ·
-  <a href="https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/">LinkedIn</a> ·
-  <a href="mailto:zielinski.macio@gmail.com">zielinski.macio@gmail.com</a> ·
-  <a href="https://status.maciejzielinski.dev">System status</a>
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/banner-lines-mobile.svg" />
+    <img src="./assets/banner-lines.svg" width="100%" alt="Lines: what I build and run" />
+  </picture>
 </p>
 
-<p align="center"><img src="./assets/banner-lines.svg" width="100%" alt="Lines: what I build and run" /></p>
+<p align="center">
+  <a href="https://github.com/MaciejZiel/pytest-queryguard">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/line-queryguard-mobile.svg" />
+    <img src="./assets/line-queryguard.svg" width="100%" alt="pytest-queryguard: a test of pretix's organizer-level order list fails with an N+1, then passes after the fix with 25 queries for 50 orders instead of 367." />
+  </picture>
+  </a>
+</p>
+<p align="center"><a href="https://github.com/MaciejZiel/pytest-queryguard">Source</a> · <a href="https://pypi.org/project/pytest-queryguard/">PyPI</a> · <a href="https://maciejziel.github.io/pytest-queryguard/">Docs</a> · <a href="https://github.com/pretix/pretix/pull/6856">pretix#6856</a></p>
 
-<p align="center"><a href="https://github.com/MaciejZiel/pytest-queryguard"><img src="./assets/line-queryguard.svg" width="100%" alt="pytest-queryguard on the board: a test of pretix's organizer-level order list fails with an N+1, then passes after the fix with 25 queries for 50 orders instead of 367." /></a></p>
+<p align="center">
+  <a href="https://undercut.maciejzielinski.dev">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/line-undercut-mobile.svg" />
+    <img src="./assets/line-undercut.svg" width="100%" alt="Undercut: F1 stats since 1950, race replay and predictions. Django, PostgreSQL and Next.js. Screenshot of the race weekend page." />
+  </picture>
+  </a>
+</p>
+<p align="center"><a href="https://undercut.maciejzielinski.dev">Open the app</a> · <a href="https://github.com/MaciejZiel/undercut">Source</a></p>
 
-**pytest-queryguard** fails a test when it sends N+1 queries and points to the line and the fix. SQLAlchemy 2 (sync and async) and Django, query budgets, a missing-index check, a VS Code extension and a GitHub Action. The run above is real: pretix's test suite, fixed upstream in [pretix#6856](https://github.com/pretix/pretix/pull/6856).
-[Source](https://github.com/MaciejZiel/pytest-queryguard) · [PyPI](https://pypi.org/project/pytest-queryguard/) · [Docs](https://maciejziel.github.io/pytest-queryguard/)
+<p align="center">
+  <a href="https://contrail.maciejzielinski.dev">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/line-contrail-mobile.svg" />
+    <img src="./assets/line-contrail.svg" width="100%" alt="Contrail: real-time flight tracker with a WebGL map. Starlette, Svelte and MapLibre. Screenshot of a flight panel over the map of Europe." />
+  </picture>
+  </a>
+</p>
+<p align="center"><a href="https://contrail.maciejzielinski.dev">Open the app</a> · <a href="https://github.com/MaciejZiel/contrail">Source</a></p>
 
-<p align="center"><a href="https://undercut.maciejzielinski.dev"><img src="./assets/line-undercut.svg" width="100%" alt="Undercut: F1 stats since 1950, race replay and predictions. Screenshot of the race weekend page." /></a></p>
+<p align="center">
+  <a href="https://reroute.maciejzielinski.dev">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/line-reroute-mobile.svg" />
+    <img src="./assets/line-reroute.svg" width="100%" alt="Reroute: live Warsaw transit map with LightGBM delay prediction. FastAPI and MapLibre. Screenshot of a bus line on the map." />
+  </picture>
+  </a>
+</p>
+<p align="center"><a href="https://reroute.maciejzielinski.dev">Open the app</a> · <a href="https://github.com/MaciejZiel/Reroute">Source</a></p>
 
-**Undercut** has Formula 1 stats since 1950, race analysis and replay, and a podium prediction game. It's a Django modular monolith with a PostgreSQL transactional outbox and a Next.js frontend, self-hosted.
-[Open the app](https://undercut.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/undercut)
+<p align="center">
+  <a href="https://gravity.maciejzielinski.dev">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/line-gravity-mobile.svg" />
+    <img src="./assets/line-gravity.svg" width="100%" alt="Gravity Studio: the Solar System with JPL orbits, in Three.js and Pygame. Screenshot of the inner Solar System." />
+  </picture>
+  </a>
+</p>
+<p align="center"><a href="https://gravity.maciejzielinski.dev">Open the app</a> · <a href="https://github.com/MaciejZiel/gravity_studio">Source</a></p>
 
-<p align="center"><a href="https://contrail.maciejzielinski.dev"><img src="./assets/line-contrail.svg" width="100%" alt="Contrail: real-time flight tracker with a WebGL map. Screenshot of a flight panel over the map of Europe." /></a></p>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/depot-mobile.svg" />
+    <img src="./assets/depot.svg" width="100%" alt="Also in the depot: pgqueue, a job queue on PostgreSQL; clip_to_text, local video transcription; plan-bot, a timetable bot for Telegram and Discord." />
+  </picture>
+</p>
+<p align="center"><a href="https://github.com/MaciejZiel/pgqueue">pgqueue</a> · <a href="https://github.com/MaciejZiel/clip_to_text">clip_to_text</a> · <a href="https://github.com/MaciejZiel/plan-bot">plan-bot</a></p>
 
-**Contrail** is a self-hosted real-time flight tracker with a WebGL map, a photo per aircraft, the full track and the route ahead.
-[Open the app](https://contrail.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/contrail)
-
-<p align="center"><a href="https://reroute.maciejzielinski.dev"><img src="./assets/line-reroute.svg" width="100%" alt="Reroute: Warsaw transit with delay prediction. Screenshot of a bus line on the map with its departures." /></a></p>
-
-**Reroute** is a live Warsaw transit map with delays, plus a LightGBM model that predicts arrival delays (about 9% lower error than a persistence baseline on held-out data).
-[Open the app](https://reroute.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/Reroute)
-
-<p align="center"><a href="https://gravity.maciejzielinski.dev"><img src="./assets/line-gravity.svg" width="100%" alt="Gravity Studio: the Solar System with JPL orbits in Three.js. Screenshot of the inner Solar System." /></a></p>
-
-**Gravity Studio** is an interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with orbital elements from JPL and textures from Solar System Scope.
-[Open the app](https://gravity.maciejzielinski.dev) · [Source](https://github.com/MaciejZiel/gravity_studio)
-
-Also on GitHub: [clip_to_text](https://github.com/MaciejZiel/clip_to_text), local video-to-text transcription with queued jobs and SRT export; [pgqueue](https://github.com/MaciejZiel/pgqueue), a background job queue on PostgreSQL (`SKIP LOCKED`, leases, retries); and [plan-bot](https://github.com/MaciejZiel/plan-bot), a Telegram and Discord bot for university timetables.
-
-<p align="center"><img src="./assets/banner-upstream.svg" width="100%" alt="Arrivals: my fixes in other projects" /></p>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/banner-upstream-mobile.svg" />
+    <img src="./assets/banner-upstream.svg" width="100%" alt="Arrivals: my fixes in other projects" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>
@@ -93,11 +125,16 @@ Also on GitHub: [clip_to_text](https://github.com/MaciejZiel/clip_to_text), loca
 
 </details>
 
-<p align="center"><img src="./assets/banner-end.svg" width="100%" alt="Terminus: thanks for riding" /></p>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/banner-end-mobile.svg" />
+    <img src="./assets/banner-end.svg" width="100%" alt="Terminus: thanks for riding" />
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://maciejzielinski.dev/">Portfolio</a> ·
   <a href="https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/">LinkedIn</a> ·
   <a href="mailto:zielinski.macio@gmail.com">zielinski.macio@gmail.com</a><br />
-  <sub>Boards are drawn by <a href="./tools/build.py">tools/build.py</a> and refreshed daily by GitHub Actions: app status, the latest PyPI release and the state of every pull request.</sub>
+  <sub>Boards are drawn by <a href="./tools/build.py">tools/build.py</a> and refreshed daily by GitHub Actions: app status, numbers from each app's API, the latest PyPI release and the state of every pull request.</sub>
 </p>

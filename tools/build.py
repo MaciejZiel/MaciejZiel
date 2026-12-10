@@ -13,7 +13,9 @@ so an offline run, or a failed request, reuses the last known values.
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -285,7 +287,8 @@ def refresh_state(offline: bool) -> dict:
                 state["pypi"] = {"latest": info["info"]["version"], "releases": releases}
             except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
                 pass
-    known = {f"{u['repo']}#{u['number']}" for u in DATA["upstream"]}
+    refresh_metrics(state)
+    known ={f"{u['repo']}#{u['number']}" for u in DATA["upstream"]}
     try:
         q = "author:MaciejZiel+type:pr+is:public"
         _s, body = fetch(f"https://api.github.com/search/issues?q={q}&per_page=100", token)
@@ -309,6 +312,77 @@ def refresh_state(offline: bool) -> dict:
         except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
             pass
     return state
+
+
+def get_json(url: str):
+    _s, body = fetch(url, timeout=20)
+    return json.loads(body)
+
+
+def sun_distance_au(day: dt.date) -> float:
+    """Earth-Sun distance from the Astronomical Almanac's low-precision formula (good to ~0.0001 AU)."""
+    n = (day - dt.date(2000, 1, 1)).days - 0.5
+    g = math.radians((357.529 + 0.98560028 * n) % 360)
+    return 1.00014 - 0.01671 * math.cos(g) - 0.00014 * math.cos(2 * g)
+
+
+def refresh_metrics(state: dict) -> None:
+    """One real number per app, read from its public API. A failed request keeps the last value."""
+    metrics = state.setdefault("metrics", {})
+    now = dt.datetime.now(dt.timezone.utc)
+    sources = {line["id"]: line for line in DATA["lines"]}
+    errors = (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError, TypeError, IndexError)
+
+    if "queryguard" in sources:
+        try:
+            d = get_json(f"https://pypistats.org/api/packages/{sources['queryguard']['pypi']}/recent")
+            metrics["queryguard"] = {"downloads": int(d["data"]["last_month"]), "at": now.isoformat()}
+        except errors:
+            pass
+    if "undercut" in sources:
+        try:
+            base = sources["undercut"]["live"]
+            d = get_json(base + "/api/v1/dashboard/")
+            m = {"races": int(d["counts"]["races"]), "at": now.isoformat()}
+            metrics["undercut"] = m
+            nxt = d.get("next_race") or {}
+            if nxt.get("race_start_utc"):
+                m["next"] = nxt["race_start_utc"]
+            standings = d.get("driver_standings") or {}
+            top = standings.get("entries") or []
+            if top and top[0].get("code") and standings.get("season"):
+                m["leader"] = top[0]["code"]
+                m["season"] = standings["season"]
+                cal = get_json(base + "/api/v1/calendar/")
+                m["season_over"] = (
+                    cal.get("year") == m["season"]
+                    and bool(cal.get("rounds"))
+                    and all(r.get("status") in ("completed", "cancelled") for r in cal["rounds"])
+                )
+        except errors:
+            pass
+    if "contrail" in sources:
+        try:
+            d = get_json(sources["contrail"]["live"] + "/api/v1/status")
+            metrics["contrail"] = {"ok": bool(d["ok"]), "aircraft": int(d["aircraft"]), "at": now.isoformat()}
+        except errors:
+            pass
+    if "reroute" in sources:
+        try:
+            base = sources["reroute"]["live"]
+            vehicles = get_json(base + "/api/vehicles")["features"]
+            m = {
+                "vehicles": sum(1 for v in vehicles if not v["properties"].get("is_stale")),
+                "at": now.isoformat(),
+            }
+            metrics["reroute"] = m
+            punct = get_json(base + "/api/punctuality")
+            obs = sum(row["observations"] for row in punct["lines"])
+            if obs:
+                m["on_time"] = sum(row["on_time_share"] * row["observations"] for row in punct["lines"]) / obs
+                m["window_min"] = int(punct["window_minutes"])
+        except errors:
+            pass
 
 
 def refresh_shots() -> None:
@@ -397,7 +471,95 @@ def status_of(line: dict, state: dict, short: bool = False) -> tuple[str, str]:
     if "pypi" in line:
         latest = state.get("pypi", {}).get("latest", "")
         return ("V" + latest.upper(), LIME) if latest and not short else ("", LIME)
-    return ("LIVE", LIME) if state["live"].get(line["id"], True) else ("DELAYED", GOLD)
+    m = state.get("metrics", {}).get(line["id"], {})
+    fresh = "at" in m and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(m["at"])).days < 2
+    up = state["live"].get(line["id"], True) and (m.get("ok", True) or not fresh)
+    return ("LIVE", LIME) if up else ("DELAYED", GOLD)
+
+
+def grouped(n: int) -> str:
+    return f"{n:,}".replace(",", " ")
+
+
+def local_time(iso: str) -> str:
+    at = dt.datetime.fromisoformat(iso)
+    try:
+        from zoneinfo import ZoneInfo
+
+        at = at.astimezone(ZoneInfo("Europe/Warsaw"))
+    except Exception:  # no tz database: say UTC instead
+        return at.strftime("%H:%M UTC")
+    return at.strftime("%H:%M")
+
+
+def metric_of(line: dict, state: dict, today: dt.date | None = None) -> tuple[str, tuple[str, ...], tuple[str, ...]] | None:
+    """The app's number for its card: the value and two caption lines, each line given as
+    alternatives from longest to shortest. None when there is nothing fresh to show."""
+    lid = line["id"]
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    if lid == "gravity":
+        date = f"{today.day} {today.strftime('%b %Y').upper()}"
+        return f"{sun_distance_au(today):.3f} AU", ("EARTH TO THE SUN",), (f"ON {date}", date)
+    m = state.get("metrics", {}).get(lid)
+    if not m:
+        return None
+    if (today - dt.datetime.fromisoformat(m["at"]).date()).days > 3:
+        return None
+    checked = (f"CHECKED AT {local_time(m['at'])}", f"AT {local_time(m['at'])}")
+    if lid == "queryguard":
+        return grouped(m["downloads"]), ("DOWNLOADS FROM PYPI", "PYPI DOWNLOADS", "DOWNLOADS"), ("IN THE LAST 30 DAYS", "IN 30 DAYS", "/ 30 DAYS", "/MO")
+    if lid == "undercut":
+        if m.get("next"):
+            days = (dt.datetime.fromisoformat(m["next"].replace("Z", "+00:00")).date() - today).days
+        else:
+            days = -1
+        if days >= 0:
+            nxt = "NEXT GP TODAY" if days == 0 else "NEXT GP TOMORROW" if days == 1 else f"NEXT GP IN {days} DAYS"
+            second: tuple[str, ...] = (nxt,)
+        elif m.get("leader"):
+            title = "CHAMPION" if m.get("season_over") else "LEADER"
+            second = (f"{m['season']} {title} {m['leader']}", f"{title} {m['leader']}")
+        else:
+            second = ("SINCE 1950",)
+        return grouped(m["races"]), ("F1 RACES IN THE DATA", "F1 RACES"), second
+    if lid == "contrail":
+        if not m["ok"] or m["aircraft"] < 100:
+            return None
+        return grouped(m["aircraft"]), ("AIRCRAFT IN THE AIR", "AIRCRAFT"), checked
+    if lid == "reroute":
+        second = (
+            (f"{round(m['on_time'] * 100)}% ON TIME, LAST {window(m['window_min'])}", f"{round(m['on_time'] * 100)}% ON TIME")
+            if "on_time" in m and "window_min" in m
+            else checked
+        )
+        return grouped(m["vehicles"]), ("VEHICLES ON THE MAP", "VEHICLES"), second
+    return None
+
+
+def window(minutes: int) -> str:
+    return f"{minutes // 60}H" if minutes >= 60 and minutes % 60 == 0 else f"{minutes} MIN"
+
+
+def metric_line(metric: tuple[str, tuple[str, ...], tuple[str, ...]]) -> tuple[str, ...]:
+    """The metric on one line, longest wording first."""
+    big, first, second = metric
+    return tuple(dict.fromkeys(f"{big} {a}{'' if b.startswith('/M') else ' '}{b}" for a in first for b in second))
+
+
+def shortenings(parts: list[str]) -> tuple[str, ...]:
+    """'A · B · C', then 'A · B', then 'A'."""
+    return tuple(" · ".join(parts[:n]) for n in range(len(parts), 0, -1))
+
+
+def pick(options: tuple[str, ...], cols: int) -> str:
+    """The longest alternative that fits, else the shortest cut to fit."""
+    for text in options:
+        if width(text) <= cols:
+            return text
+    words = options[-1].split()
+    while len(words) > 1 and width(" ".join(words)) > cols:
+        words.pop()
+    return fit(" ".join(words).rstrip(" ·"), cols)
 
 
 def ticker_text(entries: list[dict]) -> str:
@@ -471,8 +633,8 @@ def hero_mobile(state: dict, entries: list[dict]) -> str:
             b.text(DATA["first"], 3, 5, TEXT, scale=2),
             b.text(DATA["last"], 3, 23, TEXT, scale=2),
             b.text(DATA["city"], 3, 43, LIME),
-            b.text("PYTHON BACKEND", 3, 53, MUTED),
-            b.text("OPEN TO JUNIOR ROLES", 3, 63, MUTED),
+            b.text(DATA["role"], 3, 53, MUTED),
+            b.text(DATA["motto"], 3, 63, MUTED),
         ],
         "boot",
     )
@@ -495,18 +657,22 @@ def alt_hero(state: dict) -> str:
         status, _ = status_of(line, state)
         lines.append(f"{line['name'].title()} ({status.lower()})")
     return (
-        "Departure board: Maciej Zieliński, Python backend developer in Warsaw, open to junior roles. Lines: "
+        "Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: "
         + ", ".join(lines)
         + ". A ticker scrolls through upstream fixes."
     )
 
 
-def banner(title: str, sub: str, name: str) -> None:
+def banner(title: str, sub: str, name: str, short: str = "") -> None:
     b = Board(840, 16, pad=8)
     last = b.cols - 4
     b.add(b.text(title, 4, 1, TEXT, scale=2))
     b.add(b.text(sub, last, 5, LIME, align="right"))
     (ASSETS / f"{name}.svg").write_text(b.svg(f"{title.title()}: {sub.lower()}"), encoding="utf-8")
+    m = Board(400, 22, pitch=2.5, pad=8)
+    m.add(m.text(title, 3, 1, TEXT, scale=2))
+    m.add(m.text(pick((sub, short or sub), m.cols - 6), 3, 17, LIME))
+    (ASSETS / f"{name}-mobile.svg").write_text(m.svg(f"{title.title()}: {sub.lower()}"), encoding="utf-8")
 
 
 def wrap(text: str, cols: int) -> list[str]:
@@ -521,40 +687,10 @@ def wrap(text: str, cols: int) -> list[str]:
     return lines + [cur] if cur else lines
 
 
-def project_card(line: dict, state: dict, flip: bool = False) -> str:
-    """Board on one side, the app's screenshot on the other."""
-    shot = ASSETS / "shots" / f"{line['id']}.jpg"
-    has_shot = shot.exists()
-    if not has_shot:
-        print(f"{line['id']}: no screenshot yet; drawing the card without one", file=sys.stderr)
-    b = Board(840, 92)
-    shot_cols = 144 if has_shot else 0
-    gap = 8 if has_shot else 0
-    if flip and has_shot:
-        tx, tend = 4 + shot_cols + gap, b.cols - 4
-        sx = 4
-    else:
-        tx, tend = 4, b.cols - 4 - shot_cols - gap
-        sx = b.cols - 4 - shot_cols
-    status, color = status_of(line, state)
-    b.add(b.badge(line["code"], tx, 4, line["color"]))
-    b.add(b.text(status, tend, 4, color, align="right"))
-    if "live" in line:
-        b.lamp(tend - width(status) - 4, 4, color)
-    b.add(b.text(fit(line["name"], tend - tx), tx, 19, TEXT))
-    row = 33
-    for part in line["about"].split(" · "):
-        for piece in wrap(part, tend - tx):
-            b.add(b.text(piece, tx, row, MUTED))
-            row += 10
-    alt = f"{line['name'].title()}: {line['about'].lower()}."
-    if not has_shot:
-        return b.svg(alt)
-    data = base64.b64encode(shot.read_bytes()).decode()
-    x = b.ox + sx * b.p
-    w = shot_cols * b.p
-    h = w * 10 / 16
-    y = b.oy + (b.rows * b.p - h) / 2
+def place_shot(b: Board, line: dict, col: int, top: float, cols: int, rows: float) -> None:
+    """The app's screenshot in a rounded frame; the image is cropped to fill the box."""
+    data = base64.b64encode((ASSETS / "shots" / f"{line['id']}.jpg").read_bytes()).decode()
+    x, y, w, h = b.ox + col * b.p, top, cols * b.p, rows * b.p
     clip = b.uid("shot")
     b.defs.append(f'<clipPath id="{clip}"><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6"/></clipPath>')
     b.over.append(
@@ -563,7 +699,91 @@ def project_card(line: dict, state: dict, flip: bool = False) -> str:
         f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="none" '
         f'stroke="{line["color"]}" stroke-opacity=".55" stroke-width="1.5"/>'
     )
-    return b.svg(alt + " Screenshot of the app.")
+
+
+def card_alt(line: dict, state: dict) -> str:
+    alt = f"{line['name'].title()}: {line['about'].lower().replace(' · ', ', ')}."
+    metric = metric_of(line, state)
+    if metric:
+        big, first, second = metric
+        alt += f" {big} {first[0].lower()}, {second[0].lower()}."
+    if (ASSETS / "shots" / f"{line['id']}.jpg").exists():
+        alt += " Screenshot of the app."
+    return alt
+
+
+def project_card(line: dict, state: dict, flip: bool = False) -> str:
+    """Board on one side, the app's screenshot on the other; the app's number under its name."""
+    has_shot = (ASSETS / "shots" / f"{line['id']}.jpg").exists()
+    if not has_shot:
+        print(f"{line['id']}: no screenshot yet; drawing the card without one", file=sys.stderr)
+    b = Board(840, 96)
+    shot_cols = 144 if has_shot else 0
+    gap = 8 if has_shot else 0
+    if flip and has_shot:
+        tx, tend, sx = 4 + shot_cols + gap, b.cols - 4, 4
+    else:
+        tx, tend, sx = 4, b.cols - 4 - shot_cols - gap, b.cols - 4 - shot_cols
+    room = tend - tx
+    status, color = status_of(line, state)
+    b.add(b.badge(line["code"], tx, 4, line["color"]))
+    b.add(b.text(status, tend, 4, color, align="right"))
+    if "live" in line:
+        b.lamp(tend - width(status) - 4, 4, color)
+    b.add(b.text(fit(line["name"], room), tx, 19, TEXT))
+    metric = metric_of(line, state)
+    b.add(b.text(pick(shortenings(line["about"].split(" · ")), room), tx, 31, MUTED))
+    if line.get("stack"):
+        b.add(b.text(pick(shortenings(line["stack"]), room), tx, 41, line["color"]))
+    if metric:
+        big, first, second = metric
+        b.add(b.rule(52, tx, tend))
+        b.add(b.text(fit(big, room // 2), tx, 59, line["color"], scale=2))
+        b.add(b.text(pick(first, room), tx, 78, TEXT))
+        b.add(b.text(pick(second, room), tx, 87, MUTED))
+    if has_shot:
+        h = shot_cols * 10 / 16
+        place_shot(b, line, sx, b.oy + (b.rows - h) * b.p / 2, shot_cols, h)
+    return b.svg(card_alt(line, state))
+
+
+def b_cols_mobile() -> int:
+    return Board(400, 1, pitch=2.5, pad=12).cols
+
+
+def project_card_mobile(line: dict, state: dict) -> str:
+    """Phone version: name, a wide crop of the screenshot, then the number."""
+    has_shot = (ASSETS / "shots" / f"{line['id']}.jpg").exists()
+    metric = metric_of(line, state)
+    shot_rows = 60 if has_shot else 0
+    below = 16 + shot_rows + (6 if has_shot else 0)
+    stacked = False
+    if metric:
+        room = b_cols_mobile() - 3 - 3 - width(fit(metric[0], 70), 2) - 8
+        stacked = width(metric[1][-1]) > room or width(metric[2][-1]) > room
+    b = Board(400, below + (31 if stacked else 22 if metric else 10), pitch=2.5, pad=12)
+    last = b.cols - 3
+    status, color = status_of(line, state)
+    b.add(b.badge(line["code"], 3, 3, line["color"], w=21), b.text(fit(line["name"], last - 36), 28, 3, TEXT))
+    if "live" in line:
+        b.lamp(last - 1, 3, color)
+    else:
+        b.add(b.text(status, last, 3, color, align="right"))
+    if has_shot:
+        place_shot(b, line, 3, b.oy + 16 * b.p, last - 2, shot_rows)
+    if metric:
+        big, first, second = metric
+        big = fit(big, 70)
+        b.add(b.text(big, 3, below, line["color"], scale=2))
+        room = last - 3 - width(big, 2) - 8
+        if width(first[-1]) <= room and width(second[-1]) <= room:
+            b.add(b.text(pick(first, room), last, below, TEXT, align="right"))
+            b.add(b.text(pick(second, room), last, below + 9, MUTED, align="right"))
+        else:  # no room beside the number: one line under it
+            b.add(b.text(pick(metric_line(("", first, second)), last - 3).strip(), 3, below + 18, TEXT))
+    else:
+        b.add(b.text(fit(line["about"].split(" · ")[0], last - 3), 3, below, MUTED))
+    return b.svg(card_alt(line, state))
 
 
 def queryguard_card(line: dict, state: dict) -> str:
@@ -574,7 +794,23 @@ def queryguard_card(line: dict, state: dict) -> str:
     b.add(b.badge(line["code"], 4, 4, line["color"]))
     b.add(b.text(line["name"], 32, 4, TEXT))
     b.add(b.text(status, last, 4, color, align="right"))
-    b.add(b.text(line["about"], 32, 15, MUTED))
+    metric = metric_of(line, state)
+    about_room = last - 32
+    abouts = (line["about"], line["about"].split(" · ")[-1])
+    about = abouts[-1]
+    if metric:
+        downloads = metric_line(metric)[-1]
+        found = False
+        for about in abouts:
+            for downloads in metric_line(metric):
+                if width(about) + 12 + width(downloads) <= about_room:
+                    found = True
+                    break
+            if found:
+                break
+        b.add(b.text(downloads, last, 15, line["color"], align="right"))
+        about_room -= width(downloads) + 12
+    b.add(b.text(pick((about,), about_room), 32, 15, MUTED))
     b.add(b.rule(25, 4, last))
     b.css.append(
         ".fail{animation:fail 11s infinite}"
@@ -617,19 +853,103 @@ def queryguard_card(line: dict, state: dict) -> str:
     )
 
 
+def queryguard_card_mobile(line: dict, state: dict) -> str:
+    """Phone version of the pretix run: the same two states on a narrow board."""
+    b = Board(400, 120, pitch=2.5, pad=12)
+    last = b.cols - 3
+    b.add(b.badge(line["code"], 3, 3, line["color"], w=21), b.text(fit(line["name"], last - 28), 28, 3, TEXT))
+    b.css.append(
+        ".fail{animation:fail 11s infinite}"
+        "@keyframes fail{0%,46%{opacity:1}48%{opacity:.2}50%,100%{opacity:0}}"
+        ".pass{opacity:0;animation:pass 11s infinite}"
+        "@keyframes pass{0%,50%{opacity:0}52%{opacity:1}54%{opacity:.3}56%,96%{opacity:1}100%{opacity:0}}"
+        ".bar{transform-box:fill-box;transform-origin:left center;animation:bar 11s infinite}"
+        "@keyframes bar{0%{transform:scaleX(0)}16%,100%{transform:scaleX(1)}}"
+    )
+    b.add(b.rule(15, 3, last))
+    b.add(b.text("$ PYTEST TEST_ORDERS.PY", 3, 20, MUTED))
+    fail = [
+        b.text("FAILED", 3, 31, CORAL, scale=2),
+        b.text("N+1", last, 38, CORAL, align="right"),
+        b.text("ONE QUERY PER ORDER", 3, 50, TEXT),
+    ]
+    passed = [
+        b.text("PASSED", 3, 31, LIME, scale=2),
+        b.text("PRETIX#6856", last, 38, LIME, align="right"),
+        b.text("QUERY COUNT STAYS FLAT", 3, 50, TEXT),
+    ]
+    b.add(b.text("ORDERS", 3, 62, MUTED), b.text("QUERIES", last, 62, MUTED, align="right"))
+    bx = 18
+    scale_cols = 96 / 367
+    for i, (orders, queries) in enumerate([(2, 31), (5, 52), (10, 87), (50, 367)]):
+        row = 73 + i * 9
+        b.add(b.text(str(orders), 3, row, TEXT))
+        n = max(2, round(queries * scale_cols))
+        fail.append(f'<g class="bar" style="animation-delay:{i * 0.18:.2f}s">{b.path([(bx + c, row + r) for c in range(n) for r in range(1, 6)], CORAL, b.p * 0.43)}</g>')
+        fail.append(b.text(str(queries), last, row, CORAL, align="right"))
+        m = round(25 * scale_cols)
+        passed.append(b.path([(bx + c, row + r) for c in range(m) for r in range(1, 6)], LIME, b.p * 0.43))
+        passed.append(b.text("25", last, row, LIME, align="right"))
+    metric = metric_of(line, state)
+    if metric:
+        b.add(b.rule(106, 3, last))
+        b.add(b.text(pick(metric_line(metric), last - 3), 3, 112, line["color"]))
+    b.anim(fail, "fail")
+    b.anim(passed, "pass")
+    return b.svg(
+        "pytest-queryguard: a test of pretix's organizer-level order list fails with an N+1 "
+        "(2, 5, 10 and 50 orders cost 31, 52, 87 and 367 queries), then passes after the fix "
+        "with 25 queries at every size. Fixed upstream in pretix#6856."
+    )
+
+
+def depot_board(mobile: bool = False) -> str:
+    """Smaller repos, one row each."""
+    items = DATA.get("depot", [])
+    alt = "Also in the depot: " + "; ".join(f"{d['name'].lower()}, {d['about'].lower()}" for d in items) + "."
+    if mobile:
+        b = Board(400, 16 + len(items) * 21, pitch=2.5, pad=12)
+        last = b.cols - 3
+        b.add(b.text("ALSO IN THE DEPOT", 3, 3, MUTED))
+        for i, d in enumerate(items):
+            row = 16 + i * 21
+            b.add(b.text(fit(d["name"], last - 3), 3, row, TEXT))
+            b.add(b.text(pick(shortenings(d["about"].split(" · ")), last - 3), 3, row + 9, MUTED))
+        return b.svg(alt)
+    b = Board(840, 24 + len(items) * 10)
+    last = b.cols - 4
+    b.add(b.text("ALSO IN THE DEPOT", 4, 4, MUTED), b.rule(14, 4, last))
+    for i, d in enumerate(items):
+        row = 20 + i * 10
+        b.add(b.text(fit(d["name"], 76), 4, row, TEXT))
+        b.add(b.text(pick(shortenings(d["about"].split(" · ")), last - 84), 84, row, MUTED))
+    return b.svg(alt)
+
+
 def upstream_board(entries: list[dict], mobile: bool = False) -> str:
     rows = [e for e in entries if e.get("kind") != "list"]
     order = {f"{u['repo']}#{u['number']}": i for i, u in enumerate(DATA["upstream"])}
     rows.sort(key=lambda e: (e["state"] != "merged", order.get(e["key"], len(order))))
+    lists = [e for e in entries if e.get("kind") == "list"]
+    if lists:
+        listed = sum(e["state"] == "merged" for e in lists)
+        rows.append(
+            {
+                "project": "AWESOME LISTS",
+                "result": f"{len(lists)} ENTRIES",
+                "state": "merged" if listed else "open",
+                "status": f"{listed} MERGED" if listed else "IN REVIEW",
+            }
+        )
     if mobile:
         step = 22
-        b = Board(400, 22 + len(rows) * step + 4, pitch=2.5, pad=12)
+        b = Board(400, len(rows) * step, pitch=2.5, pad=12)
         last = b.cols - 3
-        b.add(b.text("ARRIVALS", 3, 5, TEXT, scale=2))
         for i, e in enumerate(rows):
-            row = 26 + i * step
+            row = 3 + i * step
             merged = e["state"] == "merged"
             st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
+            st = e.get("status", st)
             label = fit(e["project"], last - width(st) - 8)
             part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
             if e["result"]:
@@ -645,6 +965,7 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
         row = 21 + i * step
         merged = e["state"] == "merged"
         st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
+        st = e.get("status", st)
         label = fit(e["project"], 100)
         result = fit(e["result"], last - width(st) - 8 - 108)
         parts = [b.text(label, 4, row, TEXT), b.text(result, 108, row, MUTED if not merged else TEXT)]
@@ -655,7 +976,10 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
 
 
 def alt_upstream(rows: list[dict]) -> str:
-    items = [f"{e['project'].title()} {e['result'].lower()} ({'merged' if e['state'] == 'merged' else 'in review'})" for e in rows]
+    items = [
+        f"{e['project'].title()} {e['result'].lower()} ({e.get('status', 'merged' if e['state'] == 'merged' else 'in review').lower()})"
+        for e in rows
+    ]
     return "Arrivals board of upstream pull requests: " + "; ".join(items) + "."
 
 
@@ -694,15 +1018,18 @@ def main() -> None:
     flip = True
     for line in DATA["lines"]:
         if line["id"] == "queryguard":
-            svg = queryguard_card(line, state)
+            svg, mobile = queryguard_card(line, state), queryguard_card_mobile(line, state)
         else:
             flip = not flip
-            svg = project_card(line, state, flip)
+            svg, mobile = project_card(line, state, flip), project_card_mobile(line, state)
         (ASSETS / f"line-{line['id']}.svg").write_text(svg, encoding="utf-8")
+        (ASSETS / f"line-{line['id']}-mobile.svg").write_text(mobile, encoding="utf-8")
+    (ASSETS / "depot.svg").write_text(depot_board(), encoding="utf-8")
+    (ASSETS / "depot-mobile.svg").write_text(depot_board(mobile=True), encoding="utf-8")
     (ASSETS / "upstream.svg").write_text(upstream_board(entries), encoding="utf-8")
     (ASSETS / "upstream-mobile.svg").write_text(upstream_board(entries, mobile=True), encoding="utf-8")
     banner("LINES", "WHAT I BUILD AND RUN", "banner-lines")
-    banner("ARRIVALS", "MY FIXES IN OTHER PROJECTS", "banner-upstream")
+    banner("ARRIVALS", "MY FIXES IN OTHER PROJECTS", "banner-upstream", "FIXES IN OTHER PROJECTS")
     banner("TERMINUS", "THANKS FOR RIDING", "banner-end")
     write_readme(entries)
     STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
