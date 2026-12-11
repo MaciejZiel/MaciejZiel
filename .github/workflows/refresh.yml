@@ -20,21 +20,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Check out the tip of main, not the commit that triggered the run: a run
+      # that waited in the concurrency queue would otherwise rebuild on top of
+      # an old commit and conflict with the run before it.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: python tools/build.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Pushes made with GITHUB_TOKEN do not trigger workflows, so this commit
+      # cannot start another run. If main moved on meanwhile, the generated
+      # files would conflict; rebuild on top of the new main instead of rebasing.
       - name: Commit changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add -A assets data README.md
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-            exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Refresh boards"
-          git pull --rebase
-          git push
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              echo "main moved on; rebuilding on top of it (attempt $attempt of 3)."
+              git fetch --depth=1 origin main
+              git reset --hard FETCH_HEAD
+              python tools/build.py
+            fi
+            git add -A assets data README.md
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+              exit 0
+            fi
+            git commit -q -m "Refresh boards"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          echo "Could not push after 3 attempts." >&2
+          exit 1
