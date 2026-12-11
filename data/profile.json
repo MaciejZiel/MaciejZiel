@@ -290,6 +290,13 @@
       "project": "PYGMENTS",
       "result": "REDIS LEXER",
       "text": "add a lexer for Redis commands and redis-cli sessions"
+    },
+    {
+      "repo": "tconbeer/harlequin",
+      "number": 1261,
+      "project": "HARLEQUIN",
+      "result": "QUERY PROGRESS BAR",
+      "text": "live progress bar for long DuckDB queries in the SQL IDE"
     }
   ],
   "notes": {
