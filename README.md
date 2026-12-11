@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 023 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 206 downloads from pypi); Reroute (live, 82 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 5 921 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 206 downloads from pypi); Reroute (live, 107 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -48,33 +48,7 @@
 - [awesome-litestar #23](https://github.com/litestar-org/awesome-litestar/pull/23): added pytest-queryguard to Developer Tools.
 - [awesome-python-testing #135](https://github.com/cleder/awesome-python-testing/pull/135): added pytest-queryguard to the Tools list.
 
-**In review**
-
-- [pretix #6856](https://github.com/pretix/pretix/pull/6856): organizer-level order and invoice lists in the API ran one event query per row (50 orders: 367 → 25 queries).
-- [django-guardian #1080](https://github.com/django-guardian/django-guardian/pull/1080): orphan permission cleanup looked up each object on its own (200 permissions: 202 → 3 queries).
-- [wger #2630](https://github.com/wger-project/wger/pull/2630): ingredient overview loaded each image on its own (20 rows: 22 → 2 queries).
-- [mlflow #28458](https://github.com/mlflow/mlflow/pull/28458): N+1 fix in the tracking store (`batch_get_trace_infos`: queries per trace → a constant number).
-- [mealie #9173](https://github.com/mealie-recipes/mealie/pull/9173): reload the rows created by `create_many` in one query instead of one per row.
-- [babybuddy #1207](https://github.com/babybuddy/babybuddy/pull/1207): load the child and tags of list entries with the page instead of per row.
-- [sqladmin #1182](https://github.com/smithyhq/sqladmin/pull/1182): run sync-session queries in a worker thread instead of on the event loop. Approved.
-- [sqladmin #1183](https://github.com/smithyhq/sqladmin/pull/1183): load form relations before `on_model_change` for sync sessions. Approved.
-- [starlette-admin #970](https://github.com/jowilf/starlette-admin/pull/970): release the create/edit savepoint off the event loop for sync sessions.
-- [starlette-admin #971](https://github.com/jowilf/starlette-admin/pull/971): read the primary key before commit so async create/edit don't fail with `MissingGreenlet`.
-- [pytest #15164](https://github.com/pytest-dev/pytest/pull/15164): make `Pytester.syspathinsert()` affect subprocesses.
-- [staged-recipes #35938](https://github.com/conda-forge/staged-recipes/pull/35938): a conda-forge package for pytest-queryguard.
-- [awesome-sqlalchemy #85](https://github.com/dahlia/awesome-sqlalchemy/pull/85): added pytest-queryguard to the Testing section.
-- [awesome-flask #59](https://github.com/mjhea0/awesome-flask/pull/59): added pytest-queryguard to Developer Tools > Testing.
-- [django-oscar #4659](https://github.com/django-oscar/django-oscar/pull/4659): load catalogue and category page products in bulk instead of one query per product.
-- [django-oscar #4660](https://github.com/django-oscar/django-oscar/pull/4660): avoid per-row queries in the product alert and option group dashboard lists.
-- [recipes #4997](https://github.com/TandoorRecipes/recipes/pull/4997): stop running per-food queries when serializing foods.
-- [Spirit #355](https://github.com/nitely/Spirit/pull/355): load topic categories with the topic lists.
-- [django-comments-xtd #600](https://github.com/danirus/django-comments-xtd/pull/600): avoid per-comment queries in the comment list API.
-- [django-push-notifications #839](https://github.com/django-commons/django-push-notifications/pull/839): select related user in device admin changelists.
-- [dj-stripe #2268](https://github.com/dj-stripe/dj-stripe/pull/2268): select customer subscriber in admin change lists.
-- [django-wiki #1433](https://github.com/django-wiki/django-wiki/pull/1433): stop running queries per child in article pages.
-- [mediacms #1678](https://github.com/mediacms-io/mediacms/pull/1678): avoid per-result category queries in search.
-- [Yamtrack #1847](https://github.com/FuzzyGrim/Yamtrack/pull/1847): fix per-row queries in the custom list admin.
-- [ArchiveBox #2017](https://github.com/ArchiveBox/ArchiveBox/pull/2017): load crawl stop reasons once for the admin list.
+Plus [23 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
