@@ -262,6 +262,27 @@
       "project": "ARCHIVEBOX",
       "result": "161→11 QUERIES",
       "text": "load crawl stop reasons once for the admin list"
+    },
+    {
+      "repo": "django-oauth/django-oauth-toolkit",
+      "number": 2001,
+      "project": "DJANGO-OAUTH-TOOLKIT",
+      "result": "12→5 QUERIES",
+      "text": "select the owner in the Application admin list"
+    },
+    {
+      "repo": "django-notifications/django-notifications",
+      "number": 419,
+      "project": "DJANGO-NOTIFICATIONS",
+      "result": "39→7 QUERIES",
+      "text": "prefetch generic relations in list views and the live list API"
+    },
+    {
+      "repo": "liangliangyy/DjangoBlog",
+      "number": 1039,
+      "project": "DJANGOBLOG",
+      "result": "38→4 QUERIES",
+      "text": "fix N+1 queries in the category navigation menu"
     }
   ],
   "notes": {
