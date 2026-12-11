@@ -346,6 +346,20 @@
       "project": "DOCCANO",
       "result": "68→13 QUERIES",
       "text": "example list API: constant query count per page"
+    },
+    {
+      "repo": "ephios-dev/ephios",
+      "number": 1998,
+      "project": "EPHIOS",
+      "result": "56→8 QUERIES",
+      "text": "log view loads users, content types and objects in bulk"
+    },
+    {
+      "repo": "coderedcorp/coderedcms",
+      "number": 720,
+      "project": "WAGTAIL CRX",
+      "result": "59→41 QUERIES",
+      "text": "index pages load child cover images in bulk"
     }
   ],
   "notes": {
