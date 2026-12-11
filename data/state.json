@@ -17,6 +17,7 @@
     "django-oscar/django-oscar#4659": false,
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": false,
+    "doccano/doccano#2513": false,
     "flaskbb/flaskbb#770": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
@@ -39,14 +40,8 @@
     "django-wiki/django-wiki#1432": {
       "title": "Select related user and revision in admin changelists"
     },
-    "flaskbb/flaskbb#770": {
-      "title": "Avoid per-row queries on the profile topic and post lists"
-    },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
-    },
-    "spiral-project/ihatemoney#1489": {
-      "title": "Load bill payers in one query when exporting bills"
     }
   },
   "github": {
@@ -150,7 +145,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-11T17:02:24Z",
+        "pushed": "2026-12-11T17:11:21Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -175,6 +170,12 @@
       "MaciejZiel/pgqueue": "v0.1.0"
     },
     "repos": [
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
       {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
@@ -222,12 +223,6 @@
         "homepage": "https://gravity.maciejzielinski.dev",
         "name": "gravity_studio",
         "url": "https://github.com/MaciejZiel/gravity_studio"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
@@ -282,22 +277,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10501,
-      "at": "2026-12-11T17:04:53.088835+00:00",
+      "aircraft": 10418,
+      "at": "2026-12-11T17:12:55.434987+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T17:04:53.088835+00:00",
+      "at": "2026-12-11T17:12:55.434987+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T17:04:53.088835+00:00",
-      "on_time": 0.40885532376899997,
-      "vehicles": 1951,
+      "at": "2026-12-11T17:12:55.434987+00:00",
+      "on_time": 0.4223256831983806,
+      "vehicles": 1921,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T17:04:53.088835+00:00",
+      "at": "2026-12-11T17:12:55.434987+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -388,6 +383,10 @@
     "django-wiki/django-wiki#1433": {
       "result": "STOP RUNNING QUERIES PER CHILD IN ARTICLE PAGES AND LISTINGS",
       "title": "Stop running queries per child in article pages and listings"
+    },
+    "doccano/doccano#2513": {
+      "result": "AVOID PER-EXAMPLE QUERIES IN THE EXAMPLE LIST API",
+      "title": "Avoid per-example queries in the example list API"
     },
     "flaskbb/flaskbb#770": {
       "result": "AVOID PER-ROW QUERIES ON THE PROFILE TOPIC AND POST LISTS",
@@ -496,6 +495,7 @@
     "django-oscar/django-oscar#4660": "open",
     "django-wiki/django-wiki#1432": "closed",
     "django-wiki/django-wiki#1433": "open",
+    "doccano/doccano#2513": "open",
     "flaskbb/flaskbb#770": "open",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
