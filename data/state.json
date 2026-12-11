@@ -11,6 +11,7 @@
     "conda-forge/staged-recipes#35938": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
+    "django-commons/django-debug-toolbar#2550": false,
     "django-commons/django-push-notifications#839": false,
     "django-guardian/django-guardian#1080": false,
     "django-notifications/django-notifications#419": false,
@@ -21,6 +22,7 @@
     "doccano/doccano#2513": false,
     "ephios-dev/ephios#1998": false,
     "flaskbb/flaskbb#770": false,
+    "galaxyproject/galaxy#25378": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
     "liangliangyy/DjangoBlog#1039": false,
@@ -147,7 +149,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-11T18:23:18Z",
+        "pushed": "2026-12-11T19:11:41Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -163,7 +165,7 @@
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
-        "pushed": "2026-12-11T18:07:23Z",
+        "pushed": "2026-12-11T19:09:14Z",
         "repo": "MaciejZiel/undercut",
         "url": "https://github.com/MaciejZiel/undercut"
       }
@@ -279,22 +281,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10416,
-      "at": "2026-12-11T18:48:34.606816+00:00",
+      "aircraft": 10351,
+      "at": "2026-12-11T19:13:28.795749+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T18:48:34.606816+00:00",
+      "at": "2026-12-11T19:13:28.795749+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T18:48:34.606816+00:00",
-      "on_time": 0.5573722814659057,
-      "vehicles": 1499,
+      "at": "2026-12-11T19:13:28.795749+00:00",
+      "on_time": 0.5758054318463898,
+      "vehicles": 1425,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T18:48:34.606816+00:00",
+      "at": "2026-12-11T19:13:28.795749+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -358,6 +360,10 @@
       "result": "SELECT CUSTOMER SUBSCRIBER IN ADMIN CHANGE LISTS",
       "title": "Select customer subscriber in admin change lists"
     },
+    "django-commons/django-debug-toolbar#2550": {
+      "result": "READ ONLY THE HISTORY PANEL DATA WHEN REFRESHING THE HISTORY",
+      "title": "Read only the History panel data when refreshing the history"
+    },
     "django-commons/django-push-notifications#839": {
       "result": "SELECT RELATED USER IN DEVICE ADMIN CHANGELISTS",
       "title": "Select related user in device admin changelists"
@@ -401,6 +407,10 @@
     "flaskbb/flaskbb#770": {
       "result": "AVOID PER-ROW QUERIES ON THE PROFILE TOPIC AND POST LISTS",
       "title": "Avoid per-row queries on the profile topic and post lists"
+    },
+    "galaxyproject/galaxy#25378": {
+      "result": "LOAD DATASET RELATIONSHIPS WITH THE HISTORY EXPORT QUERY",
+      "title": "Load dataset relationships with the history export query"
     },
     "jowilf/starlette-admin#970": {
       "result": "RUN THE CREATE/EDIT SAVEPOINT OFF THE EVENT LOOP FOR SYNC SESSIONS",
@@ -498,6 +508,7 @@
     "dahlia/awesome-sqlalchemy#85": "open",
     "danirus/django-comments-xtd#600": "merged",
     "dj-stripe/dj-stripe#2268": "open",
+    "django-commons/django-debug-toolbar#2550": "open",
     "django-commons/django-push-notifications#839": "open",
     "django-guardian/django-guardian#1080": "open",
     "django-notifications/django-notifications#419": "open",
@@ -509,6 +520,7 @@
     "doccano/doccano#2513": "open",
     "ephios-dev/ephios#1998": "open",
     "flaskbb/flaskbb#770": "open",
+    "galaxyproject/galaxy#25378": "open",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
     "kvesteri/sqlalchemy-utils#838": "merged",
