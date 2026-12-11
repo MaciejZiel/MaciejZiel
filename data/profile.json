@@ -213,6 +213,55 @@
       "project": "SPIRIT",
       "result": "36→6 QUERIES",
       "text": "load topic categories with the topic lists"
+    },
+    {
+      "repo": "danirus/django-comments-xtd",
+      "number": 600,
+      "project": "COMMENTS-XTD",
+      "result": "23→5 QUERIES",
+      "text": "avoid per-comment queries in the comment list API"
+    },
+    {
+      "repo": "django-commons/django-push-notifications",
+      "number": 839,
+      "project": "PUSH-NOTIFICATIONS",
+      "result": "8→3 QUERIES",
+      "text": "select related user in device admin changelists"
+    },
+    {
+      "repo": "dj-stripe/dj-stripe",
+      "number": 2268,
+      "project": "DJ-STRIPE",
+      "result": "14→2 QUERIES",
+      "text": "select customer subscriber in admin change lists"
+    },
+    {
+      "repo": "django-wiki/django-wiki",
+      "number": 1433,
+      "project": "DJANGO-WIKI",
+      "result": "118→7 QUERIES",
+      "text": "stop running queries per child in article pages"
+    },
+    {
+      "repo": "mediacms-io/mediacms",
+      "number": 1678,
+      "project": "MEDIACMS",
+      "result": "26→14 QUERIES",
+      "text": "avoid per-result category queries in search"
+    },
+    {
+      "repo": "FuzzyGrim/Yamtrack",
+      "number": 1847,
+      "project": "YAMTRACK",
+      "result": "16→4 QUERIES",
+      "text": "fix per-row queries in the custom list admin"
+    },
+    {
+      "repo": "ArchiveBox/ArchiveBox",
+      "number": 2017,
+      "project": "ARCHIVEBOX",
+      "result": "161→11 QUERIES",
+      "text": "load crawl stop reasons once for the admin list"
     }
   ],
   "notes": {
