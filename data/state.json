@@ -4,6 +4,7 @@
     "FuzzyGrim/Yamtrack#1847": false,
     "TandoorRecipes/recipes#4997": false,
     "babybuddy/babybuddy#1207": false,
+    "beeware/toga#4961": false,
     "conda-forge/staged-recipes#35938": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
@@ -271,22 +272,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 7125,
-      "at": "2026-12-11T13:02:33.953375+00:00",
+      "aircraft": 7167,
+      "at": "2026-12-11T13:04:22.042624+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T13:02:33.953375+00:00",
+      "at": "2026-12-11T13:04:22.042624+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T13:02:33.953375+00:00",
-      "on_time": 0.6018138217013989,
-      "vehicles": 1675,
+      "at": "2026-12-11T13:04:22.042624+00:00",
+      "on_time": 0.5985560786696029,
+      "vehicles": 1683,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T13:02:33.953375+00:00",
+      "at": "2026-12-11T13:04:22.042624+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -313,6 +314,10 @@
     "babybuddy/babybuddy#1207": {
       "result": "LOAD THE CHILD AND TAGS OF LIST ENTRIES WITH THE PAGE",
       "title": "fix(core): load the child and tags of list entries with the page"
+    },
+    "beeware/toga#4961": {
+      "result": "REPORT ALTITUDE AND ACCURACY OF LOCATIONS AS A GEOPOSITION",
+      "title": "Report altitude and accuracy of locations as a GeoPosition"
     },
     "cleder/awesome-python-testing#135": {
       "result": "ADD PYTEST-QUERYGUARD TO TOOLS",
@@ -449,6 +454,7 @@
     "FuzzyGrim/Yamtrack#1847": "open",
     "TandoorRecipes/recipes#4997": "open",
     "babybuddy/babybuddy#1207": "open",
+    "beeware/toga#4961": "open",
     "cleder/awesome-python-testing#135": "merged",
     "conda-forge/staged-recipes#35938": "open",
     "dahlia/awesome-sqlalchemy#85": "open",
