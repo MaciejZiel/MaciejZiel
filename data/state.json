@@ -4,6 +4,7 @@
     "FuzzyGrim/Yamtrack#1847": false,
     "TandoorRecipes/recipes#4997": false,
     "apache/airflow#78692": false,
+    "apache/superset#47365": false,
     "babybuddy/babybuddy#1207": false,
     "beeware/toga#4961": false,
     "conda-forge/staged-recipes#35938": false,
@@ -141,7 +142,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-11T01:44:02Z",
+        "pushed": "2026-12-11T13:52:43Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -173,16 +174,16 @@
         "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
-        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
-        "name": "pytest-queryguard-action",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
-      },
-      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
       },
       {
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
@@ -273,22 +274,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 7239,
-      "at": "2026-12-11T13:05:58.943693+00:00",
+      "aircraft": 8248,
+      "at": "2026-12-11T13:53:47.287487+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T13:05:58.943693+00:00",
+      "at": "2026-12-11T13:53:47.287487+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T13:05:58.943693+00:00",
-      "on_time": 0.5956191086580128,
-      "vehicles": 1706,
+      "at": "2026-12-11T13:53:47.287487+00:00",
+      "on_time": 0.5223315283664055,
+      "vehicles": 1915,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T13:05:58.943693+00:00",
+      "at": "2026-12-11T13:53:47.287487+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -315,6 +316,10 @@
     "apache/airflow#78692": {
       "result": "LOAD DAG RUN RELATIONS ONCE IN BULK DELETE",
       "title": "Load Dag run relations once in bulk delete"
+    },
+    "apache/superset#47365": {
+      "result": "SELECT THE COLUMNS THAT LIST PROPERTIES READ IN SAVED QUERY, QUERY, CSS TEMPLATE, TAG AND CHART LISTS",
+      "title": "fix(api): select the columns that list properties read in saved query, query, CSS template, tag and chart lists"
     },
     "babybuddy/babybuddy#1207": {
       "result": "LOAD THE CHILD AND TAGS OF LIST ENTRIES WITH THE PAGE",
@@ -459,6 +464,7 @@
     "FuzzyGrim/Yamtrack#1847": "open",
     "TandoorRecipes/recipes#4997": "open",
     "apache/airflow#78692": "open",
+    "apache/superset#47365": "open",
     "babybuddy/babybuddy#1207": "open",
     "beeware/toga#4961": "open",
     "cleder/awesome-python-testing#135": "merged",
