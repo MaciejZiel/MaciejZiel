@@ -7,6 +7,7 @@
     "apache/superset#47365": false,
     "babybuddy/babybuddy#1207": false,
     "beeware/toga#4961": false,
+    "coderedcorp/coderedcms#720": false,
     "conda-forge/staged-recipes#35938": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
@@ -18,6 +19,7 @@
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": false,
     "doccano/doccano#2513": false,
+    "ephios-dev/ephios#1998": false,
     "flaskbb/flaskbb#770": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
@@ -145,7 +147,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-11T17:11:21Z",
+        "pushed": "2026-12-11T18:23:18Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -161,7 +163,7 @@
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
-        "pushed": "2026-12-11T14:03:22Z",
+        "pushed": "2026-12-11T18:07:23Z",
         "repo": "MaciejZiel/undercut",
         "url": "https://github.com/MaciejZiel/undercut"
       }
@@ -183,6 +185,12 @@
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
       {
+        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
+        "homepage": "https://undercut.maciejzielinski.dev",
+        "name": "undercut",
+        "url": "https://github.com/MaciejZiel/undercut"
+      },
+      {
         "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
         "name": "pytest-queryguard-action",
@@ -199,12 +207,6 @@
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
-      },
-      {
-        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
-        "homepage": "https://undercut.maciejzielinski.dev",
-        "name": "undercut",
-        "url": "https://github.com/MaciejZiel/undercut"
       },
       {
         "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
@@ -277,22 +279,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10418,
-      "at": "2026-12-11T17:12:55.434987+00:00",
+      "aircraft": 10416,
+      "at": "2026-12-11T18:48:34.606816+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T17:12:55.434987+00:00",
+      "at": "2026-12-11T18:48:34.606816+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T17:12:55.434987+00:00",
-      "on_time": 0.4223256831983806,
-      "vehicles": 1921,
+      "at": "2026-12-11T18:48:34.606816+00:00",
+      "on_time": 0.5573722814659057,
+      "vehicles": 1499,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T17:12:55.434987+00:00",
+      "at": "2026-12-11T18:48:34.606816+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -335,6 +337,10 @@
     "cleder/awesome-python-testing#135": {
       "result": "ADD PYTEST-QUERYGUARD TO TOOLS",
       "title": "Add pytest-queryguard to Tools"
+    },
+    "coderedcorp/coderedcms#720": {
+      "result": "LOAD COVER IMAGES OF LISTED CHILD PAGES IN BULK",
+      "title": "Load cover images of listed child pages in bulk"
     },
     "conda-forge/staged-recipes#35938": {
       "result": "ADD PYTEST-QUERYGUARD",
@@ -387,6 +393,10 @@
     "doccano/doccano#2513": {
       "result": "AVOID PER-EXAMPLE QUERIES IN THE EXAMPLE LIST API",
       "title": "Avoid per-example queries in the example list API"
+    },
+    "ephios-dev/ephios#1998": {
+      "result": "LOAD USERS, CONTENT TYPES AND OBJECTS IN BULK IN THE LOG VIEW",
+      "title": "Load users, content types and objects in bulk in the log view"
     },
     "flaskbb/flaskbb#770": {
       "result": "AVOID PER-ROW QUERIES ON THE PROFILE TOPIC AND POST LISTS",
@@ -483,6 +493,7 @@
     "babybuddy/babybuddy#1207": "open",
     "beeware/toga#4961": "open",
     "cleder/awesome-python-testing#135": "merged",
+    "coderedcorp/coderedcms#720": "open",
     "conda-forge/staged-recipes#35938": "open",
     "dahlia/awesome-sqlalchemy#85": "open",
     "danirus/django-comments-xtd#600": "merged",
@@ -496,6 +507,7 @@
     "django-wiki/django-wiki#1432": "closed",
     "django-wiki/django-wiki#1433": "open",
     "doccano/doccano#2513": "open",
+    "ephios-dev/ephios#1998": "open",
     "flaskbb/flaskbb#770": "open",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
