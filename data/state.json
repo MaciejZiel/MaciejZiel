@@ -1,5 +1,6 @@
 {
   "approved": {
+    "CTFd/CTFd#3172": false,
     "FuzzyGrim/Yamtrack#1847": false,
     "TandoorRecipes/recipes#4997": false,
     "babybuddy/babybuddy#1207": false,
@@ -270,22 +271,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 7157,
-      "at": "2026-12-11T12:58:03.977580+00:00",
+      "aircraft": 7125,
+      "at": "2026-12-11T13:02:33.953375+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T12:58:03.977580+00:00",
+      "at": "2026-12-11T13:02:33.953375+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T12:58:03.977580+00:00",
-      "on_time": 0.6086172964796216,
-      "vehicles": 1656,
+      "at": "2026-12-11T13:02:33.953375+00:00",
+      "on_time": 0.6018138217013989,
+      "vehicles": 1675,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T12:58:03.977580+00:00",
+      "at": "2026-12-11T13:02:33.953375+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -296,6 +297,10 @@
     "ArchiveBox/ArchiveBox#2017": {
       "result": "LOAD CRAWL STOP REASON INPUTS ONCE FOR THE CRAWL ADMIN LIST",
       "title": "Load crawl stop reason inputs once for the crawl admin list"
+    },
+    "CTFd/CTFd#3172": {
+      "result": "AVOID PER-ROW QUERIES WHEN LISTING SUBMISSIONS",
+      "title": "Avoid per-row queries when listing submissions"
     },
     "FuzzyGrim/Yamtrack#1847": {
       "result": "FIX PER-ROW QUERIES IN THE CUSTOM LIST ADMIN",
@@ -440,6 +445,7 @@
   },
   "prs": {
     "ArchiveBox/ArchiveBox#2017": "merged",
+    "CTFd/CTFd#3172": "open",
     "FuzzyGrim/Yamtrack#1847": "open",
     "TandoorRecipes/recipes#4997": "open",
     "babybuddy/babybuddy#1207": "open",
