@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 220 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 268 downloads from pypi); Reroute (live, 81 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 023 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 206 downloads from pypi); Reroute (live, 82 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 18 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 25 in review." />
   </picture>
 </p>
 
@@ -68,9 +68,17 @@
 - [django-oscar #4660](https://github.com/django-oscar/django-oscar/pull/4660): avoid per-row queries in the product alert and option group dashboard lists.
 - [recipes #4997](https://github.com/TandoorRecipes/recipes/pull/4997): stop running per-food queries when serializing foods.
 - [Spirit #355](https://github.com/nitely/Spirit/pull/355): load topic categories with the topic lists.
+- [django-comments-xtd #600](https://github.com/danirus/django-comments-xtd/pull/600): avoid per-comment queries in the comment list API.
+- [django-push-notifications #839](https://github.com/django-commons/django-push-notifications/pull/839): select related user in device admin changelists.
+- [dj-stripe #2268](https://github.com/dj-stripe/dj-stripe/pull/2268): select customer subscriber in admin change lists.
+- [django-wiki #1433](https://github.com/django-wiki/django-wiki/pull/1433): stop running queries per child in article pages.
+- [mediacms #1678](https://github.com/mediacms-io/mediacms/pull/1678): avoid per-result category queries in search.
+- [Yamtrack #1847](https://github.com/FuzzyGrim/Yamtrack/pull/1847): fix per-row queries in the custom list admin.
+- [ArchiveBox #2017](https://github.com/ArchiveBox/ArchiveBox/pull/2017): load crawl stop reasons once for the admin list.
 
 **Issues I opened**
 
+- [ArchiveBox #2016](https://github.com/ArchiveBox/ArchiveBox/issues/2016): Crawl admin list runs stop-reason queries for every row.
 - [awesome-flask #274](https://github.com/humiaozuzu/awesome-flask/issues/274): list submission for pytest-queryguard.
 - [openFEC #6782](https://github.com/fecgov/openFEC/issues/6782): showed that the project's test-time nplusone check reports nothing on SQLAlchemy 2.0.
 - [pytest-xdist #1397](https://github.com/pytest-dev/pytest-xdist/issues/1397): reported the `is_xdist_controller()` problem and proposed the fix, which the maintainer's [PR #1398](https://github.com/pytest-dev/pytest-xdist/pull/1398) follows.
