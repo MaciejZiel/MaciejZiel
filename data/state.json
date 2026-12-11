@@ -1,6 +1,5 @@
 {
   "approved": {
-    "ArchiveBox/ArchiveBox#2017": false,
     "FuzzyGrim/Yamtrack#1847": false,
     "TandoorRecipes/recipes#4997": false,
     "babybuddy/babybuddy#1207": false,
@@ -24,6 +23,7 @@
     "mlflow/mlflow#28458": false,
     "nitely/Spirit#355": false,
     "pretix/pretix#6856": false,
+    "pygments/pygments#3569": false,
     "pytest-dev/pytest#15164": false,
     "smithyhq/sqladmin#1182": true,
     "smithyhq/sqladmin#1183": true,
@@ -170,6 +170,12 @@
         "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
+      },
+      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
@@ -236,12 +242,6 @@
         "url": "https://github.com/MaciejZiel/pytest-pghealth"
       },
       {
-        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
-        "name": "pytest-queryguard-action",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
-      },
-      {
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
@@ -270,22 +270,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5900,
-      "at": "2026-12-11T02:01:07.480822+00:00",
+      "aircraft": 5731,
+      "at": "2026-12-11T02:10:23.766960+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T02:01:07.480822+00:00",
+      "at": "2026-12-11T02:10:23.766960+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T02:01:07.480822+00:00",
-      "on_time": 0.5638477366255144,
-      "vehicles": 86,
+      "at": "2026-12-11T02:10:23.766960+00:00",
+      "on_time": 0.0,
+      "vehicles": 94,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T02:01:07.480822+00:00",
+      "at": "2026-12-11T02:10:23.766960+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -409,6 +409,10 @@
       "result": "8→6 QUERIES",
       "title": "API: Avoid one event query per row in organizer-level order and invoice lists"
     },
+    "pygments/pygments#3569": {
+      "result": "ADD REDIS LEXER",
+      "title": "Add Redis lexer"
+    },
     "pytest-dev/pytest#15164": {
       "result": "MAKE PYTESTER.SYSPATHINSERT() AFFECT SUBPROCESSES",
       "title": "Make Pytester.syspathinsert() affect subprocesses"
@@ -431,7 +435,7 @@
     }
   },
   "prs": {
-    "ArchiveBox/ArchiveBox#2017": "open",
+    "ArchiveBox/ArchiveBox#2017": "merged",
     "FuzzyGrim/Yamtrack#1847": "open",
     "TandoorRecipes/recipes#4997": "open",
     "babybuddy/babybuddy#1207": "open",
@@ -460,6 +464,7 @@
     "mlflow/mlflow#28459": "closed",
     "nitely/Spirit#355": "open",
     "pretix/pretix#6856": "open",
+    "pygments/pygments#3569": "open",
     "pytest-dev/pytest#15164": "open",
     "smithyhq/sqladmin#1173": "merged",
     "smithyhq/sqladmin#1182": "open",
@@ -467,6 +472,6 @@
     "wger-project/wger#2630": "open"
   },
   "pypi": {
-    "pytest-queryguard": "1.1.0"
+    "pytest-queryguard": "1.2.0"
   }
 }
