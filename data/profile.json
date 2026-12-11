@@ -311,6 +311,13 @@
       "project": "BEEWARE TOGA",
       "result": "GEO ACCURACY",
       "text": "altitude + accuracy in the native GUI toolkit's location API"
+    },
+    {
+      "repo": "apache/airflow",
+      "number": 78692,
+      "project": "APACHE AIRFLOW",
+      "result": "89→12 QUERIES",
+      "text": "REST API bulk delete of Dag runs: constant query count"
     }
   ],
   "notes": {
