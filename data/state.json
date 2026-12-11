@@ -141,6 +141,12 @@
     },
     "repos": [
       {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
@@ -163,12 +169,6 @@
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
@@ -247,22 +247,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6761,
-      "at": "2026-12-11T00:26:09.689849+00:00",
+      "aircraft": 6769,
+      "at": "2026-12-11T00:27:06.001181+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T00:26:09.689849+00:00",
+      "at": "2026-12-11T00:27:06.001181+00:00",
       "downloads": 1268
     },
     "reroute": {
-      "at": "2026-12-11T00:26:09.689849+00:00",
-      "on_time": 0.6570091734487463,
-      "vehicles": 88,
+      "at": "2026-12-11T00:27:06.001181+00:00",
+      "on_time": 0.6554172772849981,
+      "vehicles": 86,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T00:26:09.689849+00:00",
+      "at": "2026-12-11T00:27:06.001181+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
