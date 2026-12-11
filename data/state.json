@@ -3,6 +3,7 @@
     "CTFd/CTFd#3172": false,
     "FuzzyGrim/Yamtrack#1847": false,
     "TandoorRecipes/recipes#4997": false,
+    "apache/airflow#78692": false,
     "babybuddy/babybuddy#1207": false,
     "beeware/toga#4961": false,
     "conda-forge/staged-recipes#35938": false,
@@ -272,22 +273,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 7167,
-      "at": "2026-12-11T13:04:22.042624+00:00",
+      "aircraft": 7239,
+      "at": "2026-12-11T13:05:58.943693+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T13:04:22.042624+00:00",
+      "at": "2026-12-11T13:05:58.943693+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T13:04:22.042624+00:00",
-      "on_time": 0.5985560786696029,
-      "vehicles": 1683,
+      "at": "2026-12-11T13:05:58.943693+00:00",
+      "on_time": 0.5956191086580128,
+      "vehicles": 1706,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T13:04:22.042624+00:00",
+      "at": "2026-12-11T13:05:58.943693+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -310,6 +311,10 @@
     "TandoorRecipes/recipes#4997": {
       "result": "STOP RUNNING PER-FOOD QUERIES WHEN SERIALIZING FOODS",
       "title": "Stop running per-food queries when serializing foods"
+    },
+    "apache/airflow#78692": {
+      "result": "LOAD DAG RUN RELATIONS ONCE IN BULK DELETE",
+      "title": "Load Dag run relations once in bulk delete"
     },
     "babybuddy/babybuddy#1207": {
       "result": "LOAD THE CHILD AND TAGS OF LIST ENTRIES WITH THE PAGE",
@@ -453,6 +458,7 @@
     "CTFd/CTFd#3172": "open",
     "FuzzyGrim/Yamtrack#1847": "open",
     "TandoorRecipes/recipes#4997": "open",
+    "apache/airflow#78692": "open",
     "babybuddy/babybuddy#1207": "open",
     "beeware/toga#4961": "open",
     "cleder/awesome-python-testing#135": "merged",
