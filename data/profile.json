@@ -325,6 +325,27 @@
       "project": "APACHE SUPERSET",
       "result": "133→55 QUERIES",
       "text": "five list APIs stop lazy-loading columns row by row"
+    },
+    {
+      "repo": "flaskbb/flaskbb",
+      "number": 770,
+      "project": "FLASKBB",
+      "result": "16→6 QUERIES",
+      "text": "profile topic and post lists load forums and posts in bulk"
+    },
+    {
+      "repo": "spiral-project/ihatemoney",
+      "number": 1489,
+      "project": "I HATE MONEY",
+      "result": "14→3 QUERIES",
+      "text": "bill export loads payers in one query"
+    },
+    {
+      "repo": "doccano/doccano",
+      "number": 2513,
+      "project": "DOCCANO",
+      "result": "68→13 QUERIES",
+      "text": "example list API: constant query count per page"
     }
   ],
   "notes": {
