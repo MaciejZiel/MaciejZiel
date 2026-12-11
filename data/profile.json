@@ -360,6 +360,20 @@
       "project": "WAGTAIL CRX",
       "result": "59→41 QUERIES",
       "text": "index pages load child cover images in bulk"
+    },
+    {
+      "repo": "django-commons/django-debug-toolbar",
+      "number": 2550,
+      "project": "DJANGO DEBUG TOOLBAR",
+      "result": "451→26 QUERIES",
+      "text": "history refresh reads only the history panel data"
+    },
+    {
+      "repo": "galaxyproject/galaxy",
+      "number": 25378,
+      "project": "GALAXY",
+      "result": "246→12 QUERIES",
+      "text": "history export loads dataset relationships in bulk"
     }
   ],
   "notes": {
