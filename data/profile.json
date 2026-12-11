@@ -318,6 +318,13 @@
       "project": "APACHE AIRFLOW",
       "result": "89→12 QUERIES",
       "text": "REST API bulk delete of Dag runs: constant query count"
+    },
+    {
+      "repo": "apache/superset",
+      "number": 47365,
+      "project": "APACHE SUPERSET",
+      "result": "133→55 QUERIES",
+      "text": "five list APIs stop lazy-loading columns row by row"
     }
   ],
   "notes": {
