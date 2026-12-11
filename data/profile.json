@@ -124,21 +124,21 @@
       "repo": "smithyhq/sqladmin",
       "number": 1182,
       "project": "SQLADMIN",
-      "result": "ASYNC SAFETY",
+      "result": "OFF EVENT LOOP",
       "text": "run sync-session queries in a worker thread instead of on the event loop"
     },
     {
       "repo": "smithyhq/sqladmin",
       "number": 1183,
       "project": "SQLADMIN",
-      "result": "ASYNC SAFETY",
+      "result": "EDIT FORM LOADS",
       "text": "load form relations before `on_model_change` for sync sessions"
     },
     {
       "repo": "jowilf/starlette-admin",
       "number": 970,
       "project": "STARLETTE-ADMIN",
-      "result": "ASYNC SAFETY",
+      "result": "OFF EVENT LOOP",
       "text": "release the create/edit savepoint off the event loop for sync sessions"
     },
     {

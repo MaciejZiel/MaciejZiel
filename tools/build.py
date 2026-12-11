@@ -43,6 +43,7 @@ MUTED = "#8b9991"
 LIME = "#c8f958"
 GOLD = "#f2d76b"
 CORAL = "#f07887"
+MINT = "#7be4b8"
 # For pinned repositories that data/profile.json has no colour for.
 AUTO_COLORS = ["#f5a97f", "#9ad1d4", "#b8e986", "#f3a6c8"]
 
@@ -311,7 +312,7 @@ def refresh_github(state: dict, token: str | None) -> None:
     if token:
         query = (
             '{ user(login: "%s") { websiteUrl pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository '
-            "{ name nameWithOwner url homepageUrl description } } } } }" % login
+            "{ name nameWithOwner url homepageUrl description pushedAt } } } } }" % login
         )
         try:
             _s, body = fetch(f"{GH}/graphql", token, data=json.dumps({"query": query}).encode())
@@ -323,6 +324,7 @@ def refresh_github(state: dict, token: str | None) -> None:
                     "url": n["url"],
                     "homepage": n.get("homepageUrl") or "",
                     "description": n.get("description") or "",
+                    "pushed": n.get("pushedAt") or "",
                 }
                 for n in user["pinnedItems"]["nodes"]
                 if n
@@ -422,6 +424,7 @@ def lines(state: dict) -> list[dict]:
             "code": st.get("code") or re.sub(r"[^A-Z0-9]", "", name)[:3],
             "color": st.get("color") or AUTO_COLORS[i % len(AUTO_COLORS)],
             "about": st.get("about") or p["description"].rstrip(".").upper(),
+            "pushed": p.get("pushed", ""),
         }
         live = st.get("live") or (p["homepage"] if is_app(p["homepage"]) else "")
         if live:
@@ -516,10 +519,23 @@ def refresh_state(offline: bool) -> dict:
         try:
             pr = get_json(f"{GH}/repos/{repo}/pulls/{number}", token)
             state["prs"][key] = "merged" if pr.get("merged_at") else pr["state"]
+            if pr["state"] == "open":
+                state.setdefault("approved", {})[key] = is_approved(get_json(f"{GH}/repos/{repo}/pulls/{number}/reviews?per_page=100", token))
+            else:
+                state.get("approved", {}).pop(key, None)
             state["pr_info"][key] = {"title": pr["title"], "result": pr_result(pr["title"], pr.get("body") or "")}
         except ERRORS:
             pass
     return state
+
+
+def is_approved(reviews: list[dict]) -> bool:
+    """Approved when some reviewer's latest verdict is an approval and none asks for changes."""
+    latest: dict[str, str] = {}
+    for r in reviews:
+        if r.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest[(r.get("user") or {}).get("login", "")] = r["state"]
+    return "APPROVED" in latest.values() and "CHANGES_REQUESTED" not in latest.values()
 
 
 def sun_distance_au(day: dt.date) -> float:
@@ -603,7 +619,7 @@ def upstream_entries(state: dict) -> list[dict]:
     entries = []
     for u in DATA["upstream"]:
         key = f"{u['repo']}#{u['number']}"
-        entries.append({**u, "key": key, "state": state["prs"].get(key, "open")})
+        entries.append({**u, "key": key, "state": state["prs"].get(key, "open"), "approved": state.get("approved", {}).get(key, False)})
     known = {e["key"] for e in entries}
     for key, info in state.get("discovered", {}).items():
         if key in known:
@@ -618,6 +634,7 @@ def upstream_entries(state: dict) -> list[dict]:
             "text": md_escape(info["title"].rstrip(".")),
             "key": key,
             "state": state["prs"].get(key, "open"),
+            "approved": state.get("approved", {}).get(key, False),
         }
         if repo.split("/")[1].lower().startswith("awesome"):
             entry["kind"] = "list"
@@ -643,10 +660,21 @@ def status_of(line: dict, state: dict, short: bool = False) -> tuple[str, str]:
     return ("SOURCE", MUTED)
 
 
+def updated(line: dict, today: dt.date | None = None) -> tuple[str, ...]:
+    """When the repository last got a push, for a line with no live number."""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    days = (today - dt.datetime.fromisoformat(line["pushed"].replace("Z", "+00:00")).date()).days
+    when = "TODAY" if days <= 0 else "YESTERDAY" if days == 1 else f"{days} DAYS AGO"
+    short = "TODAY" if days <= 0 else f"{days}D AGO"
+    return (f"LAST PUSH {when}", f"PUSHED {when}", f"PUSHED {short}", short)
+
+
 def now_text(line: dict, state: dict, cols: int) -> str:
     metric = metric_of(line, state)
-    if not metric or cols <= 0:
+    if cols <= 0:
         return ""
+    if not metric:
+        return pick(updated(line), cols) if line.get("pushed") else ""
     big, first, _second = metric
     options = tuple(f"{big} {f}" for f in first) + (big,)
     return pick(options, cols) if width(big) <= cols else ""
@@ -761,7 +789,7 @@ def button(text: str, color: str = TEXT, code: str = "", code_color: str = "", a
 def upstream_board(entries: list[dict], mobile: bool = False) -> str:
     rows = [e for e in entries if e.get("kind") != "list"]
     order = {f"{u['repo']}#{u['number']}": i for i, u in enumerate(DATA["upstream"])}
-    rows.sort(key=lambda e: (e["state"] != "merged", order.get(e["key"], len(order))))
+    rows.sort(key=lambda e: (0 if e["state"] == "merged" else 1 if e.get("approved") else 2, order.get(e["key"], len(order))))
     lists = [e for e in entries if e.get("kind") == "list"]
     if lists:
         listed = sum(e["state"] == "merged" for e in lists)
@@ -784,7 +812,7 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
         for i, e in enumerate(rows):
             row = top + i * step
             merged = e["state"] == "merged"
-            st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
+            st, color = ("MERGED", LIME) if merged else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
             st = e.get("status", st)
             label = fit(e["project"], last - width(st) - 8)
             part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
@@ -802,7 +830,7 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
     for i, e in enumerate(rows):
         row = top + i * step
         merged = e["state"] == "merged"
-        st, color = ("MERGED", LIME) if merged else ("IN REVIEW", GOLD)
+        st, color = ("MERGED", LIME) if merged else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
         st = e.get("status", st)
         label = fit(e["project"], 100)
         result = pick((e["result"],), last - width(st) - 8 - 108)
@@ -1065,7 +1093,8 @@ def alt_upstream(rows: list[dict]) -> str:
 def upstream_markdown(entries: list[dict], state: dict) -> str:
     def item(e: dict) -> str:
         repo, n = e["repo"], e["number"]
-        return f"- [{repo.split('/')[1]} #{n}](https://github.com/{repo}/pull/{n}): {e['text']}."
+        note = " Approved." if e.get("approved") and e["state"] != "merged" else ""
+        return f"- [{repo.split('/')[1]} #{n}](https://github.com/{repo}/pull/{n}): {e['text']}.{note}"
 
     g = state.get("github", {})
     merged = [e for e in entries if e["state"] == "merged"]
