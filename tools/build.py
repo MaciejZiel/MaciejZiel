@@ -787,9 +787,9 @@ def button(text: str, color: str = TEXT, code: str = "", code_color: str = "", a
 
 
 def upstream_board(entries: list[dict], mobile: bool = False) -> str:
-    rows = [e for e in entries if e.get("kind") != "list"]
+    prs = [e for e in entries if e.get("kind") != "list"]
     order = {f"{u['repo']}#{u['number']}": i for i, u in enumerate(DATA["upstream"])}
-    rows.sort(key=lambda e: (0 if e["state"] == "merged" else 1 if e.get("approved") else 2, order.get(e["key"], len(order))))
+    rows = sorted((e for e in prs if e["state"] == "merged"), key=lambda e: order.get(e["key"], len(order)))
     lists = [e for e in entries if e.get("kind") == "list"]
     if lists:
         listed = sum(e["state"] == "merged" for e in lists)
@@ -799,6 +799,18 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
                 "result": f"{len(lists)} ENTRIES",
                 "state": "merged" if listed else "open",
                 "status": f"{listed} MERGED" if listed else "IN REVIEW",
+            }
+        )
+    pending = [e for e in prs if e["state"] != "merged"]
+    if pending:
+        approved = sum(bool(e.get("approved")) for e in pending)
+        rows.append(
+            {
+                "project": "STILL IN REVIEW",
+                "result": f"{len(pending)} OPEN PRS",
+                "state": "open",
+                "status": f"{approved} APPROVED" if approved else "IN REVIEW",
+                "color": MINT if approved else GOLD,
             }
         )
     title, sub = "ARRIVALS", "MY FIXES IN OTHER PROJECTS"
@@ -813,7 +825,7 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
             row = top + i * step
             merged = e["state"] == "merged"
             st, color = ("MERGED", LIME) if merged else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
-            st = e.get("status", st)
+            st, color = e.get("status", st), e.get("color", color)
             label = fit(e["project"], last - width(st) - 8)
             part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
             if e["result"]:
@@ -831,7 +843,7 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
         row = top + i * step
         merged = e["state"] == "merged"
         st, color = ("MERGED", LIME) if merged else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
-        st = e.get("status", st)
+        st, color = e.get("status", st), e.get("color", color)
         label = fit(e["project"], 100)
         result = pick((e["result"],), last - width(st) - 8 - 108)
         parts = [b.text(label, 4, row, TEXT), b.text(result, 108, row, MUTED if not merged else TEXT)]
@@ -931,16 +943,19 @@ def pick(options: tuple[str, ...], cols: int) -> str:
 def ticker_text(entries: list[dict]) -> str:
     parts = []
     for e in entries:
-        if e.get("kind") == "list":
+        if e.get("kind") == "list" or e["state"] != "merged":
             continue
-        result = e["result"] if "→" in e["result"] else ("MERGED" if e["state"] == "merged" else "")
+        result = e["result"] if "→" in e["result"] else "MERGED"
         parts.append(f"{e['project']} {result}".strip())
     seen, uniq = set(), []
     for p in parts:
         if p not in seen:
             seen.add(p)
             uniq.append(p)
-    return "UPSTREAM FIXES · " + " · ".join(uniq) + " · "
+    pending = sum(e["state"] != "merged" for e in entries if e.get("kind") != "list")
+    if pending:
+        uniq.append(f"{pending} MORE IN REVIEW")
+    return "MERGED UPSTREAM · " + " · ".join(uniq) + " · "
 
 
 def ticker(b: Board, text: str, row: int, color: str, col0: int = 0) -> None:
@@ -1098,8 +1113,12 @@ def upstream_markdown(entries: list[dict], state: dict) -> str:
 
     g = state.get("github", {})
     merged = [e for e in entries if e["state"] == "merged"]
-    review = [e for e in entries if e["state"] != "merged"]
-    out = ["**Merged**", ""] + [item(e) for e in merged] + ["", "**In review**", ""] + [item(e) for e in review]
+    review = [e for e in entries if e["state"] != "merged" and e.get("kind") != "list"]
+    out = ["**Merged**", ""] + [item(e) for e in merged]
+    if review:
+        q = urllib.parse.quote_plus(f"is:pr is:open is:public author:{DATA['login']} -user:{DATA['login']}")
+        query = f"https://github.com/search?q={q}&type=pullrequests"
+        out += ["", f"Plus [{len(review)} more in review]({query})."]
     issues = g.get("issues", [])
     if issues:
         out += ["", "**Issues I opened**", ""]
