@@ -17,6 +17,7 @@
     "django-oscar/django-oscar#4659": false,
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": false,
+    "flaskbb/flaskbb#770": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
     "liangliangyy/DjangoBlog#1039": false,
@@ -30,6 +31,7 @@
     "pytest-dev/pytest#15164": false,
     "smithyhq/sqladmin#1182": true,
     "smithyhq/sqladmin#1183": true,
+    "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
     "wger-project/wger#2630": false
   },
@@ -37,8 +39,14 @@
     "django-wiki/django-wiki#1432": {
       "title": "Select related user and revision in admin changelists"
     },
+    "flaskbb/flaskbb#770": {
+      "title": "Avoid per-row queries on the profile topic and post lists"
+    },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
+    },
+    "spiral-project/ihatemoney#1489": {
+      "title": "Load bill payers in one query when exporting bills"
     }
   },
   "github": {
@@ -118,7 +126,7 @@
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
-        "pushed": "2026-10-29T15:50:42Z",
+        "pushed": "2026-12-11T14:03:32Z",
         "repo": "MaciejZiel/contrail",
         "url": "https://github.com/MaciejZiel/contrail"
       },
@@ -126,7 +134,7 @@
         "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
         "homepage": "https://gravity.maciejzielinski.dev",
         "name": "gravity_studio",
-        "pushed": "2026-12-08T12:10:57Z",
+        "pushed": "2026-12-11T13:55:23Z",
         "repo": "MaciejZiel/gravity_studio",
         "url": "https://github.com/MaciejZiel/gravity_studio"
       },
@@ -142,7 +150,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-11T13:52:43Z",
+        "pushed": "2026-12-11T17:02:24Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -150,7 +158,7 @@
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
-        "pushed": "2026-12-11T00:59:25Z",
+        "pushed": "2026-12-11T14:03:26Z",
         "repo": "MaciejZiel/Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
       },
@@ -158,7 +166,7 @@
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
-        "pushed": "2026-12-11T00:59:21Z",
+        "pushed": "2026-12-11T14:03:22Z",
         "repo": "MaciejZiel/undercut",
         "url": "https://github.com/MaciejZiel/undercut"
       }
@@ -167,12 +175,6 @@
       "MaciejZiel/pgqueue": "v0.1.0"
     },
     "repos": [
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
-      },
       {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
@@ -186,6 +188,12 @@
         "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
       },
       {
+        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
+        "homepage": "https://contrail.maciejzielinski.dev",
+        "name": "contrail",
+        "url": "https://github.com/MaciejZiel/contrail"
+      },
+      {
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
@@ -198,16 +206,16 @@
         "url": "https://github.com/MaciejZiel/undercut"
       },
       {
+        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
+        "homepage": "https://quantum.maciejzielinski.dev",
+        "name": "quantum_orbital_visualizer",
+        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
+      },
+      {
         "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
         "homepage": "",
         "name": "verso",
         "url": "https://github.com/MaciejZiel/verso"
-      },
-      {
-        "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
-        "homepage": "",
-        "name": "pgqueue",
-        "url": "https://github.com/MaciejZiel/pgqueue"
       },
       {
         "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
@@ -216,10 +224,16 @@
         "url": "https://github.com/MaciejZiel/gravity_studio"
       },
       {
-        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
-        "name": "quantum_orbital_visualizer",
-        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
+        "homepage": "",
+        "name": "pgqueue",
+        "url": "https://github.com/MaciejZiel/pgqueue"
       },
       {
         "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
@@ -246,12 +260,6 @@
         "url": "https://github.com/MaciejZiel/pytest-pghealth"
       },
       {
-        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
-        "homepage": "https://contrail.maciejzielinski.dev",
-        "name": "contrail",
-        "url": "https://github.com/MaciejZiel/contrail"
-      },
-      {
         "description": "Personal portfolio website built with Vite, React and TypeScript",
         "homepage": "https://maciejzielinski.dev",
         "name": "maciej-zielinski-portfolio",
@@ -274,22 +282,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 8248,
-      "at": "2026-12-11T13:53:47.287487+00:00",
+      "aircraft": 10501,
+      "at": "2026-12-11T17:04:53.088835+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T13:53:47.287487+00:00",
+      "at": "2026-12-11T17:04:53.088835+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T13:53:47.287487+00:00",
-      "on_time": 0.5223315283664055,
-      "vehicles": 1915,
+      "at": "2026-12-11T17:04:53.088835+00:00",
+      "on_time": 0.40885532376899997,
+      "vehicles": 1951,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T13:53:47.287487+00:00",
+      "at": "2026-12-11T17:04:53.088835+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -381,6 +389,10 @@
       "result": "STOP RUNNING QUERIES PER CHILD IN ARTICLE PAGES AND LISTINGS",
       "title": "Stop running queries per child in article pages and listings"
     },
+    "flaskbb/flaskbb#770": {
+      "result": "AVOID PER-ROW QUERIES ON THE PROFILE TOPIC AND POST LISTS",
+      "title": "Avoid per-row queries on the profile topic and post lists"
+    },
     "jowilf/starlette-admin#970": {
       "result": "RUN THE CREATE/EDIT SAVEPOINT OFF THE EVENT LOOP FOR SYNC SESSIONS",
       "title": "fix(sqla): run the create/edit savepoint off the event loop for sync sessions"
@@ -449,6 +461,10 @@
       "result": "LOAD FORM RELATIONS BEFORE ON_MODEL_CHANGE FOR SYNC SESSIONS",
       "title": "fix: load form relations before on_model_change for sync sessions"
     },
+    "spiral-project/ihatemoney#1489": {
+      "result": "LOAD BILL PAYERS IN ONE QUERY WHEN EXPORTING BILLS",
+      "title": "Load bill payers in one query when exporting bills"
+    },
     "tconbeer/harlequin#1261": {
       "result": "SHOW A PROGRESS BAR WHILE A QUERY RUNS (DUCKDB)",
       "title": "Show a progress bar while a query runs (DuckDB)"
@@ -480,6 +496,7 @@
     "django-oscar/django-oscar#4660": "open",
     "django-wiki/django-wiki#1432": "closed",
     "django-wiki/django-wiki#1433": "open",
+    "flaskbb/flaskbb#770": "open",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
     "kvesteri/sqlalchemy-utils#838": "merged",
@@ -497,6 +514,7 @@
     "smithyhq/sqladmin#1173": "merged",
     "smithyhq/sqladmin#1182": "open",
     "smithyhq/sqladmin#1183": "open",
+    "spiral-project/ihatemoney#1489": "open",
     "tconbeer/harlequin#1261": "open",
     "wger-project/wger#2630": "open"
   },

@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 8 248 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.2.0, 1 206 downloads from pypi); Reroute (live, 1 915 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 10 501 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.2.0, 1 206 downloads from pypi); Reroute (live, 1 951 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 6 merged, 32 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 6 merged, 34 in review." />
   </picture>
 </p>
 
@@ -50,7 +50,7 @@
 - [django-comments-xtd #600](https://github.com/danirus/django-comments-xtd/pull/600): avoid per-comment queries in the comment list API.
 - [ArchiveBox #2017](https://github.com/ArchiveBox/ArchiveBox/pull/2017): load crawl stop reasons once for the admin list.
 
-Plus [30 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [32 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
@@ -74,8 +74,8 @@ Plus [30 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 <p align="center">
   <a href="https://github.com/MaciejZiel?tab=repositories"><img src="./assets/btn/depot.svg" height="40" alt="All repositories" /></a>
   <a href="https://github.com/MaciejZiel/pytest-queryguard-action"><img src="./assets/btn/repo-pytest-queryguard-action.svg" height="40" alt="pytest-queryguard-action: GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning" /></a>
+  <a href="https://quantum.maciejzielinski.dev"><img src="./assets/btn/repo-quantum-orbital-visualizer.svg" height="40" alt="quantum_orbital_visualizer: Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions" /></a>
   <a href="https://github.com/MaciejZiel/verso"><img src="./assets/btn/repo-verso.svg" height="40" alt="verso: Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV" /></a>
-  <a href="https://github.com/MaciejZiel/quantum_orbital_visualizer"><img src="./assets/btn/repo-quantum-orbital-visualizer.svg" height="40" alt="quantum_orbital_visualizer: Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions" /></a>
   <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
   <a href="https://github.com/MaciejZiel/gtfs-rt-kit"><img src="./assets/btn/repo-gtfs-rt-kit.svg" height="40" alt="gtfs-rt-kit: Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules" /></a>
   <a href="https://github.com/MaciejZiel/plan-bot"><img src="./assets/btn/repo-plan-bot.svg" height="40" alt="plan-bot: Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord" /></a>
