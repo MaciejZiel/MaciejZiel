@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 5 908 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 206 downloads from pypi); Reroute (live, 80 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 5 900 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 206 downloads from pypi); Reroute (live, 86 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 25 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 28 in review." />
   </picture>
 </p>
 
@@ -48,7 +48,7 @@
 - [awesome-litestar #23](https://github.com/litestar-org/awesome-litestar/pull/23): added pytest-queryguard to Developer Tools.
 - [awesome-python-testing #135](https://github.com/cleder/awesome-python-testing/pull/135): added pytest-queryguard to the Tools list.
 
-Plus [23 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [26 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 

@@ -10,11 +10,14 @@
     "dj-stripe/dj-stripe#2268": false,
     "django-commons/django-push-notifications#839": false,
     "django-guardian/django-guardian#1080": false,
+    "django-notifications/django-notifications#419": false,
+    "django-oauth/django-oauth-toolkit#2001": false,
     "django-oscar/django-oscar#4659": false,
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
+    "liangliangyy/DjangoBlog#1039": false,
     "mealie-recipes/mealie#9173": false,
     "mediacms-io/mediacms#1678": false,
     "mjhea0/awesome-flask#59": false,
@@ -267,22 +270,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5908,
-      "at": "2026-12-11T01:54:01.845135+00:00",
+      "aircraft": 5900,
+      "at": "2026-12-11T02:01:07.480822+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T01:54:01.845135+00:00",
+      "at": "2026-12-11T02:01:07.480822+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T01:54:01.845135+00:00",
-      "on_time": 0.5787467911318553,
-      "vehicles": 80,
+      "at": "2026-12-11T02:01:07.480822+00:00",
+      "on_time": 0.5638477366255144,
+      "vehicles": 86,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T01:54:01.845135+00:00",
+      "at": "2026-12-11T02:01:07.480822+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -334,6 +337,14 @@
       "result": "LOOK UP ORPHAN OBJECT PERMISSIONS PER CONTENT TYPE, NOT PER PERMISSION",
       "title": "Look up orphan object permissions per content type, not per permission"
     },
+    "django-notifications/django-notifications#419": {
+      "result": "PREFETCH GENERIC RELATIONS IN LIST VIEWS AND THE LIVE LIST API",
+      "title": "Prefetch generic relations in list views and the live list API"
+    },
+    "django-oauth/django-oauth-toolkit#2001": {
+      "result": "SELECT THE OWNER IN THE APPLICATION ADMIN LIST",
+      "title": "fix(admin): select the owner in the Application admin list"
+    },
     "django-oscar/django-oscar#4659": {
       "result": "LOAD BROWSE AND CATEGORY PAGE PRODUCTS IN BULK",
       "title": "Load browse and category page products in bulk"
@@ -361,6 +372,10 @@
     "kvesteri/sqlalchemy-utils#838": {
       "result": "INSTALL THE PACKAGE ON READ THE DOCS SO AUTODOC CAN IMPORT IT",
       "title": "Install the package on Read the Docs so autodoc can import it"
+    },
+    "liangliangyy/DjangoBlog#1039": {
+      "result": "FIX N+1 QUERIES IN THE CATEGORY NAVIGATION MENU",
+      "title": "Fix N+1 queries in the category navigation menu"
     },
     "litestar-org/awesome-litestar#23": {
       "result": "ADD PYTEST-QUERYGUARD TO DEVELOPER TOOLS",
@@ -427,6 +442,8 @@
     "dj-stripe/dj-stripe#2268": "open",
     "django-commons/django-push-notifications#839": "open",
     "django-guardian/django-guardian#1080": "open",
+    "django-notifications/django-notifications#419": "open",
+    "django-oauth/django-oauth-toolkit#2001": "open",
     "django-oscar/django-oscar#4659": "open",
     "django-oscar/django-oscar#4660": "open",
     "django-wiki/django-wiki#1432": "closed",
@@ -434,6 +451,7 @@
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
     "kvesteri/sqlalchemy-utils#838": "merged",
+    "liangliangyy/DjangoBlog#1039": "open",
     "litestar-org/awesome-litestar#23": "merged",
     "mealie-recipes/mealie#9173": "open",
     "mediacms-io/mediacms#1678": "open",
