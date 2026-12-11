@@ -304,6 +304,13 @@
       "project": "CTFD",
       "result": "48→7 QUERIES",
       "text": "submissions API: drop per-row loads in the CTF platform"
+    },
+    {
+      "repo": "beeware/toga",
+      "number": 4961,
+      "project": "BEEWARE TOGA",
+      "result": "GEO ACCURACY",
+      "text": "altitude + accuracy in the native GUI toolkit's location API"
     }
   ],
   "notes": {
