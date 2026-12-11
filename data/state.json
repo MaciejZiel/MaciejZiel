@@ -26,6 +26,7 @@
     "pytest-dev/pytest#15164": false,
     "smithyhq/sqladmin#1182": true,
     "smithyhq/sqladmin#1183": true,
+    "tconbeer/harlequin#1261": false,
     "wger-project/wger#2630": false
   },
   "discovered": {
@@ -269,22 +270,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6845,
-      "at": "2026-12-11T12:39:32.962382+00:00",
+      "aircraft": 7157,
+      "at": "2026-12-11T12:58:03.977580+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T12:39:32.962382+00:00",
+      "at": "2026-12-11T12:58:03.977580+00:00",
       "downloads": 1206
     },
     "reroute": {
-      "at": "2026-12-11T12:39:32.962382+00:00",
-      "on_time": 0.6341463935455819,
-      "vehicles": 1566,
+      "at": "2026-12-11T12:58:03.977580+00:00",
+      "on_time": 0.6086172964796216,
+      "vehicles": 1656,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T12:39:32.962382+00:00",
+      "at": "2026-12-11T12:58:03.977580+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -428,6 +429,10 @@
       "result": "LOAD FORM RELATIONS BEFORE ON_MODEL_CHANGE FOR SYNC SESSIONS",
       "title": "fix: load form relations before on_model_change for sync sessions"
     },
+    "tconbeer/harlequin#1261": {
+      "result": "SHOW A PROGRESS BAR WHILE A QUERY RUNS (DUCKDB)",
+      "title": "Show a progress bar while a query runs (DuckDB)"
+    },
     "wger-project/wger#2630": {
       "result": "LOAD INGREDIENT IMAGES WITH THE INGREDIENT OVERVIEW",
       "title": "Load ingredient images with the ingredient overview"
@@ -468,6 +473,7 @@
     "smithyhq/sqladmin#1173": "merged",
     "smithyhq/sqladmin#1182": "open",
     "smithyhq/sqladmin#1183": "open",
+    "tconbeer/harlequin#1261": "open",
     "wger-project/wger#2630": "open"
   },
   "pypi": {
