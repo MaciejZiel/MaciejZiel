@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 267 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 268 downloads from pypi); Reroute (live, 107 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 220 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 268 downloads from pypi); Reroute (live, 81 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 17 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 18 in review." />
   </picture>
 </p>
 
@@ -67,6 +67,7 @@
 - [django-oscar #4659](https://github.com/django-oscar/django-oscar/pull/4659): load catalogue and category page products in bulk instead of one query per product.
 - [django-oscar #4660](https://github.com/django-oscar/django-oscar/pull/4660): avoid per-row queries in the product alert and option group dashboard lists.
 - [recipes #4997](https://github.com/TandoorRecipes/recipes/pull/4997): stop running per-food queries when serializing foods.
+- [Spirit #355](https://github.com/nitely/Spirit/pull/355): load topic categories with the topic lists.
 
 **Issues I opened**
 

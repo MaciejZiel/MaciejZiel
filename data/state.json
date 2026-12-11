@@ -12,6 +12,7 @@
     "mealie-recipes/mealie#9173": false,
     "mjhea0/awesome-flask#59": false,
     "mlflow/mlflow#28458": false,
+    "nitely/Spirit#355": false,
     "pretix/pretix#6856": false,
     "pytest-dev/pytest#15164": false,
     "smithyhq/sqladmin#1182": true,
@@ -250,22 +251,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6267,
-      "at": "2026-12-11T01:08:26.610565+00:00",
+      "aircraft": 6220,
+      "at": "2026-12-11T01:26:15.156288+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T01:08:26.610565+00:00",
+      "at": "2026-12-11T01:26:15.156288+00:00",
       "downloads": 1268
     },
     "reroute": {
-      "at": "2026-12-11T01:08:26.610565+00:00",
-      "on_time": 0.5943261167443135,
-      "vehicles": 107,
+      "at": "2026-12-11T01:26:15.156288+00:00",
+      "on_time": 0.5651907773386033,
+      "vehicles": 81,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T01:08:26.610565+00:00",
+      "at": "2026-12-11T01:26:15.156288+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -337,6 +338,10 @@
       "result": "EAGER-LOAD RESOLVED VERSION TAGS AND SERVER ALIASES IN `SEARCH_MCP_ACCESS_ENDPOINTS`",
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
     },
+    "nitely/Spirit#355": {
+      "result": "LOAD TOPIC CATEGORIES WITH THE TOPIC LISTS",
+      "title": "Load topic categories with the topic lists"
+    },
     "pretix/pretix#6856": {
       "result": "8→6 QUERIES",
       "title": "API: Avoid one event query per row in organizer-level order and invoice lists"
@@ -379,6 +384,7 @@
     "mjhea0/awesome-flask#59": "open",
     "mlflow/mlflow#28458": "open",
     "mlflow/mlflow#28459": "closed",
+    "nitely/Spirit#355": "open",
     "pretix/pretix#6856": "open",
     "pytest-dev/pytest#15164": "open",
     "smithyhq/sqladmin#1173": "merged",
