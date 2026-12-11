@@ -283,6 +283,13 @@
       "project": "DJANGOBLOG",
       "result": "38→4 QUERIES",
       "text": "fix N+1 queries in the category navigation menu"
+    },
+    {
+      "repo": "pygments/pygments",
+      "number": 3569,
+      "project": "PYGMENTS",
+      "result": "REDIS LEXER",
+      "text": "add a lexer for Redis commands and redis-cli sessions"
     }
   ],
   "notes": {
