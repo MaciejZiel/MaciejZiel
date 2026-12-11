@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 769 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 268 downloads from pypi); Reroute (live, 86 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 267 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.1.0, 1 268 downloads from pypi); Reroute (live, 107 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 14 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 4 merged, 17 in review." />
   </picture>
 </p>
 
@@ -64,6 +64,9 @@
 - [staged-recipes #35938](https://github.com/conda-forge/staged-recipes/pull/35938): a conda-forge package for pytest-queryguard.
 - [awesome-sqlalchemy #85](https://github.com/dahlia/awesome-sqlalchemy/pull/85): added pytest-queryguard to the Testing section.
 - [awesome-flask #59](https://github.com/mjhea0/awesome-flask/pull/59): added pytest-queryguard to Developer Tools > Testing.
+- [django-oscar #4659](https://github.com/django-oscar/django-oscar/pull/4659): load catalogue and category page products in bulk instead of one query per product.
+- [django-oscar #4660](https://github.com/django-oscar/django-oscar/pull/4660): avoid per-row queries in the product alert and option group dashboard lists.
+- [recipes #4997](https://github.com/TandoorRecipes/recipes/pull/4997): stop running per-food queries when serializing foods.
 
 **Issues I opened**
 
