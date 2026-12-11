@@ -206,6 +206,13 @@
       "project": "TANDOOR",
       "result": "92→14 QUERIES",
       "text": "stop running per-food queries when serializing foods"
+    },
+    {
+      "repo": "nitely/Spirit",
+      "number": 355,
+      "project": "SPIRIT",
+      "result": "36→6 QUERIES",
+      "text": "load topic categories with the topic lists"
     }
   ],
   "notes": {
