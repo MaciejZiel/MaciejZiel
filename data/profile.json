@@ -297,6 +297,13 @@
       "project": "HARLEQUIN",
       "result": "QUERY PROGRESS BAR",
       "text": "live progress bar for long DuckDB queries in the SQL IDE"
+    },
+    {
+      "repo": "CTFd/CTFd",
+      "number": 3172,
+      "project": "CTFD",
+      "result": "48→7 QUERIES",
+      "text": "submissions API: drop per-row loads in the CTF platform"
     }
   ],
   "notes": {
