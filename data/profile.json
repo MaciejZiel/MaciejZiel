@@ -185,6 +185,27 @@
       "number": 59,
       "kind": "list",
       "text": "added pytest-queryguard to Developer Tools > Testing"
+    },
+    {
+      "repo": "django-oscar/django-oscar",
+      "number": 4659,
+      "project": "DJANGO-OSCAR",
+      "result": "122→8 QUERIES",
+      "text": "load catalogue and category page products in bulk instead of one query per product"
+    },
+    {
+      "repo": "django-oscar/django-oscar",
+      "number": 4660,
+      "project": "DJANGO-OSCAR",
+      "result": "47→7 QUERIES",
+      "text": "avoid per-row queries in the product alert and option group dashboard lists"
+    },
+    {
+      "repo": "TandoorRecipes/recipes",
+      "number": 4997,
+      "project": "TANDOOR",
+      "result": "92→14 QUERIES",
+      "text": "stop running per-food queries when serializing foods"
     }
   ],
   "notes": {
