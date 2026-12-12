@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 10 351 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.2.0, 1 206 downloads from pypi); Reroute (live, 1 425 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 4 691 aircraft in the air); gravity_studio (live, 0.985 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.2.1, 1 421 downloads from pypi); Reroute (live, 443 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -73,12 +73,12 @@ Plus [37 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 
 <p align="center">
   <a href="https://github.com/MaciejZiel?tab=repositories"><img src="./assets/btn/depot.svg" height="40" alt="All repositories" /></a>
-  <a href="https://github.com/MaciejZiel/pytest-queryguard-action"><img src="./assets/btn/repo-pytest-queryguard-action.svg" height="40" alt="pytest-queryguard-action: GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning" /></a>
   <a href="https://quantum.maciejzielinski.dev"><img src="./assets/btn/repo-quantum-orbital-visualizer.svg" height="40" alt="quantum_orbital_visualizer: Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions" /></a>
-  <a href="https://github.com/MaciejZiel/verso"><img src="./assets/btn/repo-verso.svg" height="40" alt="verso: Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV" /></a>
   <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
-  <a href="https://github.com/MaciejZiel/gtfs-rt-kit"><img src="./assets/btn/repo-gtfs-rt-kit.svg" height="40" alt="gtfs-rt-kit: Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules" /></a>
+  <a href="https://github.com/MaciejZiel/scriptly"><img src="./assets/btn/repo-scriptly.svg" height="40" alt="scriptly: Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)" /></a>
   <a href="https://github.com/MaciejZiel/plan-bot"><img src="./assets/btn/repo-plan-bot.svg" height="40" alt="plan-bot: Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord" /></a>
+  <a href="https://github.com/MaciejZiel/verso"><img src="./assets/btn/repo-verso.svg" height="40" alt="verso: Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV" /></a>
+  <a href="https://github.com/MaciejZiel/gtfs-rt-kit"><img src="./assets/btn/repo-gtfs-rt-kit.svg" height="40" alt="gtfs-rt-kit: Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules" /></a>
 </p>
 
 <p align="center"><sub>Drawn by <a href="./tools/build.py">tools/build.py</a> and refreshed daily by GitHub Actions from GitHub, PyPI and each app's own API.</sub></p>

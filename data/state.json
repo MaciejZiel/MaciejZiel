@@ -125,7 +125,7 @@
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
-        "pushed": "2026-12-11T14:03:32Z",
+        "pushed": "2026-12-11T19:46:11Z",
         "repo": "MaciejZiel/contrail",
         "url": "https://github.com/MaciejZiel/contrail"
       },
@@ -149,7 +149,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-11T19:11:41Z",
+        "pushed": "2026-12-12T00:31:41Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -157,7 +157,7 @@
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
-        "pushed": "2026-12-11T14:03:26Z",
+        "pushed": "2026-12-11T19:35:14Z",
         "repo": "MaciejZiel/Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
       },
@@ -175,16 +175,64 @@
     },
     "repos": [
       {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
+        "homepage": "https://contrail.maciejzielinski.dev",
+        "name": "contrail",
+        "url": "https://github.com/MaciejZiel/contrail"
+      },
+      {
+        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
+        "homepage": "https://quantum.maciejzielinski.dev",
+        "name": "quantum_orbital_visualizer",
+        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
+      },
+      {
+        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
+        "homepage": "https://status.maciejzielinski.dev",
+        "name": "server-status",
+        "url": "https://github.com/MaciejZiel/server-status"
+      },
+      {
+        "description": "Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)",
+        "homepage": "",
+        "name": "scriptly",
+        "url": "https://github.com/MaciejZiel/scriptly"
+      },
+      {
+        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
+        "homepage": "https://reroute.maciejzielinski.dev",
+        "name": "Reroute",
+        "url": "https://github.com/MaciejZiel/Reroute"
+      },
+      {
+        "description": "Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord",
+        "homepage": "",
+        "name": "plan-bot",
+        "url": "https://github.com/MaciejZiel/plan-bot"
+      },
+      {
+        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
+        "homepage": "",
+        "name": "verso",
+        "url": "https://github.com/MaciejZiel/verso"
+      },
+      {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
         "name": "MaciejZiel",
         "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+        "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
+        "homepage": "https://maciejziel.github.io/gtfs-rt-kit/",
+        "name": "gtfs-rt-kit",
+        "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
       },
       {
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
@@ -199,30 +247,6 @@
         "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
       },
       {
-        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
-        "homepage": "https://contrail.maciejzielinski.dev",
-        "name": "contrail",
-        "url": "https://github.com/MaciejZiel/contrail"
-      },
-      {
-        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
-        "homepage": "https://reroute.maciejzielinski.dev",
-        "name": "Reroute",
-        "url": "https://github.com/MaciejZiel/Reroute"
-      },
-      {
-        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
-        "homepage": "https://quantum.maciejzielinski.dev",
-        "name": "quantum_orbital_visualizer",
-        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
-      },
-      {
-        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
-        "homepage": "",
-        "name": "verso",
-        "url": "https://github.com/MaciejZiel/verso"
-      },
-      {
         "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
         "homepage": "https://gravity.maciejzielinski.dev",
         "name": "gravity_studio",
@@ -233,24 +257,6 @@
         "homepage": "",
         "name": "pgqueue",
         "url": "https://github.com/MaciejZiel/pgqueue"
-      },
-      {
-        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
-        "homepage": "https://status.maciejzielinski.dev",
-        "name": "server-status",
-        "url": "https://github.com/MaciejZiel/server-status"
-      },
-      {
-        "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
-        "homepage": "https://maciejziel.github.io/gtfs-rt-kit/",
-        "name": "gtfs-rt-kit",
-        "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
-      },
-      {
-        "description": "Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord",
-        "homepage": "",
-        "name": "plan-bot",
-        "url": "https://github.com/MaciejZiel/plan-bot"
       },
       {
         "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
@@ -281,22 +287,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10351,
-      "at": "2026-12-11T19:13:28.795749+00:00",
+      "aircraft": 4691,
+      "at": "2026-12-12T03:20:55.849569+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-11T19:13:28.795749+00:00",
-      "downloads": 1206
+      "at": "2026-12-12T03:20:55.849569+00:00",
+      "downloads": 1421
     },
     "reroute": {
-      "at": "2026-12-11T19:13:28.795749+00:00",
-      "on_time": 0.5758054318463898,
-      "vehicles": 1425,
+      "at": "2026-12-12T03:20:55.849569+00:00",
+      "on_time": 0.7630028901734105,
+      "vehicles": 443,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-11T19:13:28.795749+00:00",
+      "at": "2026-12-12T03:20:55.849569+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -543,6 +549,6 @@
     "wger-project/wger#2630": "open"
   },
   "pypi": {
-    "pytest-queryguard": "1.2.0"
+    "pytest-queryguard": "1.2.1"
   }
 }
