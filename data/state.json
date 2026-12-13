@@ -175,6 +175,12 @@
     },
     "repos": [
       {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
@@ -221,12 +227,6 @@
         "homepage": "",
         "name": "verso",
         "url": "https://github.com/MaciejZiel/verso"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
@@ -287,22 +287,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 4691,
-      "at": "2026-12-12T03:20:55.849569+00:00",
+      "aircraft": 4608,
+      "at": "2026-12-13T01:59:38.987467+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-12T03:20:55.849569+00:00",
-      "downloads": 1421
+      "at": "2026-12-13T01:59:38.987467+00:00",
+      "downloads": 1518
     },
     "reroute": {
-      "at": "2026-12-12T03:20:55.849569+00:00",
-      "on_time": 0.7630028901734105,
-      "vehicles": 443,
+      "at": "2026-12-13T01:59:38.987467+00:00",
+      "on_time": 0.4693148514851485,
+      "vehicles": 107,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-12T03:20:55.849569+00:00",
+      "at": "2026-12-13T01:59:38.987467+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
