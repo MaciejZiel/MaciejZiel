@@ -11,7 +11,6 @@
     "conda-forge/staged-recipes#35938": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
-    "django-commons/django-debug-toolbar#2550": false,
     "django-commons/django-push-notifications#839": false,
     "django-guardian/django-guardian#1080": false,
     "django-notifications/django-notifications#419": false,
@@ -287,22 +286,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 4608,
-      "at": "2026-12-13T01:59:38.987467+00:00",
+      "aircraft": 6438,
+      "at": "2026-12-13T23:56:33.716559+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-13T01:59:38.987467+00:00",
+      "at": "2026-12-13T23:56:33.716559+00:00",
       "downloads": 1518
     },
     "reroute": {
-      "at": "2026-12-13T01:59:38.987467+00:00",
-      "on_time": 0.4693148514851485,
-      "vehicles": 107,
+      "at": "2026-12-13T23:56:33.716559+00:00",
+      "on_time": 0.7062121294206171,
+      "vehicles": 135,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-13T01:59:38.987467+00:00",
+      "at": "2026-12-13T23:56:33.716559+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -514,7 +513,7 @@
     "dahlia/awesome-sqlalchemy#85": "open",
     "danirus/django-comments-xtd#600": "merged",
     "dj-stripe/dj-stripe#2268": "open",
-    "django-commons/django-debug-toolbar#2550": "open",
+    "django-commons/django-debug-toolbar#2550": "merged",
     "django-commons/django-push-notifications#839": "open",
     "django-guardian/django-guardian#1080": "open",
     "django-notifications/django-notifications#419": "open",
