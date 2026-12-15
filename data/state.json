@@ -6,7 +6,6 @@
     "apache/airflow#78692": false,
     "apache/superset#47365": false,
     "babybuddy/babybuddy#1207": false,
-    "beeware/toga#4961": false,
     "coderedcorp/coderedcms#720": false,
     "conda-forge/staged-recipes#35938": false,
     "dahlia/awesome-sqlalchemy#85": false,
@@ -19,7 +18,6 @@
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": false,
     "doccano/doccano#2513": false,
-    "ephios-dev/ephios#1998": false,
     "flaskbb/flaskbb#770": false,
     "galaxyproject/galaxy#25378": false,
     "jowilf/starlette-admin#970": false,
@@ -33,8 +31,6 @@
     "pretix/pretix#6856": false,
     "pygments/pygments#3569": false,
     "pytest-dev/pytest#15164": false,
-    "smithyhq/sqladmin#1182": true,
-    "smithyhq/sqladmin#1183": true,
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
     "wger-project/wger#2630": false
@@ -286,22 +282,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5249,
-      "at": "2026-12-14T01:53:16.834887+00:00",
-      "ok": true
+      "aircraft": 0,
+      "at": "2026-12-15T07:38:31.675100+00:00",
+      "ok": false
     },
     "queryguard": {
-      "at": "2026-12-14T01:53:16.834887+00:00",
-      "downloads": 1544
+      "at": "2026-12-15T07:38:31.675100+00:00",
+      "downloads": 1391
     },
     "reroute": {
-      "at": "2026-12-14T01:53:16.834887+00:00",
-      "on_time": 0.6284357798165138,
-      "vehicles": 103,
+      "at": "2026-12-15T07:38:31.675100+00:00",
+      "on_time": 0.6058670263931165,
+      "vehicles": 1978,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-14T01:53:16.834887+00:00",
+      "at": "2026-12-15T07:38:31.675100+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -506,7 +502,7 @@
     "apache/airflow#78692": "open",
     "apache/superset#47365": "open",
     "babybuddy/babybuddy#1207": "open",
-    "beeware/toga#4961": "open",
+    "beeware/toga#4961": "merged",
     "cleder/awesome-python-testing#135": "merged",
     "coderedcorp/coderedcms#720": "open",
     "conda-forge/staged-recipes#35938": "open",
@@ -523,7 +519,7 @@
     "django-wiki/django-wiki#1432": "closed",
     "django-wiki/django-wiki#1433": "open",
     "doccano/doccano#2513": "open",
-    "ephios-dev/ephios#1998": "open",
+    "ephios-dev/ephios#1998": "merged",
     "flaskbb/flaskbb#770": "open",
     "galaxyproject/galaxy#25378": "open",
     "jowilf/starlette-admin#970": "open",
@@ -541,8 +537,8 @@
     "pygments/pygments#3569": "open",
     "pytest-dev/pytest#15164": "open",
     "smithyhq/sqladmin#1173": "merged",
-    "smithyhq/sqladmin#1182": "open",
-    "smithyhq/sqladmin#1183": "open",
+    "smithyhq/sqladmin#1182": "merged",
+    "smithyhq/sqladmin#1183": "merged",
     "spiral-project/ihatemoney#1489": "open",
     "tconbeer/harlequin#1261": "open",
     "wger-project/wger#2630": "open"
