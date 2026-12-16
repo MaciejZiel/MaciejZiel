@@ -16,7 +16,7 @@
     "django-oauth/django-oauth-toolkit#2001": false,
     "django-oscar/django-oscar#4659": false,
     "django-oscar/django-oscar#4660": false,
-    "django-wiki/django-wiki#1433": false,
+    "django-wiki/django-wiki#1433": true,
     "doccano/doccano#2513": false,
     "flaskbb/flaskbb#770": false,
     "galaxyproject/galaxy#25378": false,
@@ -283,21 +283,21 @@
   "metrics": {
     "contrail": {
       "aircraft": 0,
-      "at": "2026-12-15T07:38:31.675100+00:00",
+      "at": "2026-12-16T04:45:06.563206+00:00",
       "ok": false
     },
     "queryguard": {
-      "at": "2026-12-15T07:38:31.675100+00:00",
-      "downloads": 1391
+      "at": "2026-12-16T04:45:06.563206+00:00",
+      "downloads": 1276
     },
     "reroute": {
-      "at": "2026-12-15T07:38:31.675100+00:00",
-      "on_time": 0.6058670263931165,
-      "vehicles": 1978,
+      "at": "2026-12-16T04:45:06.563206+00:00",
+      "on_time": 0.8115003949263578,
+      "vehicles": 1560,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-15T07:38:31.675100+00:00",
+      "at": "2026-12-16T04:45:06.563206+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
