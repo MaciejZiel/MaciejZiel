@@ -19,10 +19,8 @@
     "django-wiki/django-wiki#1433": true,
     "doccano/doccano#2513": false,
     "flaskbb/flaskbb#770": false,
-    "galaxyproject/galaxy#25378": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
-    "liangliangyy/DjangoBlog#1039": false,
     "mealie-recipes/mealie#9173": false,
     "mediacms-io/mediacms#1678": false,
     "mjhea0/awesome-flask#59": false,
@@ -31,6 +29,7 @@
     "pretix/pretix#6856": false,
     "pygments/pygments#3569": false,
     "pytest-dev/pytest#15164": false,
+    "smithyhq/sqladmin#1201": false,
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
     "wger-project/wger#2630": false
@@ -41,6 +40,9 @@
     },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
+    },
+    "smithyhq/sqladmin#1201": {
+      "title": "fix: run the whole sync session block in a worker thread"
     }
   },
   "github": {
@@ -282,8 +284,8 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 0,
-      "at": "2026-12-16T04:45:06.563206+00:00",
+      "aircraft": 79,
+      "at": "2026-12-16T19:55:16.961727+00:00",
       "ok": false
     },
     "queryguard": {
@@ -291,13 +293,13 @@
       "downloads": 1276
     },
     "reroute": {
-      "at": "2026-12-16T04:45:06.563206+00:00",
-      "on_time": 0.8115003949263578,
-      "vehicles": 1560,
+      "at": "2026-12-16T19:55:16.961727+00:00",
+      "on_time": 0.5903512694237693,
+      "vehicles": 1299,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-16T04:45:06.563206+00:00",
+      "at": "2026-12-16T19:55:16.961727+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -481,6 +483,10 @@
       "result": "LOAD FORM RELATIONS BEFORE ON_MODEL_CHANGE FOR SYNC SESSIONS",
       "title": "fix: load form relations before on_model_change for sync sessions"
     },
+    "smithyhq/sqladmin#1201": {
+      "result": "RUN THE WHOLE SYNC SESSION BLOCK IN A WORKER THREAD",
+      "title": "fix: run the whole sync session block in a worker thread"
+    },
     "spiral-project/ihatemoney#1489": {
       "result": "LOAD BILL PAYERS IN ONE QUERY WHEN EXPORTING BILLS",
       "title": "Load bill payers in one query when exporting bills"
@@ -521,11 +527,11 @@
     "doccano/doccano#2513": "open",
     "ephios-dev/ephios#1998": "merged",
     "flaskbb/flaskbb#770": "open",
-    "galaxyproject/galaxy#25378": "open",
+    "galaxyproject/galaxy#25378": "merged",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
     "kvesteri/sqlalchemy-utils#838": "merged",
-    "liangliangyy/DjangoBlog#1039": "open",
+    "liangliangyy/DjangoBlog#1039": "merged",
     "litestar-org/awesome-litestar#23": "merged",
     "mealie-recipes/mealie#9173": "open",
     "mediacms-io/mediacms#1678": "open",
@@ -539,6 +545,7 @@
     "smithyhq/sqladmin#1173": "merged",
     "smithyhq/sqladmin#1182": "merged",
     "smithyhq/sqladmin#1183": "merged",
+    "smithyhq/sqladmin#1201": "open",
     "spiral-project/ihatemoney#1489": "open",
     "tconbeer/harlequin#1261": "open",
     "wger-project/wger#2630": "open"
