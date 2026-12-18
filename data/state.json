@@ -2,12 +2,14 @@
   "approved": {
     "CTFd/CTFd#3172": false,
     "FuzzyGrim/Yamtrack#1847": false,
+    "HumanSignal/label-studio#10128": false,
     "TandoorRecipes/recipes#4997": false,
     "apache/airflow#78692": false,
-    "apache/superset#47365": false,
+    "apache/superset#47365": true,
     "babybuddy/babybuddy#1207": false,
     "coderedcorp/coderedcms#720": false,
     "conda-forge/staged-recipes#35938": false,
+    "dagster-io/dagster#34644": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
     "django-commons/django-push-notifications#839": false,
@@ -18,15 +20,15 @@
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": true,
     "doccano/doccano#2513": false,
+    "ephios-dev/ephios#2005": false,
     "flaskbb/flaskbb#770": false,
+    "galaxyproject/galaxy#25459": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
     "mealie-recipes/mealie#9173": false,
     "mediacms-io/mediacms#1678": false,
     "mjhea0/awesome-flask#59": false,
     "mlflow/mlflow#28458": false,
-    "nitely/Spirit#355": false,
-    "pretix/pretix#6856": false,
     "pygments/pygments#3569": false,
     "pytest-dev/pytest#15164": false,
     "smithyhq/sqladmin#1201": false,
@@ -35,8 +37,23 @@
     "wger-project/wger#2630": false
   },
   "discovered": {
+    "HumanSignal/label-studio#10128": {
+      "title": "fix: Load drafts and comment authors per batch in direct export"
+    },
+    "dagster-io/dagster#34644": {
+      "title": "Read sensor and schedule ticks from the selector index"
+    },
+    "django-import-export/django-import-export#2253": {
+      "title": "Prefetch many-to-many fields on export"
+    },
     "django-wiki/django-wiki#1432": {
       "title": "Select related user and revision in admin changelists"
+    },
+    "ephios-dev/ephios#2005": {
+      "title": "Assign and remove form permissions in bulk"
+    },
+    "galaxyproject/galaxy#25459": {
+      "title": "Load exported jobs' relationships in bulk"
     },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
@@ -146,7 +163,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-12T00:31:41Z",
+        "pushed": "2026-12-18T16:07:57Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -172,16 +189,16 @@
     },
     "repos": [
       {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
-      },
-      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
@@ -284,8 +301,8 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 0,
-      "at": "2026-12-17T16:30:42.698987+00:00",
+      "aircraft": 862,
+      "at": "2026-12-18T16:14:14.531188+00:00",
       "ok": false
     },
     "queryguard": {
@@ -293,13 +310,13 @@
       "downloads": 1260
     },
     "reroute": {
-      "at": "2026-12-17T16:30:42.698987+00:00",
-      "on_time": 0.35862239034607807,
-      "vehicles": 1979,
+      "at": "2026-12-18T16:14:14.531188+00:00",
+      "on_time": 0.3517732167836439,
+      "vehicles": 1977,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-17T16:30:42.698987+00:00",
+      "at": "2026-12-18T16:14:14.531188+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -318,6 +335,10 @@
     "FuzzyGrim/Yamtrack#1847": {
       "result": "FIX PER-ROW QUERIES IN THE CUSTOM LIST ADMIN",
       "title": "Fix per-row queries in the custom list admin"
+    },
+    "HumanSignal/label-studio#10128": {
+      "result": "LOAD DRAFTS AND COMMENT AUTHORS PER BATCH IN DIRECT EXPORT",
+      "title": "fix: Load drafts and comment authors per batch in direct export"
     },
     "TandoorRecipes/recipes#4997": {
       "result": "STOP RUNNING PER-FOOD QUERIES WHEN SERIALIZING FOODS",
@@ -351,6 +372,10 @@
       "result": "ADD PYTEST-QUERYGUARD",
       "title": "Add pytest-queryguard"
     },
+    "dagster-io/dagster#34644": {
+      "result": "READ SENSOR AND SCHEDULE TICKS FROM THE SELECTOR INDEX",
+      "title": "Read sensor and schedule ticks from the selector index"
+    },
     "dahlia/awesome-sqlalchemy#85": {
       "result": "ADD PYTEST-QUERYGUARD TO TESTING SECTION",
       "title": "Add pytest-queryguard to Testing section"
@@ -374,6 +399,10 @@
     "django-guardian/django-guardian#1080": {
       "result": "LOOK UP ORPHAN OBJECT PERMISSIONS PER CONTENT TYPE, NOT PER PERMISSION",
       "title": "Look up orphan object permissions per content type, not per permission"
+    },
+    "django-import-export/django-import-export#2253": {
+      "result": "PREFETCH MANY-TO-MANY FIELDS ON EXPORT",
+      "title": "Prefetch many-to-many fields on export"
     },
     "django-notifications/django-notifications#419": {
       "result": "PREFETCH GENERIC RELATIONS IN LIST VIEWS AND THE LIVE LIST API",
@@ -407,6 +436,10 @@
       "result": "LOAD USERS, CONTENT TYPES AND OBJECTS IN BULK IN THE LOG VIEW",
       "title": "Load users, content types and objects in bulk in the log view"
     },
+    "ephios-dev/ephios#2005": {
+      "result": "ASSIGN AND REMOVE FORM PERMISSIONS IN BULK",
+      "title": "Assign and remove form permissions in bulk"
+    },
     "flaskbb/flaskbb#770": {
       "result": "AVOID PER-ROW QUERIES ON THE PROFILE TOPIC AND POST LISTS",
       "title": "Avoid per-row queries on the profile topic and post lists"
@@ -414,6 +447,10 @@
     "galaxyproject/galaxy#25378": {
       "result": "LOAD DATASET RELATIONSHIPS WITH THE HISTORY EXPORT QUERY",
       "title": "Load dataset relationships with the history export query"
+    },
+    "galaxyproject/galaxy#25459": {
+      "result": "LOAD EXPORTED JOBS' RELATIONSHIPS IN BULK",
+      "title": "Load exported jobs' relationships in bulk"
     },
     "jowilf/starlette-admin#970": {
       "result": "RUN THE CREATE/EDIT SAVEPOINT OFF THE EVENT LOOP FOR SYNC SESSIONS",
@@ -504,6 +541,7 @@
     "ArchiveBox/ArchiveBox#2017": "merged",
     "CTFd/CTFd#3172": "open",
     "FuzzyGrim/Yamtrack#1847": "open",
+    "HumanSignal/label-studio#10128": "open",
     "TandoorRecipes/recipes#4997": "open",
     "apache/airflow#78692": "open",
     "apache/superset#47365": "open",
@@ -512,12 +550,14 @@
     "cleder/awesome-python-testing#135": "merged",
     "coderedcorp/coderedcms#720": "open",
     "conda-forge/staged-recipes#35938": "open",
+    "dagster-io/dagster#34644": "open",
     "dahlia/awesome-sqlalchemy#85": "open",
     "danirus/django-comments-xtd#600": "merged",
     "dj-stripe/dj-stripe#2268": "open",
     "django-commons/django-debug-toolbar#2550": "merged",
     "django-commons/django-push-notifications#839": "open",
     "django-guardian/django-guardian#1080": "open",
+    "django-import-export/django-import-export#2253": "closed",
     "django-notifications/django-notifications#419": "open",
     "django-oauth/django-oauth-toolkit#2001": "open",
     "django-oscar/django-oscar#4659": "open",
@@ -526,8 +566,10 @@
     "django-wiki/django-wiki#1433": "open",
     "doccano/doccano#2513": "open",
     "ephios-dev/ephios#1998": "merged",
+    "ephios-dev/ephios#2005": "open",
     "flaskbb/flaskbb#770": "open",
     "galaxyproject/galaxy#25378": "merged",
+    "galaxyproject/galaxy#25459": "open",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
     "kvesteri/sqlalchemy-utils#838": "merged",
@@ -538,8 +580,8 @@
     "mjhea0/awesome-flask#59": "open",
     "mlflow/mlflow#28458": "open",
     "mlflow/mlflow#28459": "closed",
-    "nitely/Spirit#355": "open",
-    "pretix/pretix#6856": "open",
+    "nitely/Spirit#355": "merged",
+    "pretix/pretix#6856": "merged",
     "pygments/pygments#3569": "open",
     "pytest-dev/pytest#15164": "open",
     "smithyhq/sqladmin#1173": "merged",

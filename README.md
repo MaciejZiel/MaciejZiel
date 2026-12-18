@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (delayed); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.2.1, 1 260 downloads from pypi); Reroute (live, 1 979 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (delayed); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.2.1, 1 260 downloads from pypi); Reroute (live, 1 977 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 13 merged, 33 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 15 merged, 35 in review." />
   </picture>
 </p>
 
@@ -45,10 +45,12 @@
 
 - [sqladmin #1173](https://github.com/smithyhq/sqladmin/pull/1173): eager-loads relationships on dotted list columns, fixing a per-row lazy load (N+1) on the list page and in exports.
 - [sqlalchemy-utils #838](https://github.com/kvesteri/sqlalchemy-utils/pull/838): fixed the Read the Docs build so autodoc can import the package.
+- [pretix #6856](https://github.com/pretix/pretix/pull/6856): organizer-level order and invoice lists in the API ran one event query per row (50 orders: 367 → 25 queries).
 - [sqladmin #1182](https://github.com/smithyhq/sqladmin/pull/1182): run sync-session queries in a worker thread instead of on the event loop.
 - [sqladmin #1183](https://github.com/smithyhq/sqladmin/pull/1183): load form relations before `on_model_change` for sync sessions.
 - [awesome-litestar #23](https://github.com/litestar-org/awesome-litestar/pull/23): added pytest-queryguard to Developer Tools.
 - [awesome-python-testing #135](https://github.com/cleder/awesome-python-testing/pull/135): added pytest-queryguard to the Tools list.
+- [Spirit #355](https://github.com/nitely/Spirit/pull/355): load topic categories with the topic lists.
 - [django-comments-xtd #600](https://github.com/danirus/django-comments-xtd/pull/600): avoid per-comment queries in the comment list API.
 - [ArchiveBox #2017](https://github.com/ArchiveBox/ArchiveBox/pull/2017): load crawl stop reasons once for the admin list.
 - [DjangoBlog #1039](https://github.com/liangliangyy/DjangoBlog/pull/1039): fix N+1 queries in the category navigation menu.
@@ -57,7 +59,7 @@
 - [django-debug-toolbar #2550](https://github.com/django-commons/django-debug-toolbar/pull/2550): history refresh reads only the history panel data.
 - [galaxy #25378](https://github.com/galaxyproject/galaxy/pull/25378): history export loads dataset relationships in bulk.
 
-Plus [31 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [33 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
