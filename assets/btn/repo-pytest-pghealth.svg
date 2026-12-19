@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="52" viewBox="0 0 284 52" role="img" aria-label="Pytest-Pghealth">
+<title>Pytest-Pghealth</title>
+<defs>
+<pattern id="grid" x="12.00" y="12.00" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r="0.75" fill="#161e1a"/></pattern>
+<clipPath id="panel"><rect x="10.0" y="10.0" width="264.0" height="31.5" rx="6"/></clipPath>
+<linearGradient id="sweepfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f958" stop-opacity="0"/><stop offset=".85" stop-color="#c8f958" stop-opacity=".05"/><stop offset="1" stop-color="#c8f958" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-2%" y="-10%" width="104%" height="120%"><feGaussianBlur stdDeviation="1.38" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>
+.blink{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.boot{animation:boot .9s linear both}
+@keyframes boot{0%{opacity:0}35%{opacity:1}48%{opacity:.25}62%,100%{opacity:1}}
+.sweep{animation:sweep 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%{transform:translateY(-40px)}60%,100%{transform:translateY(68px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tick{transform:none!important}.fail{opacity:0!important}.pass{opacity:1!important}}
+</style>
+<rect x="1" y="1" width="282" height="50" rx="10" fill="#111613" stroke="#26302b" stroke-width="2"/>
+<rect x="4.0" y="4.0" width="276.0" height="43.5" rx="10" fill="#090c0b"/>
+<rect x="12.0" y="12.0" width="260.0" height="27.5" fill="url(#grid)"/>
+<g filter="url(#glow)"><path d="M20.8 18.2h0M23.2 18.2h0M25.8 18.2h0M28.2 18.2h0M20.8 20.8h0M30.8 20.8h0M20.8 23.2h0M30.8 23.2h0M20.8 25.8h0M23.2 25.8h0M25.8 25.8h0M28.2 25.8h0M20.8 28.2h0M20.8 30.8h0M20.8 33.2h0M35.8 18.2h0M45.8 18.2h0M35.8 20.8h0M45.8 20.8h0M38.2 23.2h0M43.2 23.2h0M40.8 25.8h0M40.8 28.2h0M40.8 30.8h0M40.8 33.2h0M50.8 18.2h0M53.2 18.2h0M55.8 18.2h0M58.2 18.2h0M60.8 18.2h0M55.8 20.8h0M55.8 23.2h0M55.8 25.8h0M55.8 28.2h0M55.8 30.8h0M55.8 33.2h0M65.8 18.2h0M68.2 18.2h0M70.8 18.2h0M73.2 18.2h0M75.8 18.2h0M65.8 20.8h0M65.8 23.2h0M65.8 25.8h0M68.2 25.8h0M70.8 25.8h0M73.2 25.8h0M65.8 28.2h0M65.8 30.8h0M65.8 33.2h0M68.2 33.2h0M70.8 33.2h0M73.2 33.2h0M75.8 33.2h0M83.2 18.2h0M85.8 18.2h0M88.2 18.2h0M90.8 18.2h0M80.8 20.8h0M80.8 23.2h0M83.2 25.8h0M85.8 25.8h0M88.2 25.8h0M90.8 28.2h0M90.8 30.8h0M80.8 33.2h0M83.2 33.2h0M85.8 33.2h0M88.2 33.2h0M95.8 18.2h0M98.2 18.2h0M100.8 18.2h0M103.2 18.2h0M105.8 18.2h0M100.8 20.8h0M100.8 23.2h0M100.8 25.8h0M100.8 28.2h0M100.8 30.8h0M100.8 33.2h0M110.8 25.8h0M113.2 25.8h0M115.8 25.8h0M118.2 25.8h0M123.2 18.2h0M125.8 18.2h0M128.2 18.2h0M130.8 18.2h0M123.2 20.8h0M133.2 20.8h0M123.2 23.2h0M133.2 23.2h0M123.2 25.8h0M125.8 25.8h0M128.2 25.8h0M130.8 25.8h0M123.2 28.2h0M123.2 30.8h0M123.2 33.2h0M140.8 18.2h0M143.2 18.2h0M145.8 18.2h0M138.2 20.8h0M148.2 20.8h0M138.2 23.2h0M138.2 25.8h0M143.2 25.8h0M145.8 25.8h0M148.2 25.8h0M138.2 28.2h0M148.2 28.2h0M138.2 30.8h0M148.2 30.8h0M140.8 33.2h0M143.2 33.2h0M145.8 33.2h0M148.2 33.2h0M153.2 18.2h0M163.2 18.2h0M153.2 20.8h0M163.2 20.8h0M153.2 23.2h0M163.2 23.2h0M153.2 25.8h0M155.8 25.8h0M158.2 25.8h0M160.8 25.8h0M163.2 25.8h0M153.2 28.2h0M163.2 28.2h0M153.2 30.8h0M163.2 30.8h0M153.2 33.2h0M163.2 33.2h0M168.2 18.2h0M170.8 18.2h0M173.2 18.2h0M175.8 18.2h0M178.2 18.2h0M168.2 20.8h0M168.2 23.2h0M168.2 25.8h0M170.8 25.8h0M173.2 25.8h0M175.8 25.8h0M168.2 28.2h0M168.2 30.8h0M168.2 33.2h0M170.8 33.2h0M173.2 33.2h0M175.8 33.2h0M178.2 33.2h0M185.8 18.2h0M188.2 18.2h0M190.8 18.2h0M183.2 20.8h0M193.2 20.8h0M183.2 23.2h0M193.2 23.2h0M183.2 25.8h0M185.8 25.8h0M188.2 25.8h0M190.8 25.8h0M193.2 25.8h0M183.2 28.2h0M193.2 28.2h0M183.2 30.8h0M193.2 30.8h0M183.2 33.2h0M193.2 33.2h0M198.2 18.2h0M198.2 20.8h0M198.2 23.2h0M198.2 25.8h0M198.2 28.2h0M198.2 30.8h0M198.2 33.2h0M200.8 33.2h0M203.2 33.2h0M205.8 33.2h0M208.2 33.2h0M213.2 18.2h0M215.8 18.2h0M218.2 18.2h0M220.8 18.2h0M223.2 18.2h0M218.2 20.8h0M218.2 23.2h0M218.2 25.8h0M218.2 28.2h0M218.2 30.8h0M218.2 33.2h0M228.2 18.2h0M238.2 18.2h0M228.2 20.8h0M238.2 20.8h0M228.2 23.2h0M238.2 23.2h0M228.2 25.8h0M230.8 25.8h0M233.2 25.8h0M235.8 25.8h0M238.2 25.8h0M228.2 28.2h0M238.2 28.2h0M228.2 30.8h0M238.2 30.8h0M228.2 33.2h0M238.2 33.2h0M258.2 20.8h0M260.8 23.2h0M253.2 25.8h0M255.8 25.8h0M258.2 25.8h0M260.8 25.8h0M263.2 25.8h0M260.8 28.2h0M258.2 30.8h0" fill="none" stroke="#f3f5f1" stroke-width="2.15" stroke-linecap="round"/></g>
+
+
+</svg>

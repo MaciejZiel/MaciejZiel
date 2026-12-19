@@ -7,13 +7,16 @@
     "apache/airflow#78692": false,
     "apache/superset#47365": true,
     "babybuddy/babybuddy#1207": false,
+    "celery/celery#11280": false,
     "coderedcorp/coderedcms#720": false,
     "conda-forge/staged-recipes#35938": false,
     "dagster-io/dagster#34644": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
     "django-commons/django-push-notifications#839": false,
+    "django-extensions/django-extensions#2021": false,
     "django-guardian/django-guardian#1080": false,
+    "django-import-export/django-import-export#2255": false,
     "django-notifications/django-notifications#419": false,
     "django-oauth/django-oauth-toolkit#2001": false,
     "django-oscar/django-oscar#4659": false,
@@ -23,15 +26,19 @@
     "ephios-dev/ephios#2005": false,
     "flaskbb/flaskbb#770": false,
     "galaxyproject/galaxy#25459": false,
+    "gunthercox/ChatterBot#2512": false,
+    "janeczku/calibre-web#3791": false,
     "jowilf/starlette-admin#970": false,
     "jowilf/starlette-admin#971": false,
+    "langgenius/dify#48894": false,
     "mealie-recipes/mealie#9173": false,
     "mediacms-io/mediacms#1678": false,
     "mjhea0/awesome-flask#59": false,
     "mlflow/mlflow#28458": false,
+    "pallets-eco/flask-admin#3029": false,
     "pygments/pygments#3569": false,
     "pytest-dev/pytest#15164": false,
-    "smithyhq/sqladmin#1201": false,
+    "smithyhq/sqladmin#1201": true,
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
     "wger-project/wger#2630": false
@@ -40,11 +47,20 @@
     "HumanSignal/label-studio#10128": {
       "title": "fix: Load drafts and comment authors per batch in direct export"
     },
+    "celery/celery#11280": {
+      "title": "DatabaseBackend: read group results with one query per poll"
+    },
     "dagster-io/dagster#34644": {
       "title": "Read sensor and schedule ticks from the selector index"
     },
+    "django-extensions/django-extensions#2021": {
+      "title": "Query the permissions once per app in update_permissions"
+    },
     "django-import-export/django-import-export#2253": {
       "title": "Prefetch many-to-many fields on export"
+    },
+    "django-import-export/django-import-export#2255": {
+      "title": "Export prefetched querysets with iterator(chunk_size)"
     },
     "django-wiki/django-wiki#1432": {
       "title": "Select related user and revision in admin changelists"
@@ -55,8 +71,20 @@
     "galaxyproject/galaxy#25459": {
       "title": "Load exported jobs' relationships in bulk"
     },
+    "gunthercox/ChatterBot#2512": {
+      "title": "Load statement tags in filter() with one query per page"
+    },
+    "janeczku/calibre-web#3791": {
+      "title": "Eager-load book relations in book lists, OPDS feeds and search"
+    },
+    "langgenius/dify#48894": {
+      "title": "perf(rag): batch the embedding cache lookup in CacheEmbedding"
+    },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
+    },
+    "pallets-eco/flask-admin#3029": {
+      "title": "Query relation choices once per page in the editable list view"
     },
     "smithyhq/sqladmin#1201": {
       "title": "fix: run the whole sync session block in a worker thread"
@@ -110,6 +138,18 @@
     ],
     "issues": [
       {
+        "number": 48893,
+        "repo": "langgenius/dify",
+        "title": "Batch the embedding cache lookup in CacheEmbedding.embed_documents",
+        "url": "https://github.com/langgenius/dify/issues/48893"
+      },
+      {
+        "number": 11276,
+        "repo": "celery/celery",
+        "title": "DatabaseBackend: group results and chord_unlock read one row per task (add get_many / native join)",
+        "url": "https://github.com/celery/celery/issues/11276"
+      },
+      {
         "number": 2016,
         "repo": "ArchiveBox/ArchiveBox",
         "title": "Crawl admin list runs stop-reason queries for every row",
@@ -139,7 +179,7 @@
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
-        "pushed": "2026-12-11T19:46:11Z",
+        "pushed": "2026-12-19T03:55:23Z",
         "repo": "MaciejZiel/contrail",
         "url": "https://github.com/MaciejZiel/contrail"
       },
@@ -163,7 +203,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-18T16:07:57Z",
+        "pushed": "2026-12-18T22:37:20Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -171,7 +211,7 @@
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
-        "pushed": "2026-12-11T19:35:14Z",
+        "pushed": "2026-12-19T02:22:19Z",
         "repo": "MaciejZiel/Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
       },
@@ -179,7 +219,7 @@
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
-        "pushed": "2026-12-11T19:09:14Z",
+        "pushed": "2026-12-19T01:53:01Z",
         "repo": "MaciejZiel/undercut",
         "url": "https://github.com/MaciejZiel/undercut"
       }
@@ -189,28 +229,10 @@
     },
     "repos": [
       {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
-      },
-      {
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
         "url": "https://github.com/MaciejZiel/contrail"
-      },
-      {
-        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
-        "homepage": "https://quantum.maciejzielinski.dev",
-        "name": "quantum_orbital_visualizer",
-        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
       },
       {
         "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
@@ -219,16 +241,58 @@
         "url": "https://github.com/MaciejZiel/server-status"
       },
       {
-        "description": "Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)",
-        "homepage": "",
-        "name": "scriptly",
-        "url": "https://github.com/MaciejZiel/scriptly"
-      },
-      {
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
+      },
+      {
+        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
+        "homepage": "https://undercut.maciejzielinski.dev",
+        "name": "undercut",
+        "url": "https://github.com/MaciejZiel/undercut"
+      },
+      {
+        "description": "Personal portfolio website built with Vite, React and TypeScript",
+        "homepage": "https://maciejzielinski.dev",
+        "name": "maciej-zielinski-portfolio",
+        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
+      },
+      {
+        "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
+        "homepage": "https://pypi.org/project/pytest-pghealth/",
+        "name": "pytest-pghealth",
+        "url": "https://github.com/MaciejZiel/pytest-pghealth"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
+        "homepage": "https://quantum.maciejzielinski.dev",
+        "name": "quantum_orbital_visualizer",
+        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
+      },
+      {
+        "description": "Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)",
+        "homepage": "",
+        "name": "scriptly",
+        "url": "https://github.com/MaciejZiel/scriptly"
       },
       {
         "description": "Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord",
@@ -249,18 +313,6 @@
         "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
       },
       {
-        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
-        "homepage": "https://undercut.maciejzielinski.dev",
-        "name": "undercut",
-        "url": "https://github.com/MaciejZiel/undercut"
-      },
-      {
-        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
-        "name": "pytest-queryguard-action",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
-      },
-      {
         "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
         "homepage": "https://gravity.maciejzielinski.dev",
         "name": "gravity_studio",
@@ -271,18 +323,6 @@
         "homepage": "",
         "name": "pgqueue",
         "url": "https://github.com/MaciejZiel/pgqueue"
-      },
-      {
-        "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
-        "homepage": "https://pypi.org/project/pytest-pghealth/",
-        "name": "pytest-pghealth",
-        "url": "https://github.com/MaciejZiel/pytest-pghealth"
-      },
-      {
-        "description": "Personal portfolio website built with Vite, React and TypeScript",
-        "homepage": "https://maciejzielinski.dev",
-        "name": "maciej-zielinski-portfolio",
-        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       }
     ],
     "social": [
@@ -301,22 +341,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 862,
-      "at": "2026-12-18T16:14:14.531188+00:00",
-      "ok": false
+      "aircraft": 9966,
+      "at": "2026-12-19T15:27:40.576561+00:00",
+      "ok": true
     },
     "queryguard": {
-      "at": "2026-12-17T16:30:42.698987+00:00",
-      "downloads": 1260
+      "at": "2026-12-19T15:27:40.576561+00:00",
+      "downloads": 1393
     },
     "reroute": {
-      "at": "2026-12-18T16:14:14.531188+00:00",
-      "on_time": 0.3517732167836439,
-      "vehicles": 1977,
+      "at": "2026-12-19T15:27:40.576561+00:00",
+      "on_time": 0.5405232988338875,
+      "vehicles": 1104,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-18T16:14:14.531188+00:00",
+      "at": "2026-12-19T15:27:40.576561+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -360,6 +400,10 @@
       "result": "REPORT ALTITUDE AND ACCURACY OF LOCATIONS AS A GEOPOSITION",
       "title": "Report altitude and accuracy of locations as a GeoPosition"
     },
+    "celery/celery#11280": {
+      "result": "READ GROUP RESULTS WITH ONE QUERY PER POLL",
+      "title": "DatabaseBackend: read group results with one query per poll"
+    },
     "cleder/awesome-python-testing#135": {
       "result": "ADD PYTEST-QUERYGUARD TO TOOLS",
       "title": "Add pytest-queryguard to Tools"
@@ -396,6 +440,10 @@
       "result": "SELECT RELATED USER IN DEVICE ADMIN CHANGELISTS",
       "title": "Select related user in device admin changelists"
     },
+    "django-extensions/django-extensions#2021": {
+      "result": "QUERY THE PERMISSIONS ONCE PER APP IN UPDATE_PERMISSIONS",
+      "title": "Query the permissions once per app in update_permissions"
+    },
     "django-guardian/django-guardian#1080": {
       "result": "LOOK UP ORPHAN OBJECT PERMISSIONS PER CONTENT TYPE, NOT PER PERMISSION",
       "title": "Look up orphan object permissions per content type, not per permission"
@@ -403,6 +451,10 @@
     "django-import-export/django-import-export#2253": {
       "result": "PREFETCH MANY-TO-MANY FIELDS ON EXPORT",
       "title": "Prefetch many-to-many fields on export"
+    },
+    "django-import-export/django-import-export#2255": {
+      "result": "EXPORT PREFETCHED QUERYSETS WITH ITERATOR(CHUNK_SIZE)",
+      "title": "Export prefetched querysets with iterator(chunk_size)"
     },
     "django-notifications/django-notifications#419": {
       "result": "PREFETCH GENERIC RELATIONS IN LIST VIEWS AND THE LIVE LIST API",
@@ -452,6 +504,14 @@
       "result": "LOAD EXPORTED JOBS' RELATIONSHIPS IN BULK",
       "title": "Load exported jobs' relationships in bulk"
     },
+    "gunthercox/ChatterBot#2512": {
+      "result": "LOAD STATEMENT TAGS IN FILTER() WITH ONE QUERY PER PAGE",
+      "title": "Load statement tags in filter() with one query per page"
+    },
+    "janeczku/calibre-web#3791": {
+      "result": "EAGER-LOAD BOOK RELATIONS IN BOOK LISTS, OPDS FEEDS AND SEARCH",
+      "title": "Eager-load book relations in book lists, OPDS feeds and search"
+    },
     "jowilf/starlette-admin#970": {
       "result": "RUN THE CREATE/EDIT SAVEPOINT OFF THE EVENT LOOP FOR SYNC SESSIONS",
       "title": "fix(sqla): run the create/edit savepoint off the event loop for sync sessions"
@@ -463,6 +523,10 @@
     "kvesteri/sqlalchemy-utils#838": {
       "result": "INSTALL THE PACKAGE ON READ THE DOCS SO AUTODOC CAN IMPORT IT",
       "title": "Install the package on Read the Docs so autodoc can import it"
+    },
+    "langgenius/dify#48894": {
+      "result": "BATCH THE EMBEDDING CACHE LOOKUP IN CACHEEMBEDDING",
+      "title": "perf(rag): batch the embedding cache lookup in CacheEmbedding"
     },
     "liangliangyy/DjangoBlog#1039": {
       "result": "FIX N+1 QUERIES IN THE CATEGORY NAVIGATION MENU",
@@ -495,6 +559,10 @@
     "nitely/Spirit#355": {
       "result": "LOAD TOPIC CATEGORIES WITH THE TOPIC LISTS",
       "title": "Load topic categories with the topic lists"
+    },
+    "pallets-eco/flask-admin#3029": {
+      "result": "QUERY RELATION CHOICES ONCE PER PAGE IN THE EDITABLE LIST VIEW",
+      "title": "Query relation choices once per page in the editable list view"
     },
     "pretix/pretix#6856": {
       "result": "8→6 QUERIES",
@@ -547,6 +615,7 @@
     "apache/superset#47365": "open",
     "babybuddy/babybuddy#1207": "open",
     "beeware/toga#4961": "merged",
+    "celery/celery#11280": "open",
     "cleder/awesome-python-testing#135": "merged",
     "coderedcorp/coderedcms#720": "open",
     "conda-forge/staged-recipes#35938": "open",
@@ -556,8 +625,10 @@
     "dj-stripe/dj-stripe#2268": "open",
     "django-commons/django-debug-toolbar#2550": "merged",
     "django-commons/django-push-notifications#839": "open",
+    "django-extensions/django-extensions#2021": "open",
     "django-guardian/django-guardian#1080": "open",
     "django-import-export/django-import-export#2253": "closed",
+    "django-import-export/django-import-export#2255": "open",
     "django-notifications/django-notifications#419": "open",
     "django-oauth/django-oauth-toolkit#2001": "open",
     "django-oscar/django-oscar#4659": "open",
@@ -570,9 +641,12 @@
     "flaskbb/flaskbb#770": "open",
     "galaxyproject/galaxy#25378": "merged",
     "galaxyproject/galaxy#25459": "open",
+    "gunthercox/ChatterBot#2512": "open",
+    "janeczku/calibre-web#3791": "open",
     "jowilf/starlette-admin#970": "open",
     "jowilf/starlette-admin#971": "open",
     "kvesteri/sqlalchemy-utils#838": "merged",
+    "langgenius/dify#48894": "open",
     "liangliangyy/DjangoBlog#1039": "merged",
     "litestar-org/awesome-litestar#23": "merged",
     "mealie-recipes/mealie#9173": "open",
@@ -581,6 +655,7 @@
     "mlflow/mlflow#28458": "open",
     "mlflow/mlflow#28459": "closed",
     "nitely/Spirit#355": "merged",
+    "pallets-eco/flask-admin#3029": "open",
     "pretix/pretix#6856": "merged",
     "pygments/pygments#3569": "open",
     "pytest-dev/pytest#15164": "open",
@@ -593,6 +668,6 @@
     "wger-project/wger#2630": "open"
   },
   "pypi": {
-    "pytest-queryguard": "1.2.1"
+    "pytest-queryguard": "1.3.0"
   }
 }
