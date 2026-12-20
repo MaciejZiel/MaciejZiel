@@ -41,7 +41,8 @@
     "smithyhq/sqladmin#1201": true,
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
-    "wger-project/wger#2630": false
+    "wger-project/wger#2630": false,
+    "zenml-io/zenml#5577": false
   },
   "discovered": {
     "HumanSignal/label-studio#10128": {
@@ -88,6 +89,9 @@
     },
     "smithyhq/sqladmin#1201": {
       "title": "fix: run the whole sync session block in a worker thread"
+    },
+    "zenml-io/zenml#5577": {
+      "title": "Load model version link relations in the list queries"
     }
   },
   "github": {
@@ -137,6 +141,12 @@
       }
     ],
     "issues": [
+      {
+        "number": 787,
+        "repo": "django-commons/membership",
+        "title": "✋ [MEMBER] - MaciejZiel",
+        "url": "https://github.com/django-commons/membership/issues/787"
+      },
       {
         "number": 48893,
         "repo": "langgenius/dify",
@@ -203,7 +213,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-18T22:37:20Z",
+        "pushed": "2026-12-20T15:05:37Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -228,6 +238,24 @@
       "MaciejZiel/pgqueue": "v0.1.0"
     },
     "repos": [
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
       {
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
@@ -259,28 +287,10 @@
         "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       },
       {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
-        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
-        "name": "pytest-queryguard-action",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
-      },
-      {
         "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
         "homepage": "https://pypi.org/project/pytest-pghealth/",
         "name": "pytest-pghealth",
         "url": "https://github.com/MaciejZiel/pytest-pghealth"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
@@ -341,22 +351,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 9966,
-      "at": "2026-12-19T15:27:40.576561+00:00",
+      "aircraft": 10002,
+      "at": "2026-12-20T15:40:59.185859+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-19T15:27:40.576561+00:00",
-      "downloads": 1393
+      "at": "2026-12-20T15:40:59.185859+00:00",
+      "downloads": 1522
     },
     "reroute": {
-      "at": "2026-12-19T15:27:40.576561+00:00",
-      "on_time": 0.5405232988338875,
+      "at": "2026-12-20T15:40:59.185859+00:00",
+      "on_time": 0.6448232589587559,
       "vehicles": 1104,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-19T15:27:40.576561+00:00",
+      "at": "2026-12-20T15:40:59.185859+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -603,6 +613,10 @@
     "wger-project/wger#2630": {
       "result": "LOAD INGREDIENT IMAGES WITH THE INGREDIENT OVERVIEW",
       "title": "Load ingredient images with the ingredient overview"
+    },
+    "zenml-io/zenml#5577": {
+      "result": "LOAD MODEL VERSION LINK RELATIONS IN THE LIST QUERIES",
+      "title": "Load model version link relations in the list queries"
     }
   },
   "prs": {
@@ -665,9 +679,10 @@
     "smithyhq/sqladmin#1201": "open",
     "spiral-project/ihatemoney#1489": "open",
     "tconbeer/harlequin#1261": "open",
-    "wger-project/wger#2630": "open"
+    "wger-project/wger#2630": "open",
+    "zenml-io/zenml#5577": "open"
   },
   "pypi": {
-    "pytest-queryguard": "1.3.0"
+    "pytest-queryguard": "1.4.0"
   }
 }

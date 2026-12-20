@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 9 966 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.3.0, 1 393 downloads from pypi); Reroute (live, 1 104 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 10 002 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 522 downloads from pypi); Reroute (live, 1 104 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 15 merged, 42 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 15 merged, 43 in review." />
   </picture>
 </p>
 
@@ -59,10 +59,11 @@
 - [django-debug-toolbar #2550](https://github.com/django-commons/django-debug-toolbar/pull/2550): history refresh reads only the history panel data.
 - [galaxy #25378](https://github.com/galaxyproject/galaxy/pull/25378): history export loads dataset relationships in bulk.
 
-Plus [40 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [41 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
+- [membership #787](https://github.com/django-commons/membership/issues/787): ✋ \[MEMBER\] - MaciejZiel.
 - [dify #48893](https://github.com/langgenius/dify/issues/48893): Batch the embedding cache lookup in CacheEmbedding.embed\_documents.
 - [celery #11276](https://github.com/celery/celery/issues/11276): DatabaseBackend: group results and chord\_unlock read one row per task (add get\_many / native join).
 - [ArchiveBox #2016](https://github.com/ArchiveBox/ArchiveBox/issues/2016): Crawl admin list runs stop-reason queries for every row.
@@ -84,8 +85,8 @@ Plus [40 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 
 <p align="center">
   <a href="https://github.com/MaciejZiel?tab=repositories"><img src="./assets/btn/depot.svg" height="40" alt="All repositories" /></a>
-  <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
   <a href="https://github.com/MaciejZiel/pytest-queryguard-action"><img src="./assets/btn/repo-pytest-queryguard-action.svg" height="40" alt="pytest-queryguard-action: GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning" /></a>
+  <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
   <a href="https://github.com/MaciejZiel/pytest-pghealth"><img src="./assets/btn/repo-pytest-pghealth.svg" height="40" alt="pytest-pghealth: PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL" /></a>
   <a href="https://quantum.maciejzielinski.dev"><img src="./assets/btn/repo-quantum-orbital-visualizer.svg" height="40" alt="quantum_orbital_visualizer: Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions" /></a>
   <a href="https://github.com/MaciejZiel/scriptly"><img src="./assets/btn/repo-scriptly.svg" height="40" alt="scriptly: Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)" /></a>
