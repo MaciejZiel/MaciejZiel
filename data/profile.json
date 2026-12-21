@@ -374,6 +374,41 @@
       "project": "GALAXY",
       "result": "246→12 QUERIES",
       "text": "history export loads dataset relationships in bulk"
+    },
+    {
+      "repo": "django-commons/django-silk",
+      "number": 947,
+      "project": "DJANGO-SILK",
+      "result": "LIST N+1",
+      "text": "the requests page loads each request's response and SQL time with the page, not 2 queries per row"
+    },
+    {
+      "repo": "django-commons/django-polymorphic",
+      "number": 933,
+      "project": "POLYMORPHIC",
+      "result": "240→146 QUERIES",
+      "text": "cascade deletes no longer fetch the real instance of every child row"
+    },
+    {
+      "repo": "django-commons/django-simple-history",
+      "number": 1678,
+      "project": "SIMPLE-HISTORY",
+      "result": "ADMIN N+1",
+      "text": "`history_user` stays select-related in the admin history list"
+    },
+    {
+      "repo": "pallets-eco/flask-admin",
+      "number": 3029,
+      "project": "FLASK-ADMIN",
+      "result": "13→4 QUERIES",
+      "text": "editable list views query relation choices once per page, not once per row"
+    },
+    {
+      "repo": "zenml-io/zenml",
+      "number": 5577,
+      "project": "ZENML",
+      "result": "LIST N+1",
+      "text": "model version artifact and pipeline run link lists load their relationships with the page"
     }
   ],
   "notes": {
