@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 5 965 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 522 downloads from pypi); Reroute (live, 109 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 9 635 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 529 downloads from pypi); Reroute (live, 1 320 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 17 merged, 44 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 19 merged, 45 in review." />
   </picture>
 </p>
 
@@ -57,11 +57,13 @@
 - [DjangoBlog #1039](https://github.com/liangliangyy/DjangoBlog/pull/1039): fix N+1 queries in the category navigation menu.
 - [toga #4961](https://github.com/beeware/toga/pull/4961): altitude + accuracy in the native GUI toolkit's location API.
 - [superset #47365](https://github.com/apache/superset/pull/47365): five list APIs stop lazy-loading columns row by row.
+- [flaskbb #770](https://github.com/flaskbb/flaskbb/pull/770): profile topic and post lists load forums and posts in bulk.
 - [ephios #1998](https://github.com/ephios-dev/ephios/pull/1998): log view loads users, content types and objects in bulk.
 - [django-debug-toolbar #2550](https://github.com/django-commons/django-debug-toolbar/pull/2550): history refresh reads only the history panel data.
 - [galaxy #25378](https://github.com/galaxyproject/galaxy/pull/25378): history export loads dataset relationships in bulk.
+- [django-import-export #2255](https://github.com/django-import-export/django-import-export/pull/2255): Export prefetched querysets with iterator(chunk\_size).
 
-Plus [42 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [43 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
