@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 668 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 522 downloads from pypi); Reroute (live, 90 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 5 965 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 522 downloads from pypi); Reroute (live, 109 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 16 merged, 45 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 17 merged, 44 in review." />
   </picture>
 </p>
 
@@ -56,11 +56,12 @@
 - [ArchiveBox #2017](https://github.com/ArchiveBox/ArchiveBox/pull/2017): load crawl stop reasons once for the admin list.
 - [DjangoBlog #1039](https://github.com/liangliangyy/DjangoBlog/pull/1039): fix N+1 queries in the category navigation menu.
 - [toga #4961](https://github.com/beeware/toga/pull/4961): altitude + accuracy in the native GUI toolkit's location API.
+- [superset #47365](https://github.com/apache/superset/pull/47365): five list APIs stop lazy-loading columns row by row.
 - [ephios #1998](https://github.com/ephios-dev/ephios/pull/1998): log view loads users, content types and objects in bulk.
 - [django-debug-toolbar #2550](https://github.com/django-commons/django-debug-toolbar/pull/2550): history refresh reads only the history panel data.
 - [galaxy #25378](https://github.com/galaxyproject/galaxy/pull/25378): history export loads dataset relationships in bulk.
 
-Plus [43 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [42 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
@@ -87,10 +88,10 @@ Plus [43 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 
 <p align="center">
   <a href="https://github.com/MaciejZiel?tab=repositories"><img src="./assets/btn/depot.svg" height="40" alt="All repositories" /></a>
-  <a href="https://github.com/MaciejZiel/pytest-queryguard-action"><img src="./assets/btn/repo-pytest-queryguard-action.svg" height="40" alt="pytest-queryguard-action: GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning" /></a>
-  <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
-  <a href="https://github.com/MaciejZiel/pytest-pghealth"><img src="./assets/btn/repo-pytest-pghealth.svg" height="40" alt="pytest-pghealth: PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL" /></a>
   <a href="https://quantum.maciejzielinski.dev"><img src="./assets/btn/repo-quantum-orbital-visualizer.svg" height="40" alt="quantum_orbital_visualizer: Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions" /></a>
+  <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
+  <a href="https://github.com/MaciejZiel/pytest-queryguard-action"><img src="./assets/btn/repo-pytest-queryguard-action.svg" height="40" alt="pytest-queryguard-action: GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning" /></a>
+  <a href="https://github.com/MaciejZiel/pytest-pghealth"><img src="./assets/btn/repo-pytest-pghealth.svg" height="40" alt="pytest-pghealth: PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL" /></a>
   <a href="https://github.com/MaciejZiel/scriptly"><img src="./assets/btn/repo-scriptly.svg" height="40" alt="scriptly: Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)" /></a>
   <a href="https://github.com/MaciejZiel/plan-bot"><img src="./assets/btn/repo-plan-bot.svg" height="40" alt="plan-bot: Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord" /></a>
 </p>

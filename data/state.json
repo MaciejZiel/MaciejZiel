@@ -5,7 +5,6 @@
     "HumanSignal/label-studio#10128": false,
     "TandoorRecipes/recipes#4997": false,
     "apache/airflow#78692": false,
-    "apache/superset#47365": true,
     "babybuddy/babybuddy#1207": false,
     "celery/celery#11280": false,
     "coderedcorp/coderedcms#720": false,
@@ -191,7 +190,7 @@
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
-        "pushed": "2026-12-19T03:55:23Z",
+        "pushed": "2026-12-21T01:01:22Z",
         "repo": "MaciejZiel/contrail",
         "url": "https://github.com/MaciejZiel/contrail"
       },
@@ -199,7 +198,7 @@
         "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
         "homepage": "https://gravity.maciejzielinski.dev",
         "name": "gravity_studio",
-        "pushed": "2026-12-11T13:55:23Z",
+        "pushed": "2026-12-21T00:55:45Z",
         "repo": "MaciejZiel/gravity_studio",
         "url": "https://github.com/MaciejZiel/gravity_studio"
       },
@@ -223,7 +222,7 @@
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
         "homepage": "https://reroute.maciejzielinski.dev",
         "name": "Reroute",
-        "pushed": "2026-12-19T02:22:19Z",
+        "pushed": "2026-12-21T01:01:34Z",
         "repo": "MaciejZiel/Reroute",
         "url": "https://github.com/MaciejZiel/Reroute"
       },
@@ -231,7 +230,7 @@
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
-        "pushed": "2026-12-19T01:53:01Z",
+        "pushed": "2026-12-21T01:09:48Z",
         "repo": "MaciejZiel/undercut",
         "url": "https://github.com/MaciejZiel/undercut"
       }
@@ -240,6 +239,48 @@
       "MaciejZiel/pgqueue": "v0.1.0"
     },
     "repos": [
+      {
+        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
+        "homepage": "https://undercut.maciejzielinski.dev",
+        "name": "undercut",
+        "url": "https://github.com/MaciejZiel/undercut"
+      },
+      {
+        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
+        "homepage": "https://reroute.maciejzielinski.dev",
+        "name": "Reroute",
+        "url": "https://github.com/MaciejZiel/Reroute"
+      },
+      {
+        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
+        "homepage": "https://contrail.maciejzielinski.dev",
+        "name": "contrail",
+        "url": "https://github.com/MaciejZiel/contrail"
+      },
+      {
+        "description": "Personal portfolio website built with Vite, React and TypeScript",
+        "homepage": "https://maciejzielinski.dev",
+        "name": "maciej-zielinski-portfolio",
+        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
+      },
+      {
+        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
+        "homepage": "https://quantum.maciejzielinski.dev",
+        "name": "quantum_orbital_visualizer",
+        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
+      },
+      {
+        "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
+        "homepage": "https://gravity.maciejzielinski.dev",
+        "name": "gravity_studio",
+        "url": "https://github.com/MaciejZiel/gravity_studio"
+      },
+      {
+        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
+        "homepage": "https://status.maciejzielinski.dev",
+        "name": "server-status",
+        "url": "https://github.com/MaciejZiel/server-status"
+      },
       {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
@@ -259,46 +300,10 @@
         "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
       },
       {
-        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
-        "homepage": "https://contrail.maciejzielinski.dev",
-        "name": "contrail",
-        "url": "https://github.com/MaciejZiel/contrail"
-      },
-      {
-        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
-        "homepage": "https://status.maciejzielinski.dev",
-        "name": "server-status",
-        "url": "https://github.com/MaciejZiel/server-status"
-      },
-      {
-        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
-        "homepage": "https://reroute.maciejzielinski.dev",
-        "name": "Reroute",
-        "url": "https://github.com/MaciejZiel/Reroute"
-      },
-      {
-        "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
-        "homepage": "https://undercut.maciejzielinski.dev",
-        "name": "undercut",
-        "url": "https://github.com/MaciejZiel/undercut"
-      },
-      {
-        "description": "Personal portfolio website built with Vite, React and TypeScript",
-        "homepage": "https://maciejzielinski.dev",
-        "name": "maciej-zielinski-portfolio",
-        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
-      },
-      {
         "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
         "homepage": "https://pypi.org/project/pytest-pghealth/",
         "name": "pytest-pghealth",
         "url": "https://github.com/MaciejZiel/pytest-pghealth"
-      },
-      {
-        "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
-        "homepage": "https://quantum.maciejzielinski.dev",
-        "name": "quantum_orbital_visualizer",
-        "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
       },
       {
         "description": "Local app that turns YouTube links and mp3/mp4 files into searchable, timestamped transcripts (FastAPI, React, faster-whisper)",
@@ -325,12 +330,6 @@
         "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
       },
       {
-        "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
-        "homepage": "https://gravity.maciejzielinski.dev",
-        "name": "gravity_studio",
-        "url": "https://github.com/MaciejZiel/gravity_studio"
-      },
-      {
         "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
         "homepage": "",
         "name": "pgqueue",
@@ -353,22 +352,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6668,
-      "at": "2026-12-21T00:04:03.340856+00:00",
+      "aircraft": 5965,
+      "at": "2026-12-21T01:10:54.298953+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-21T00:04:03.340856+00:00",
+      "at": "2026-12-21T01:10:54.298953+00:00",
       "downloads": 1522
     },
     "reroute": {
-      "at": "2026-12-21T00:04:03.340856+00:00",
-      "on_time": 0.7073414064585001,
-      "vehicles": 90,
+      "at": "2026-12-21T01:10:54.298953+00:00",
+      "on_time": 0.6483096960926193,
+      "vehicles": 109,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-21T00:04:03.340856+00:00",
+      "at": "2026-12-21T01:10:54.298953+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -640,7 +639,7 @@
     "HumanSignal/label-studio#10128": "open",
     "TandoorRecipes/recipes#4997": "open",
     "apache/airflow#78692": "open",
-    "apache/superset#47365": "open",
+    "apache/superset#47365": "merged",
     "babybuddy/babybuddy#1207": "open",
     "beeware/toga#4961": "merged",
     "celery/celery#11280": "open",
