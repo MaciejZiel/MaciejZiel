@@ -18,7 +18,6 @@
     "django-commons/django-silk#947": false,
     "django-commons/django-simple-history#1678": false,
     "django-extensions/django-extensions#2021": false,
-    "django-guardian/django-guardian#1080": false,
     "django-notifications/django-notifications#419": false,
     "django-oauth/django-oauth-toolkit#2001": false,
     "django-oscar/django-oscar#4659": false,
@@ -50,12 +49,6 @@
     "HumanSignal/label-studio#10128": {
       "title": "fix: Load drafts and comment authors per batch in direct export"
     },
-    "bennylope/django-organizations#323": {
-      "title": "Load users with the organization_users tag query"
-    },
-    "celery/celery#11280": {
-      "title": "DatabaseBackend: read group results with one query per poll"
-    },
     "dagster-io/dagster#34644": {
       "title": "Read sensor and schedule ticks from the selector index"
     },
@@ -70,9 +63,6 @@
     },
     "django-wiki/django-wiki#1432": {
       "title": "Select related user and revision in admin changelists"
-    },
-    "dpgaspar/Flask-AppBuilder#2503": {
-      "title": "fix: load relation columns of a list page in one query"
     },
     "ephios-dev/ephios#2005": {
       "title": "Assign and remove form permissions in bulk"
@@ -91,9 +81,6 @@
     },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
-    },
-    "pretix/pretix#6915": {
-      "title": "Check-in list: avoid loading the event once per row"
     },
     "smithyhq/sqladmin#1201": {
       "title": "fix: run the whole sync session block in a worker thread"
@@ -250,6 +237,12 @@
     },
     "repos": [
       {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
@@ -266,12 +259,6 @@
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
         "url": "https://github.com/MaciejZiel/undercut"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
@@ -362,8 +349,8 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 9635,
-      "at": "2026-12-21T19:48:49.023022+00:00",
+      "aircraft": 8410,
+      "at": "2026-12-21T22:24:45.520241+00:00",
       "ok": true
     },
     "queryguard": {
@@ -371,13 +358,13 @@
       "downloads": 1529
     },
     "reroute": {
-      "at": "2026-12-21T19:48:49.023022+00:00",
-      "on_time": 0.6521926268634795,
-      "vehicles": 1320,
+      "at": "2026-12-21T22:24:45.520241+00:00",
+      "on_time": 0.7321837285872518,
+      "vehicles": 716,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-21T19:48:49.023022+00:00",
+      "at": "2026-12-21T22:24:45.520241+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -679,7 +666,7 @@
     "django-commons/django-silk#947": "open",
     "django-commons/django-simple-history#1678": "open",
     "django-extensions/django-extensions#2021": "open",
-    "django-guardian/django-guardian#1080": "open",
+    "django-guardian/django-guardian#1080": "merged",
     "django-import-export/django-import-export#2253": "closed",
     "django-import-export/django-import-export#2255": "merged",
     "django-notifications/django-notifications#419": "open",

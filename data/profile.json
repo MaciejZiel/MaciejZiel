@@ -409,6 +409,34 @@
       "project": "ZENML",
       "result": "LIST N+1",
       "text": "model version artifact and pipeline run link lists load their relationships with the page"
+    },
+    {
+      "repo": "pretix/pretix",
+      "number": 6915,
+      "project": "PRETIX",
+      "result": "6→1 QUERIES",
+      "text": "check-in list stops loading the event once per row"
+    },
+    {
+      "repo": "bennylope/django-organizations",
+      "number": 323,
+      "project": "DJANGO-ORGANIZATIONS",
+      "result": "4→1 QUERIES",
+      "text": "`organization_users` tag loads users in the same query"
+    },
+    {
+      "repo": "dpgaspar/Flask-AppBuilder",
+      "number": 2503,
+      "project": "FLASK-APPBUILDER",
+      "result": "−19 QUERIES",
+      "text": "list pages load relation columns in one query instead of per row"
+    },
+    {
+      "repo": "celery/celery",
+      "number": 11280,
+      "project": "CELERY",
+      "result": "ONE QUERY/POLL",
+      "text": "database backend reads group results with one query per poll"
     }
   ],
   "notes": {
