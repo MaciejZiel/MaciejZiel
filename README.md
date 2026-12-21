@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 10 002 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 522 downloads from pypi); Reroute (live, 1 104 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 6 708 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 522 downloads from pypi); Reroute (live, 117 vehicles on the map); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 15 merged, 43 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 16 merged, 45 in review." />
   </picture>
 </p>
 
@@ -48,6 +48,7 @@
 - [pretix #6856](https://github.com/pretix/pretix/pull/6856): organizer-level order and invoice lists in the API ran one event query per row (50 orders: 367 → 25 queries).
 - [sqladmin #1182](https://github.com/smithyhq/sqladmin/pull/1182): run sync-session queries in a worker thread instead of on the event loop.
 - [sqladmin #1183](https://github.com/smithyhq/sqladmin/pull/1183): load form relations before `on_model_change` for sync sessions.
+- [pytest #15164](https://github.com/pytest-dev/pytest/pull/15164): make `Pytester.syspathinsert()` affect subprocesses.
 - [awesome-litestar #23](https://github.com/litestar-org/awesome-litestar/pull/23): added pytest-queryguard to Developer Tools.
 - [awesome-python-testing #135](https://github.com/cleder/awesome-python-testing/pull/135): added pytest-queryguard to the Tools list.
 - [Spirit #355](https://github.com/nitely/Spirit/pull/355): load topic categories with the topic lists.
@@ -59,10 +60,11 @@
 - [django-debug-toolbar #2550](https://github.com/django-commons/django-debug-toolbar/pull/2550): history refresh reads only the history panel data.
 - [galaxy #25378](https://github.com/galaxyproject/galaxy/pull/25378): history export loads dataset relationships in bulk.
 
-Plus [41 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [43 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
+- [django-simple-history #1677](https://github.com/django-commons/django-simple-history/issues/1677): Admin history page loads history\_user once per record for models without tracked foreign keys.
 - [membership #787](https://github.com/django-commons/membership/issues/787): ✋ \[MEMBER\] - MaciejZiel.
 - [dify #48893](https://github.com/langgenius/dify/issues/48893): Batch the embedding cache lookup in CacheEmbedding.embed\_documents.
 - [celery #11276](https://github.com/celery/celery/issues/11276): DatabaseBackend: group results and chord\_unlock read one row per task (add get\_many / native join).

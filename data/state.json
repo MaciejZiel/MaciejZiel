@@ -13,7 +13,10 @@
     "dagster-io/dagster#34644": false,
     "dahlia/awesome-sqlalchemy#85": false,
     "dj-stripe/dj-stripe#2268": false,
+    "django-commons/django-polymorphic#933": false,
     "django-commons/django-push-notifications#839": false,
+    "django-commons/django-silk#947": false,
+    "django-commons/django-simple-history#1678": false,
     "django-extensions/django-extensions#2021": false,
     "django-guardian/django-guardian#1080": false,
     "django-import-export/django-import-export#2255": false,
@@ -37,7 +40,6 @@
     "mlflow/mlflow#28458": false,
     "pallets-eco/flask-admin#3029": false,
     "pygments/pygments#3569": false,
-    "pytest-dev/pytest#15164": false,
     "smithyhq/sqladmin#1201": true,
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
@@ -84,14 +86,8 @@
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
     },
-    "pallets-eco/flask-admin#3029": {
-      "title": "Query relation choices once per page in the editable list view"
-    },
     "smithyhq/sqladmin#1201": {
       "title": "fix: run the whole sync session block in a worker thread"
-    },
-    "zenml-io/zenml#5577": {
-      "title": "Load model version link relations in the list queries"
     }
   },
   "github": {
@@ -141,6 +137,12 @@
       }
     ],
     "issues": [
+      {
+        "number": 1677,
+        "repo": "django-commons/django-simple-history",
+        "title": "Admin history page loads history_user once per record for models without tracked foreign keys",
+        "url": "https://github.com/django-commons/django-simple-history/issues/1677"
+      },
       {
         "number": 787,
         "repo": "django-commons/membership",
@@ -239,6 +241,12 @@
     },
     "repos": [
       {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
@@ -249,12 +257,6 @@
         "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
         "name": "pytest-queryguard-action",
         "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
@@ -351,22 +353,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10002,
-      "at": "2026-12-20T15:40:59.185859+00:00",
+      "aircraft": 6708,
+      "at": "2026-12-21T00:02:49.695710+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-20T15:40:59.185859+00:00",
+      "at": "2026-12-21T00:02:49.695710+00:00",
       "downloads": 1522
     },
     "reroute": {
-      "at": "2026-12-20T15:40:59.185859+00:00",
-      "on_time": 0.6448232589587559,
-      "vehicles": 1104,
+      "at": "2026-12-21T00:02:49.695710+00:00",
+      "on_time": 0.7089368659127626,
+      "vehicles": 117,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-20T15:40:59.185859+00:00",
+      "at": "2026-12-21T00:02:49.695710+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -446,9 +448,21 @@
       "result": "READ ONLY THE HISTORY PANEL DATA WHEN REFRESHING THE HISTORY",
       "title": "Read only the History panel data when refreshing the history"
     },
+    "django-commons/django-polymorphic#933": {
+      "result": "DON'T FETCH REAL INSTANCES WHEN COLLECTING OBJECTS TO DELETE",
+      "title": "Don't fetch real instances when collecting objects to delete"
+    },
     "django-commons/django-push-notifications#839": {
       "result": "SELECT RELATED USER IN DEVICE ADMIN CHANGELISTS",
       "title": "Select related user in device admin changelists"
+    },
+    "django-commons/django-silk#947": {
+      "result": "LOAD THE RESPONSE AND SQL TIME WITH THE REQUESTS LIST PAGE",
+      "title": "Load the response and SQL time with the requests list page"
+    },
+    "django-commons/django-simple-history#1678": {
+      "result": "KEEP HISTORY_USER SELECTED ON THE ADMIN HISTORY PAGE OF MODELS WITHOUT TRACKED FOREIGN KEYS",
+      "title": "Keep history_user selected on the admin history page of models without tracked foreign keys"
     },
     "django-extensions/django-extensions#2021": {
       "result": "QUERY THE PERMISSIONS ONCE PER APP IN UPDATE_PERMISSIONS",
@@ -638,7 +652,10 @@
     "danirus/django-comments-xtd#600": "merged",
     "dj-stripe/dj-stripe#2268": "open",
     "django-commons/django-debug-toolbar#2550": "merged",
+    "django-commons/django-polymorphic#933": "open",
     "django-commons/django-push-notifications#839": "open",
+    "django-commons/django-silk#947": "open",
+    "django-commons/django-simple-history#1678": "open",
     "django-extensions/django-extensions#2021": "open",
     "django-guardian/django-guardian#1080": "open",
     "django-import-export/django-import-export#2253": "closed",
@@ -672,7 +689,7 @@
     "pallets-eco/flask-admin#3029": "open",
     "pretix/pretix#6856": "merged",
     "pygments/pygments#3569": "open",
-    "pytest-dev/pytest#15164": "open",
+    "pytest-dev/pytest#15164": "merged",
     "smithyhq/sqladmin#1173": "merged",
     "smithyhq/sqladmin#1182": "merged",
     "smithyhq/sqladmin#1183": "merged",
