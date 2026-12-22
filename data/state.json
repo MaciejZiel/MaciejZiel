@@ -214,14 +214,6 @@
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
       {
-        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
-        "homepage": "https://reroute.maciejzielinski.dev",
-        "name": "Reroute",
-        "pushed": "2026-12-22T17:19:36Z",
-        "repo": "MaciejZiel/Reroute",
-        "url": "https://github.com/MaciejZiel/Reroute"
-      },
-      {
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
@@ -235,10 +227,16 @@
     },
     "repos": [
       {
-        "description": "Live Warsaw transit map: is my tram or bus coming, and is it late? GTFS timetables, live positions, delays vs schedule and a LightGBM delay model (FastAPI, PostGIS, React)",
-        "homepage": "https://reroute.maciejzielinski.dev",
-        "name": "Reroute",
-        "url": "https://github.com/MaciejZiel/Reroute"
+        "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
+        "homepage": "https://maciejziel.github.io/gtfs-rt-kit/",
+        "name": "gtfs-rt-kit",
+        "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
@@ -257,12 +255,6 @@
         "homepage": "",
         "name": "receipt-inflation-index",
         "url": "https://github.com/MaciejZiel/receipt-inflation-index"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
@@ -325,12 +317,6 @@
         "url": "https://github.com/MaciejZiel/plan-bot"
       },
       {
-        "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
-        "homepage": "https://maciejziel.github.io/gtfs-rt-kit/",
-        "name": "gtfs-rt-kit",
-        "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
-      },
-      {
         "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
         "homepage": "",
         "name": "pgqueue",
@@ -353,12 +339,12 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10041,
-      "at": "2026-12-22T17:32:10.018739+00:00",
+      "aircraft": 9802,
+      "at": "2026-12-22T18:59:53.298178+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-22T17:32:10.018739+00:00",
+      "at": "2026-12-22T18:59:53.298178+00:00",
       "downloads": 1620
     },
     "reroute": {
@@ -368,7 +354,7 @@
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-22T17:32:10.018739+00:00",
+      "at": "2026-12-22T18:59:53.298178+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
