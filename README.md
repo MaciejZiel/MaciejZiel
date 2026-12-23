@@ -3,11 +3,12 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: contrail (live, 8 750 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 679 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 182 vehicles on the map); contrail (live, 6 714 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 679 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
 <p align="center">
+  <a href="https://reroute.maciejzielinski.dev"><img src="./assets/btn/line-reroute.svg" height="40" alt="Open the app: Reroute" /></a>
   <a href="https://contrail.maciejzielinski.dev"><img src="./assets/btn/line-contrail.svg" height="40" alt="Open the app: contrail" /></a>
   <a href="https://gravity.maciejzielinski.dev"><img src="./assets/btn/line-gravity.svg" height="40" alt="Open the app: gravity_studio" /></a>
   <a href="https://github.com/MaciejZiel/pgqueue"><img src="./assets/btn/line-pgqueue.svg" height="40" alt="Open the repository: pgqueue" /></a>
@@ -19,6 +20,20 @@
   <a href="https://maciejzielinski.dev"><img src="./assets/btn/contact-portfolio.svg" height="40" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/"><img src="./assets/btn/contact-linkedin.svg" height="40" alt="LinkedIn" /></a>
   <a href="mailto:zielinski.macio@gmail.com"><img src="./assets/btn/contact-email.svg" height="40" alt="Email" /></a>
+</p>
+
+<p align="center">
+  <a href="https://reroute.maciejzielinski.dev/3d">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/line-reroute-mobile.svg" />
+    <img src="./assets/line-reroute.svg" width="100%" alt="Reroute: Warsaw trams and buses, live on a 3D map, with new positions every 10 seconds. 182 vehicles on the map. The board shows the Palace of Culture and the city at night while a tram and a bus drive past." />
+  </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://reroute.maciejzielinski.dev/3d"><img src="./assets/btn/reroute-3d.svg" height="40" alt="Open Reroute's live 3D map of Warsaw" /></a>
+  <a href="https://reroute.maciejzielinski.dev"><img src="./assets/btn/reroute-stops.svg" height="40" alt="Open Reroute's departures: pick a stop and a line" /></a>
 </p>
 
 <p align="center">
@@ -86,6 +101,7 @@ Plus [39 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 - [Calibre-Web-Automated #1509](https://github.com/crocodilestick/Calibre-Web-Automated/issues/1509): \[bug\] get\_filtered\_book() eager-loads 9 relationships on every /cover/ request — ~550 ms per cover on large libraries.
 - [galaxy #23038](https://github.com/galaxyproject/galaxy/issues/23038): History export/archive hangs with many datasets due to N+1 lazy-load queries (~9N extra SQL round-trips).
 - [open-wearables #492](https://github.com/the-momentum/open-wearables/issues/492): N+1 query in sync\_vendor\_data - batch data\_source lookups and event\_record inserts.
+- [django-debug-toolbar #2206](https://github.com/django-commons/django-debug-toolbar/issues/2206): \`DatabaseStore\` incurs a high performance overhead (~10x).
 - [django-simple-history #1239](https://github.com/django-commons/django-simple-history/issues/1239): bulk\_create\_with\_history N+1 when model has unique\_together constraint.
 - [pytest #10651](https://github.com/pytest-dev/pytest/issues/10651): Pytester.syspathinsert() has no effect when using runpytest\_subprocess().
 
@@ -93,6 +109,7 @@ Plus [39 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 
 <p align="center">
   <a href="https://github.com/MaciejZiel?tab=repositories"><img src="./assets/btn/depot.svg" height="40" alt="All repositories" /></a>
+  <a href="https://github.com/MaciejZiel/nplusone-side-by-side"><img src="./assets/btn/repo-nplusone-side-by-side.svg" height="40" alt="nplusone-side-by-side: The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap" /></a>
   <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
   <a href="https://github.com/MaciejZiel/plan-bot"><img src="./assets/btn/repo-plan-bot.svg" height="40" alt="plan-bot: Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord" /></a>
   <a href="https://github.com/MaciejZiel/gtfs-rt-kit"><img src="./assets/btn/repo-gtfs-rt-kit.svg" height="40" alt="gtfs-rt-kit: Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules" /></a>
