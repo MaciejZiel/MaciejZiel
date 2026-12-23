@@ -15,7 +15,7 @@
     "django-commons/django-polymorphic#933": false,
     "django-commons/django-push-notifications#839": false,
     "django-commons/django-silk#947": false,
-    "django-commons/django-simple-history#1678": false,
+    "django-commons/django-simple-history#1678": true,
     "django-extensions/django-extensions#2021": false,
     "django-notifications/django-notifications#419": false,
     "django-oauth/django-oauth-toolkit#2001": false,
@@ -35,7 +35,6 @@
     "mjhea0/awesome-flask#59": false,
     "mlflow/mlflow#28458": false,
     "pallets-eco/flask-admin#3029": false,
-    "pretix/pretix#6915": false,
     "pygments/pygments#3569": false,
     "smithyhq/sqladmin#1201": true,
     "spiral-project/ihatemoney#1489": false,
@@ -185,7 +184,7 @@
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
         "homepage": "https://contrail.maciejzielinski.dev",
         "name": "contrail",
-        "pushed": "2026-12-21T23:00:38Z",
+        "pushed": "2026-12-23T14:08:48Z",
         "repo": "MaciejZiel/contrail",
         "url": "https://github.com/MaciejZiel/contrail"
       },
@@ -193,7 +192,7 @@
         "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
         "homepage": "https://gravity.maciejzielinski.dev",
         "name": "gravity_studio",
-        "pushed": "2026-12-21T00:55:45Z",
+        "pushed": "2026-12-23T14:06:20Z",
         "repo": "MaciejZiel/gravity_studio",
         "url": "https://github.com/MaciejZiel/gravity_studio"
       },
@@ -209,7 +208,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-21T16:41:20Z",
+        "pushed": "2026-12-23T14:20:16Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -227,10 +226,46 @@
     },
     "repos": [
       {
+        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
+        "homepage": "https://status.maciejzielinski.dev",
+        "name": "server-status",
+        "url": "https://github.com/MaciejZiel/server-status"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
+        "homepage": "https://contrail.maciejzielinski.dev",
+        "name": "contrail",
+        "url": "https://github.com/MaciejZiel/contrail"
+      },
+      {
+        "description": "Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord",
+        "homepage": "",
+        "name": "plan-bot",
+        "url": "https://github.com/MaciejZiel/plan-bot"
+      },
+      {
+        "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
+        "homepage": "https://gravity.maciejzielinski.dev",
+        "name": "gravity_studio",
+        "url": "https://github.com/MaciejZiel/gravity_studio"
+      },
+      {
         "description": "Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules",
         "homepage": "https://maciejziel.github.io/gtfs-rt-kit/",
         "name": "gtfs-rt-kit",
         "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
+      },
+      {
+        "description": "Personal portfolio website built with Vite, React and TypeScript",
+        "homepage": "https://maciejzielinski.dev",
+        "name": "maciej-zielinski-portfolio",
+        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       },
       {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
@@ -245,28 +280,10 @@
         "url": "https://github.com/MaciejZiel/verso"
       },
       {
-        "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
-        "homepage": "https://contrail.maciejzielinski.dev",
-        "name": "contrail",
-        "url": "https://github.com/MaciejZiel/contrail"
-      },
-      {
         "description": "",
         "homepage": "",
         "name": "receipt-inflation-index",
         "url": "https://github.com/MaciejZiel/receipt-inflation-index"
-      },
-      {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
-        "description": "Personal portfolio website built with Vite, React and TypeScript",
-        "homepage": "https://maciejzielinski.dev",
-        "name": "maciej-zielinski-portfolio",
-        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       },
       {
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
@@ -279,18 +296,6 @@
         "homepage": "https://quantum.maciejzielinski.dev",
         "name": "quantum_orbital_visualizer",
         "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
-      },
-      {
-        "description": "Interactive Solar System viewer: a Pygame desktop app and a Three.js browser version, with JPL orbital elements and mission trajectories",
-        "homepage": "https://gravity.maciejzielinski.dev",
-        "name": "gravity_studio",
-        "url": "https://github.com/MaciejZiel/gravity_studio"
-      },
-      {
-        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
-        "homepage": "https://status.maciejzielinski.dev",
-        "name": "server-status",
-        "url": "https://github.com/MaciejZiel/server-status"
       },
       {
         "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
@@ -309,12 +314,6 @@
         "homepage": "",
         "name": "scriptly",
         "url": "https://github.com/MaciejZiel/scriptly"
-      },
-      {
-        "description": "Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord",
-        "homepage": "",
-        "name": "plan-bot",
-        "url": "https://github.com/MaciejZiel/plan-bot"
       },
       {
         "description": "Background job queue on PostgreSQL: SKIP LOCKED claiming, retries with backoff, leases, LISTEN/NOTIFY, cron, transactional enqueue, admin dashboard and Prometheus metrics",
@@ -339,13 +338,13 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 9802,
-      "at": "2026-12-22T18:59:53.298178+00:00",
+      "aircraft": 8750,
+      "at": "2026-12-23T17:14:26.102576+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-22T18:59:53.298178+00:00",
-      "downloads": 1620
+      "at": "2026-12-23T17:14:26.102576+00:00",
+      "downloads": 1679
     },
     "reroute": {
       "at": "2026-12-22T17:32:10.018739+00:00",
@@ -354,7 +353,7 @@
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-22T18:59:53.298178+00:00",
+      "at": "2026-12-23T17:14:26.102576+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -688,7 +687,7 @@
     "nitely/Spirit#355": "merged",
     "pallets-eco/flask-admin#3029": "open",
     "pretix/pretix#6856": "merged",
-    "pretix/pretix#6915": "open",
+    "pretix/pretix#6915": "merged",
     "pygments/pygments#3569": "open",
     "pytest-dev/pytest#15164": "merged",
     "smithyhq/sqladmin#1173": "merged",
