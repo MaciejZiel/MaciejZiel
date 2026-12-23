@@ -22,6 +22,7 @@ import html
 import json
 import math
 import os
+import random
 import re
 import sys
 import urllib.error
@@ -410,8 +411,14 @@ def lines(state: dict) -> list[dict]:
     pinned = state.get("github", {}).get("pinned") or [
         {"name": s["repo"].split("/")[1], "repo": s["repo"], "url": f"https://github.com/{s['repo']}", "homepage": "", "description": ""}
         for s in styles.values()
-        if "repo" in s
+        if "repo" in s and not s.get("featured")
     ]
+    # A featured app leads the board even though its private repository can't be pinned.
+    featured = {name: s for name, s in styles.items() if s.get("featured")}
+    pinned = [
+        {"name": s["repo"].split("/")[1], "repo": s["repo"], "url": s["live"], "homepage": s["live"], "description": ""}
+        for s in featured.values()
+    ] + [p for p in pinned if p["name"].lower() not in featured]
     out = []
     for i, p in enumerate(pinned):
         st = styles.get(p["name"].lower(), {})
@@ -786,14 +793,38 @@ def button(text: str, color: str = TEXT, code: str = "", code_color: str = "", a
     return b.svg(text.title() if not code else f"{text.title()} ({code})")
 
 
+def scroller(b: Board, rows: list[str], top: int, step: int, visible: int, seconds: float = 1.6) -> None:
+    """Rows drawn from row 0 that scroll up without end inside a window of `visible` rows."""
+    if len(rows) <= visible:
+        b.over.append(f'<g filter="url(#glow)" transform="translate(0 {top * b.p:.1f})">{"".join(rows)}</g>')
+        return
+    span = len(rows) * step
+    clip = b.uid("sc")
+    b.defs.append(
+        f'<clipPath id="{clip}"><rect x="{b.ox:.1f}" y="{b.oy + (top - 1) * b.p:.1f}" '
+        f'width="{b.cols * b.p:.1f}" height="{(visible * step - 1) * b.p:.1f}"/></clipPath>'
+    )
+    b.css.append(
+        f".roll{{animation:roll {len(rows) * seconds:.1f}s steps({span}) infinite}}"
+        f"@keyframes roll{{to{{transform:translateY(-{span * b.p:.1f}px)}}}}"
+    )
+    content = f'<g filter="url(#glow)">{"".join(rows)}</g>'
+    # The start of the list follows its end, so the jump back to the top can't be seen.
+    again = f'<g filter="url(#glow)" transform="translate(0 {span * b.p:.1f})">{"".join(rows[:visible + 1])}</g>'
+    b.over.append(
+        f'<g clip-path="url(#{clip})"><g transform="translate(0 {top * b.p:.1f})"><g class="roll">{content}{again}</g></g></g>'
+    )
+
+
 def upstream_board(entries: list[dict], mobile: bool = False) -> str:
     prs = [e for e in entries if e.get("kind") != "list"]
     order = {f"{u['repo']}#{u['number']}": i for i, u in enumerate(DATA["upstream"])}
     rows = sorted((e for e in prs if e["state"] == "merged"), key=lambda e: order.get(e["key"], len(order)))
+    foot = []
     lists = [e for e in entries if e.get("kind") == "list"]
     if lists:
         listed = sum(e["state"] == "merged" for e in lists)
-        rows.append(
+        foot.append(
             {
                 "project": "AWESOME LISTS",
                 "result": f"{len(lists)} ENTRIES",
@@ -804,53 +835,70 @@ def upstream_board(entries: list[dict], mobile: bool = False) -> str:
     pending = [e for e in prs if e["state"] != "merged"]
     if pending:
         approved = sum(bool(e.get("approved")) for e in pending)
-        rows.append(
+        foot.append(
             {
-                "project": "STILL IN REVIEW",
+                "project": "IN REVIEW",
                 "result": f"{len(pending)} OPEN PRS",
                 "state": "open",
-                "status": f"{approved} APPROVED" if approved else "IN REVIEW",
+                "status": f"{approved} APPROVED" if approved else "OPEN",
                 "color": MINT if approved else GOLD,
             }
         )
     title, sub = "ARRIVALS", "MY FIXES IN OTHER PROJECTS"
+    alt = alt_upstream(rows + foot)
     if mobile:
-        step = 22
-        top = 34
-        b = Board(400, top + len(rows) * step - 4, pitch=2.5, pad=12)
+        step, top, visible = 22, 34, 5
+        shown = min(visible, len(rows))
+        base = top + shown * step + 5
+        b = Board(400, base + len(foot) * step - 4, pitch=2.5, pad=12)
         last = b.cols - 3
         b.add(b.text(title, 3, 3, TEXT, scale=2))
         b.add(b.text(pick((sub, "FIXES IN OTHER PROJECTS"), last - 3), 3, 21, LIME))
-        for i, e in enumerate(rows):
-            row = top + i * step
-            merged = e["state"] == "merged"
-            st, color = ("MERGED", LIME) if merged else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
-            st, color = e.get("status", st), e.get("color", color)
+
+        def draw(e: dict, row: int) -> str:
+            st, color = arrival_status(e)
             label = fit(e["project"], last - width(st) - 8)
             part = [b.text(label, 3, row, TEXT), b.text(st, last, row, color, align="right")]
             if e["result"]:
                 part.append(b.text(pick((e["result"],), last - 3), 3, row + 10, MUTED))
-            b.add(*part)
-        return b.svg(alt_upstream(rows))
-    step = 10
-    top = 39
-    b = Board(840, top + len(rows) * step + 4)
+            return "".join(part)
+
+        scroller(b, [draw(e, i * step) for i, e in enumerate(rows)], top, step, visible)
+        b.add(b.rule(base - 5, 3, last))
+        b.add(*(draw(e, base + i * step) for i, e in enumerate(foot)))
+        return b.svg(alt)
+    step, top, visible = 10, 39, 8
+    shown = min(visible, len(rows))
+    base = top + shown * step + 5
+    b = Board(840, base + len(foot) * step + 4)
     last = b.cols - 4
     b.add(b.text(title, 4, 2, TEXT, scale=2), b.text(sub, last, 9, LIME, align="right"))
     b.add(b.text("PROJECT", 4, 24, MUTED), b.text("RESULT", 108, 24, MUTED), b.text("STATUS", last, 24, MUTED, align="right"))
     b.add(b.rule(34, 4, last))
-    for i, e in enumerate(rows):
-        row = top + i * step
+
+    def draw_wide(e: dict, row: int) -> str:
         merged = e["state"] == "merged"
-        st, color = ("MERGED", LIME) if merged else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
-        st, color = e.get("status", st), e.get("color", color)
-        label = fit(e["project"], 100)
+        st, color = arrival_status(e)
         result = pick((e["result"],), last - width(st) - 8 - 108)
-        parts = [b.text(label, 4, row, TEXT), b.text(result, 108, row, MUTED if not merged else TEXT)]
-        parts.append(b.text(st, last, row, color, align="right"))
-        b.lamp(last - width(st) - 4, row, color, blink=not merged)
-        b.add(*parts)
-    return b.svg(alt_upstream(rows))
+        lamp = f'<circle cx="{b.x(last - width(st) - 4):.1f}" cy="{b.y(row + 3):.1f}" r="{b.p * 1.25:.1f}" fill="{color}"/>'
+        return "".join(
+            [
+                b.text(fit(e["project"], 100), 4, row, TEXT),
+                b.text(result, 108, row, TEXT if merged else MUTED),
+                b.text(st, last, row, color, align="right"),
+                lamp,
+            ]
+        )
+
+    scroller(b, [draw_wide(e, i * step) for i, e in enumerate(rows)], top, step, visible)
+    b.add(b.rule(base - 4, 4, last))
+    b.add(*(draw_wide(e, base + i * step) for i, e in enumerate(foot)))
+    return b.svg(alt)
+
+
+def arrival_status(e: dict) -> tuple[str, str]:
+    st, color = ("MERGED", LIME) if e["state"] == "merged" else ("APPROVED", MINT) if e.get("approved") else ("IN REVIEW", GOLD)
+    return e.get("status", st), e.get("color", color)
 
 
 def grouped(n: int) -> str:
@@ -1094,6 +1142,137 @@ def queryguard_card_mobile(line: dict, state: dict) -> str:
     )
 
 
+# --- Reroute: Warsaw drawn in dots
+SKY, WALL, RED = "#24354f", "#35507a", CORAL
+Dots = list[tuple[float, float]]
+
+
+def block(col: int, base: int, w: int, h: int) -> Dots:
+    return [(col + c, base - r) for c in range(w) for r in range(h)]
+
+
+def palace(mid: int, base: int) -> Dots:
+    """The Palace of Culture and Science: stepped wings, the tower and the spire."""
+    out: Dots = []
+    for half, bottom, top in ((22, 0, 9), (15, 9, 13), (8, 9, 34), (6, 34, 38), (4, 38, 42), (2, 42, 45), (0, 45, 54)):
+        out += [(mid + c, base - r) for c in range(-half, half + 1) for r in range(bottom, top)]
+    for side in (-22, -15, 15, 22):
+        out += [(mid + side, base - r) for r in range(9, 17 if abs(side) == 15 else 12)]
+    return out
+
+
+def skyline(cols: int, base: int, mid: int) -> tuple[Dots, Dots, Dots]:
+    """Far blocks, near blocks and lit windows. The seed is fixed, so the city never changes."""
+    rng = random.Random(1945)
+    far, near, windows = [], [], []
+    for out, low, high in ((far, 14, 30), (near, 7, 19)):
+        col = 0
+        while col < cols:
+            w = min(rng.randint(8, 17), cols - col)
+            h = rng.randint(low, high)
+            if abs(col + w / 2 - mid) < 34:
+                h = min(h, 11)
+            out += block(col, base, w, h)
+            if out is near:
+                windows += [
+                    (col + c, base - r) for c in range(2, w - 1, 3) for r in range(3, h - 1, 3) if rng.random() < 0.45
+                ]
+            col += w + rng.randint(1, 3)
+    windows += [(mid + c, base - r) for c in range(-6, 7, 3) for r in range(12, 33, 4) if rng.random() < 0.7]
+    return far, near, windows
+
+
+def vehicle(sections: int, long: int) -> tuple[Dots, Dots, Dots]:
+    """A tram (several sections) or a bus (one): yellow above, red below, dark windows left unlit."""
+    top: Dots = []
+    bottom: Dots = []
+    wheels: Dots = []
+    for n in range(sections):
+        x0 = n * (long + 1)
+        for c in range(long):
+            nose = (n == 0 and c == 0) or (n == sections - 1 and c == long - 1)
+            for row in range(1 if nose else 0, 9):
+                if row in (2, 3, 4) and c % 5 not in (0, 4) and 0 < c < long - 1:
+                    continue
+                (top if row < 6 else bottom).append((x0 + c, row))
+        wheels += [(x0 + c + d, 9) for c in (3, long - 5) for d in (0, 1)]
+    return top, bottom, wheels
+
+
+def drive(b: Board, sections: int, long: int, row: int, seconds: float, right: bool, delay: float = 0) -> None:
+    top, bottom, wheels = vehicle(sections, long)
+    length = sections * (long + 1)
+    name = b.uid("go")
+    start, end = (-length, b.cols) if right else (b.cols, -length)
+    b.css.append(
+        f".{name}{{animation:{name} {seconds}s steps({b.cols + length}) infinite;animation-delay:{delay}s}}"
+        f"@keyframes {name}{{from{{transform:translateX({start * b.p:.1f}px)}}to{{transform:translateX({end * b.p:.1f}px)}}}}"
+        # Without animation the vehicle stands on the board instead of outside it.
+        f"@media (prefers-reduced-motion:reduce){{.{name}{{transform:translateX({(b.cols // 3 if right else b.cols // 2) * b.p:.1f}px)}}}}"
+    )
+    dots = [
+        b.path([(c, row + y) for c, y in part], color, b.p * 0.43)
+        for part, color in ((top, GOLD), (bottom, RED), (wheels, MUTED))
+    ]
+    b.over.append(f'<g clip-path="url(#panel)"><g class="{name}"><g filter="url(#glow)">{"".join(dots)}</g></g></g>')
+
+
+def city(b: Board, base: int, mid: int) -> None:
+    far, near, windows = skyline(b.cols, base, mid)
+    r = b.p * 0.4
+    b.add(b.path(far, SKY, r), b.path(near, WALL, r), b.path(palace(mid, base), "#82b1ff", r))
+    b.add(b.path(windows, GOLD, r))
+    b.lamp(mid, base - 57, CORAL)
+
+
+def reroute_card(line: dict, state: dict) -> str:
+    b = Board(840, 126)
+    last = b.cols - 4
+    status, color = status_of(line, state)
+    b.add(b.badge(line["code"], 4, 6, line["color"]), b.text(line["name"], 33, 3, TEXT, scale=2))
+    b.add(b.text(status, last, 3, color, align="right"))
+    b.lamp(last - width(status) - 4, 3, color)
+    b.add(b.text("WARSAW TRAMS AND BUSES, LIVE IN 3D", 4, 24, TEXT))
+    b.add(b.text("NEW POSITIONS EVERY 10 SECONDS", 4, 35, MUTED))
+    metric = metric_of(line, state)
+    if metric:
+        big, first, second = metric
+        b.add(b.text(f"{big} {pick(first, 80)}", last, 13, line["color"], align="right"))
+        b.add(b.text(pick(second, last - 200), last, 35, MUTED, align="right"))
+    city(b, 101, 132)
+    b.add(b.rule(113, 0), b.rule(125, 0))
+    drive(b, 3, 19, 103, 17, right=True)
+    drive(b, 1, 25, 115, 12, right=False, delay=-5)
+    return b.svg(alt_reroute(line, state))
+
+
+def reroute_card_mobile(line: dict, state: dict) -> str:
+    b = Board(400, 134, pitch=2.5, pad=12)
+    last = b.cols - 3
+    status, color = status_of(line, state)
+    b.add(b.badge(line["code"], 3, 3, line["color"], w=21), b.text(line["name"], 28, 3, TEXT))
+    b.add(b.text(status, last, 3, color, align="right"))
+    b.lamp(last - width(status) - 4, 3, color)
+    b.add(b.text("WARSAW TRAMS AND BUSES", 3, 18, TEXT), b.text("LIVE IN 3D", 3, 28, TEXT))
+    metric = metric_of(line, state)
+    if metric:
+        b.add(b.text(pick(tuple(f"{metric[0]} {f}" for f in metric[1]), last - 3), 3, 40, line["color"]))
+    city(b, 109, b.cols // 2)
+    b.add(b.rule(121, 0), b.rule(133, 0))
+    drive(b, 3, 19, 111, 12, right=True)
+    drive(b, 1, 25, 123, 9, right=False, delay=-4)
+    return b.svg(alt_reroute(line, state))
+
+
+def alt_reroute(line: dict, state: dict) -> str:
+    metric = metric_of(line, state)
+    now = f" {metric[0]} {metric[1][0].lower()}." if metric else ""
+    return (
+        f"Reroute: Warsaw trams and buses, live on a 3D map, with new positions every 10 seconds.{now} "
+        "The board shows the Palace of Culture and the city at night while a tram and a bus drive past."
+    )
+
+
 def alt_upstream(rows: list[dict]) -> str:
     items = [
         f"{e['project'].title()} {e['result'].lower()} ({e.get('status', 'merged' if e['state'] == 'merged' else 'in review').lower()})"
@@ -1167,6 +1346,8 @@ def write_buttons(state: dict) -> dict[str, list[tuple[str, str, str]]]:
         (ASSETS / f"{name}.svg").write_text(button(line["name"], TEXT, line["code"], line["color"]), encoding="utf-8")
         what = "Open the app" if "live" in line else "Open the repository"
         out["lines"].append((name, line["link"], f"{what}: {line['repo'].split('/')[1]}"))
+    for name, label, _, _ in featured_links(state):
+        (ASSETS / f"{name}.svg").write_text(button(label, "#82b1ff"), encoding="utf-8")
     for label, href in contacts(state):
         name = f"btn/contact-{label.lower()}"
         (ASSETS / f"{name}.svg").write_text(button(label, LIME), encoding="utf-8")
@@ -1180,6 +1361,17 @@ def write_buttons(state: dict) -> dict[str, list[tuple[str, str, str]]]:
     return out
 
 
+def featured_links(state: dict) -> list[tuple[str, str, str, str]]:
+    """(asset name, label, link, alt) of the plates under the Reroute board."""
+    line = next((x for x in lines(state) if x["id"] == "reroute"), None)
+    if not line:
+        return []
+    return [
+        ("btn/reroute-3d", "OPEN THE 3D MAP", line["live"] + "/3d", "Open Reroute's live 3D map of Warsaw"),
+        ("btn/reroute-stops", "NEXT DEPARTURES", line["live"], "Open Reroute's departures: pick a stop and a line"),
+    ]
+
+
 def write_readme(state: dict, entries: list[dict], plates: dict) -> None:
     qg = next((line for line in lines(state) if line["id"] == "queryguard"), None)
     parts = [
@@ -1188,6 +1380,10 @@ def write_readme(state: dict, entries: list[dict], plates: dict) -> None:
         buttons(plates["lines"]),
         buttons(plates["contact"]),
     ]
+    reroute = next((line for line in lines(state) if line["id"] == "reroute"), None)
+    if reroute:
+        parts.append(picture("line-reroute", alt_reroute(reroute, state), reroute["live"] + "/3d"))
+        parts.append(buttons([(name, href, alt) for name, _, href, alt in featured_links(state)]))
     if qg:
         parts.append(
             picture(
@@ -1229,6 +1425,10 @@ def main() -> None:
     if qg:
         (ASSETS / "line-queryguard.svg").write_text(queryguard_card(qg, state), encoding="utf-8")
         (ASSETS / "line-queryguard-mobile.svg").write_text(queryguard_card_mobile(qg, state), encoding="utf-8")
+    reroute = next((line for line in lines(state) if line["id"] == "reroute"), None)
+    if reroute:
+        (ASSETS / "line-reroute.svg").write_text(reroute_card(reroute, state), encoding="utf-8")
+        (ASSETS / "line-reroute-mobile.svg").write_text(reroute_card_mobile(reroute, state), encoding="utf-8")
     (ASSETS / "upstream.svg").write_text(upstream_board(entries), encoding="utf-8")
     (ASSETS / "upstream-mobile.svg").write_text(upstream_board(entries, mobile=True), encoding="utf-8")
     write_readme(state, entries, write_buttons(state))

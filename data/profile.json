@@ -41,7 +41,10 @@
       "repo": "MaciejZiel/Reroute",
       "code": "175",
       "color": "#82b1ff",
-      "name": "REROUTE"
+      "name": "REROUTE",
+      "featured": true,
+      "live": "https://reroute.maciejzielinski.dev",
+      "about": "WARSAW TRAMS AND BUSES, LIVE IN 3D"
     },
     "gravity_studio": {
       "id": "gravity",
@@ -62,7 +65,7 @@
     "MaciejZiel",
     "maciej-zielinski-portfolio"
   ],
-  "depot_size": 6,
+  "depot_size": 7,
   "upstream": [
     {
       "repo": "smithyhq/sqladmin",

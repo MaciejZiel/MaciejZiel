@@ -117,6 +117,12 @@
         "url": "https://github.com/the-momentum/open-wearables/issues/492"
       },
       {
+        "number": 2206,
+        "repo": "django-commons/django-debug-toolbar",
+        "title": "`DatabaseStore` incurs a high performance overhead (~10x)",
+        "url": "https://github.com/django-commons/django-debug-toolbar/issues/2206"
+      },
+      {
         "number": 1239,
         "repo": "django-commons/django-simple-history",
         "title": "bulk_create_with_history N+1 when model has unique_together constraint",
@@ -208,7 +214,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-23T14:20:16Z",
+        "pushed": "2026-12-23T21:43:14Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -226,16 +232,28 @@
     },
     "repos": [
       {
-        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
-        "homepage": "https://status.maciejzielinski.dev",
-        "name": "server-status",
-        "url": "https://github.com/MaciejZiel/server-status"
+        "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
+        "homepage": "",
+        "name": "nplusone-side-by-side",
+        "url": "https://github.com/MaciejZiel/nplusone-side-by-side"
       },
       {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
+        "homepage": "https://status.maciejzielinski.dev",
+        "name": "server-status",
+        "url": "https://github.com/MaciejZiel/server-status"
       },
       {
         "description": "Real-time flight tracker: WebGL map, full flight track, photos for every aircraft, self-hosted",
@@ -266,12 +284,6 @@
         "homepage": "https://maciejzielinski.dev",
         "name": "maciej-zielinski-portfolio",
         "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
@@ -338,22 +350,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 8750,
-      "at": "2026-12-23T17:14:26.102576+00:00",
+      "aircraft": 6714,
+      "at": "2026-12-23T23:40:28.351580+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-23T17:14:26.102576+00:00",
+      "at": "2026-12-23T23:40:28.351580+00:00",
       "downloads": 1679
     },
     "reroute": {
-      "at": "2026-12-22T17:32:10.018739+00:00",
-      "on_time": 0.32672485948093255,
-      "vehicles": 1862,
+      "at": "2026-12-23T23:40:28.351580+00:00",
+      "on_time": 0.7518426322663427,
+      "vehicles": 182,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-23T17:14:26.102576+00:00",
+      "at": "2026-12-23T23:40:28.351580+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
