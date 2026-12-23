@@ -232,6 +232,12 @@
     },
     "repos": [
       {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
         "homepage": "",
         "name": "nplusone-side-by-side",
@@ -242,12 +248,6 @@
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
@@ -350,22 +350,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6714,
-      "at": "2026-12-23T23:40:28.351580+00:00",
+      "aircraft": 6732,
+      "at": "2026-12-23T23:43:03.960695+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-23T23:40:28.351580+00:00",
+      "at": "2026-12-23T23:43:03.960695+00:00",
       "downloads": 1679
     },
     "reroute": {
-      "at": "2026-12-23T23:40:28.351580+00:00",
-      "on_time": 0.7518426322663427,
-      "vehicles": 182,
+      "at": "2026-12-23T23:43:03.960695+00:00",
+      "on_time": 0.7492911838191553,
+      "vehicles": 168,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-23T23:40:28.351580+00:00",
+      "at": "2026-12-23T23:43:03.960695+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
