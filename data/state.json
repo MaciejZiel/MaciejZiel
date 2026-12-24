@@ -187,7 +187,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-24T02:40:10Z",
+        "pushed": "2026-12-24T14:38:33Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -205,16 +205,16 @@
     },
     "repos": [
       {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
-      },
-      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
@@ -323,22 +323,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5329,
-      "at": "2026-12-24T11:14:47.039680+00:00",
+      "aircraft": 7010,
+      "at": "2026-12-24T17:14:46.819766+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-24T11:14:47.039680+00:00",
+      "at": "2026-12-24T17:14:46.819766+00:00",
       "downloads": 1765
     },
     "reroute": {
-      "at": "2026-12-24T11:14:47.039680+00:00",
-      "on_time": 0.8193495964302119,
-      "vehicles": 850,
+      "at": "2026-12-24T17:14:46.819766+00:00",
+      "on_time": 0.7884980613760106,
+      "vehicles": 653,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-24T11:14:47.039680+00:00",
+      "at": "2026-12-24T17:14:46.819766+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
