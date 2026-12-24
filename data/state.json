@@ -22,6 +22,7 @@
     "django-oscar/django-oscar#4659": false,
     "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": true,
+    "django/django#22533": false,
     "dpgaspar/Flask-AppBuilder#2503": false,
     "ephios-dev/ephios#2005": false,
     "galaxyproject/galaxy#25459": false,
@@ -350,22 +351,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6732,
-      "at": "2026-12-23T23:43:03.960695+00:00",
+      "aircraft": 5897,
+      "at": "2026-12-24T00:57:55.223076+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-23T23:43:03.960695+00:00",
+      "at": "2026-12-24T00:57:55.223076+00:00",
       "downloads": 1679
     },
     "reroute": {
-      "at": "2026-12-23T23:43:03.960695+00:00",
-      "on_time": 0.7492911838191553,
-      "vehicles": 168,
+      "at": "2026-12-24T00:57:55.223076+00:00",
+      "on_time": 0.6344950041062141,
+      "vehicles": 103,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-23T23:43:03.960695+00:00",
+      "at": "2026-12-24T00:57:55.223076+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -504,6 +505,10 @@
     "django-wiki/django-wiki#1433": {
       "result": "STOP RUNNING QUERIES PER CHILD IN ARTICLE PAGES AND LISTINGS",
       "title": "Stop running queries per child in article pages and listings"
+    },
+    "django/django#22533": {
+      "result": "FIXED #13871 -- SHARED LIST_EDITABLE'S RELATED CHOICES BETWEEN ROWS.",
+      "title": "Fixed #13871 -- Shared list_editable's related choices between rows."
     },
     "doccano/doccano#2513": {
       "result": "AVOID PER-EXAMPLE QUERIES IN THE EXAMPLE LIST API",
@@ -676,6 +681,7 @@
     "django-oscar/django-oscar#4660": "open",
     "django-wiki/django-wiki#1432": "closed",
     "django-wiki/django-wiki#1433": "open",
+    "django/django#22533": "open",
     "doccano/doccano#2513": "merged",
     "dpgaspar/Flask-AppBuilder#2503": "open",
     "ephios-dev/ephios#1998": "merged",

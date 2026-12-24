@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 168 vehicles on the map); contrail (live, 6 732 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 679 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 103 vehicles on the map); contrail (live, 5 897 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.4.0, 1 679 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
   <a href="https://reroute.maciejzielinski.dev/3d">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/line-reroute-mobile.svg" />
-    <img src="./assets/line-reroute.svg" width="100%" alt="Reroute: Warsaw trams and buses, live on a 3D map, with new positions every 10 seconds. 168 vehicles on the map. The board shows the Palace of Culture and the city at night while a tram and a bus drive past." />
+    <img src="./assets/line-reroute.svg" width="100%" alt="Reroute: Warsaw trams and buses, live on a 3D map, with new positions every 10 seconds. 103 vehicles on the map. The board shows the Palace of Culture and the city at night while a tram and a bus drive past." />
   </picture>
   </a>
 </p>
@@ -48,7 +48,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 23 merged, 41 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 23 merged, 42 in review." />
   </picture>
 </p>
 
@@ -81,7 +81,7 @@
 - [django-organizations #323](https://github.com/bennylope/django-organizations/pull/323): `organization_users` tag loads users in the same query.
 - [django-import-export #2255](https://github.com/django-import-export/django-import-export/pull/2255): Export prefetched querysets with iterator(chunk\_size).
 
-Plus [39 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [40 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 
