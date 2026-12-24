@@ -75,6 +75,69 @@
       "text": "editable admin lists fetched the same foreign key choices again for every row (80 rows: 83 → 4 queries)"
     },
     {
+      "repo": "langgenius/dify",
+      "number": 48894,
+      "project": "DIFY",
+      "result": "31→1 QUERIES",
+      "text": "looks up cached embeddings in one query per batch instead of one per text (31 → 1)"
+    },
+    {
+      "repo": "HumanSignal/label-studio",
+      "number": 10128,
+      "project": "LABEL STUDIO",
+      "result": "159→11 QUERIES",
+      "text": "exporting a project loads drafts and comment authors in batches (30 tasks: 159 → 11 queries)"
+    },
+    {
+      "repo": "janeczku/calibre-web",
+      "number": 3791,
+      "project": "CALIBRE-WEB",
+      "result": "491→27 QUERIES",
+      "text": "book lists and OPDS feeds load authors, series and formats with the page (60 books: 491 → 27 queries)"
+    },
+    {
+      "repo": "dagster-io/dagster",
+      "number": 34644,
+      "project": "DAGSTER",
+      "result": "0.5 S→4 MS",
+      "text": "reads the latest sensor tick from the index instead of sorting every tick (about 0.5 s → 4 ms on SQLite)"
+    },
+    {
+      "repo": "gunthercox/ChatterBot",
+      "number": 2512,
+      "project": "CHATTERBOT",
+      "result": "54→5 QUERIES",
+      "text": "a reply loads the tags of all matching statements at once (50 matches: 54 → 5 queries)"
+    },
+    {
+      "repo": "django-extensions/django-extensions",
+      "number": 2021,
+      "project": "DJANGO-EXTENSIONS",
+      "result": "306→8 QUERIES",
+      "text": "`update_permissions` reads the permissions once per app (306 → 8 queries in its test project)"
+    },
+    {
+      "repo": "ephios-dev/ephios",
+      "number": 2005,
+      "project": "EPHIOS",
+      "result": "122→38 QUERIES",
+      "text": "saving a form with permission fields assigns them in bulk (creating a group: 122 → 38 queries)"
+    },
+    {
+      "repo": "galaxyproject/galaxy",
+      "number": 25459,
+      "project": "GALAXY",
+      "result": "256→25 QUERIES",
+      "text": "exporting a history loads the relationships of its jobs in bulk (30 jobs: 256 → 25 queries)"
+    },
+    {
+      "repo": "smithyhq/sqladmin",
+      "number": 1201,
+      "project": "SQLADMIN",
+      "result": "ASYNC FIX",
+      "text": "a sync session is opened and closed in a worker thread, so it no longer blocks the event loop"
+    },
+    {
       "repo": "smithyhq/sqladmin",
       "number": 1173,
       "project": "SQLADMIN",
