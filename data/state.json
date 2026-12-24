@@ -20,7 +20,6 @@
     "django-notifications/django-notifications#419": false,
     "django-oauth/django-oauth-toolkit#2001": false,
     "django-oscar/django-oscar#4659": false,
-    "django-oscar/django-oscar#4660": false,
     "django-wiki/django-wiki#1433": true,
     "django/django#22533": false,
     "dpgaspar/Flask-AppBuilder#2503": false,
@@ -44,15 +43,6 @@
     "zenml-io/zenml#5577": false
   },
   "discovered": {
-    "HumanSignal/label-studio#10128": {
-      "title": "fix: Load drafts and comment authors per batch in direct export"
-    },
-    "dagster-io/dagster#34644": {
-      "title": "Read sensor and schedule ticks from the selector index"
-    },
-    "django-extensions/django-extensions#2021": {
-      "title": "Query the permissions once per app in update_permissions"
-    },
     "django-import-export/django-import-export#2253": {
       "title": "Prefetch many-to-many fields on export"
     },
@@ -62,26 +52,8 @@
     "django-wiki/django-wiki#1432": {
       "title": "Select related user and revision in admin changelists"
     },
-    "ephios-dev/ephios#2005": {
-      "title": "Assign and remove form permissions in bulk"
-    },
-    "galaxyproject/galaxy#25459": {
-      "title": "Load exported jobs' relationships in bulk"
-    },
-    "gunthercox/ChatterBot#2512": {
-      "title": "Load statement tags in filter() with one query per page"
-    },
-    "janeczku/calibre-web#3791": {
-      "title": "Eager-load book relations in book lists, OPDS feeds and search"
-    },
-    "langgenius/dify#48894": {
-      "title": "perf(rag): batch the embedding cache lookup in CacheEmbedding"
-    },
     "mlflow/mlflow#28459": {
       "title": "Eager-load resolved version tags and server aliases in `search_mcp_access_endpoints`"
-    },
-    "smithyhq/sqladmin#1201": {
-      "title": "fix: run the whole sync session block in a worker thread"
     }
   },
   "github": {
@@ -215,7 +187,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-23T21:43:14Z",
+        "pushed": "2026-12-24T02:40:10Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -239,16 +211,16 @@
         "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
-        "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
-        "homepage": "",
-        "name": "nplusone-side-by-side",
-        "url": "https://github.com/MaciejZiel/nplusone-side-by-side"
-      },
-      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
+        "homepage": "",
+        "name": "nplusone-side-by-side",
+        "url": "https://github.com/MaciejZiel/nplusone-side-by-side"
       },
       {
         "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
@@ -351,22 +323,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5897,
-      "at": "2026-12-24T00:57:55.223076+00:00",
+      "aircraft": 5329,
+      "at": "2026-12-24T11:14:47.039680+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-24T00:57:55.223076+00:00",
-      "downloads": 1679
+      "at": "2026-12-24T11:14:47.039680+00:00",
+      "downloads": 1765
     },
     "reroute": {
-      "at": "2026-12-24T00:57:55.223076+00:00",
-      "on_time": 0.6344950041062141,
-      "vehicles": 103,
+      "at": "2026-12-24T11:14:47.039680+00:00",
+      "on_time": 0.8193495964302119,
+      "vehicles": 850,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-24T00:57:55.223076+00:00",
+      "at": "2026-12-24T11:14:47.039680+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -678,7 +650,7 @@
     "django-notifications/django-notifications#419": "open",
     "django-oauth/django-oauth-toolkit#2001": "open",
     "django-oscar/django-oscar#4659": "open",
-    "django-oscar/django-oscar#4660": "open",
+    "django-oscar/django-oscar#4660": "merged",
     "django-wiki/django-wiki#1432": "closed",
     "django-wiki/django-wiki#1433": "open",
     "django/django#22533": "open",
