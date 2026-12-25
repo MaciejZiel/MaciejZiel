@@ -40,6 +40,7 @@
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
     "wger-project/wger#2630": false,
+    "wger-project/wger#2654": false,
     "zenml-io/zenml#5577": false
   },
   "discovered": {
@@ -187,7 +188,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-24T14:38:33Z",
+        "pushed": "2026-12-25T13:44:12Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -205,16 +206,16 @@
     },
     "repos": [
       {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
         "name": "MaciejZiel",
         "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
       {
         "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
@@ -323,22 +324,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 7010,
-      "at": "2026-12-24T17:14:46.819766+00:00",
+      "aircraft": 5601,
+      "at": "2026-12-25T14:36:22.915313+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-24T17:14:46.819766+00:00",
-      "downloads": 1765
+      "at": "2026-12-25T14:36:22.915313+00:00",
+      "downloads": 1874
     },
     "reroute": {
-      "at": "2026-12-24T17:14:46.819766+00:00",
-      "on_time": 0.7884980613760106,
-      "vehicles": 653,
+      "at": "2026-12-25T14:36:22.915313+00:00",
+      "on_time": 0.813325179561492,
+      "vehicles": 870,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-24T17:14:46.819766+00:00",
+      "at": "2026-12-25T14:36:22.915313+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -614,6 +615,10 @@
       "result": "LOAD INGREDIENT IMAGES WITH THE INGREDIENT OVERVIEW",
       "title": "Load ingredient images with the ingredient overview"
     },
+    "wger-project/wger#2654": {
+      "result": "RESET THE ROUTINE CACHE WITH ONE QUERY",
+      "title": "Reset the routine cache with one query"
+    },
     "zenml-io/zenml#5577": {
       "result": "LOAD MODEL VERSION LINK RELATIONS IN THE LIST QUERIES",
       "title": "Load model version link relations in the list queries"
@@ -687,6 +692,7 @@
     "spiral-project/ihatemoney#1489": "open",
     "tconbeer/harlequin#1261": "open",
     "wger-project/wger#2630": "open",
+    "wger-project/wger#2654": "open",
     "zenml-io/zenml#5577": "open"
   },
   "pypi": {
