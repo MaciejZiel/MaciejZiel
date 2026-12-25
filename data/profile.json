@@ -173,6 +173,13 @@
       "text": "ingredient overview loaded each image on its own (20 rows: 22 → 2 queries)"
     },
     {
+      "repo": "wger-project/wger",
+      "number": 2654,
+      "project": "WGER",
+      "result": "32→1 QUERIES",
+      "text": "saving a workout log walked every day and slot of the routine to clear its cache (32 → 1 queries)"
+    },
+    {
       "repo": "mlflow/mlflow",
       "number": 28458,
       "project": "MLFLOW",
