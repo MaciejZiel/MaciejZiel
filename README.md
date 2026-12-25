@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 860 vehicles on the map); contrail (delayed); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.5.0, 1 874 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 860 vehicles on the map); contrail (live, 6 152 aircraft in the air); gravity_studio (live, 0.984 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.5.0, 1 874 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -110,12 +110,12 @@ Plus [41 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apubl
 
 <p align="center">
   <a href="https://github.com/MaciejZiel?tab=repositories"><img src="./assets/btn/depot.svg" height="40" alt="All repositories" /></a>
+  <a href="https://github.com/MaciejZiel/verso"><img src="./assets/btn/repo-verso.svg" height="40" alt="verso: Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV" /></a>
   <a href="https://github.com/MaciejZiel/nplusone-side-by-side"><img src="./assets/btn/repo-nplusone-side-by-side.svg" height="40" alt="nplusone-side-by-side: The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap" /></a>
   <a href="https://github.com/MaciejZiel/pytest-queryguard-action"><img src="./assets/btn/repo-pytest-queryguard-action.svg" height="40" alt="pytest-queryguard-action: GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning" /></a>
   <a href="https://status.maciejzielinski.dev"><img src="./assets/btn/repo-server-status.svg" height="40" alt="server-status: Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite." /></a>
   <a href="https://github.com/MaciejZiel/plan-bot"><img src="./assets/btn/repo-plan-bot.svg" height="40" alt="plan-bot: Discord and Telegram bot for university timetables from iCalendar (ICS) links or files: next class, reminders, change alerts. Live on Discord" /></a>
   <a href="https://github.com/MaciejZiel/gtfs-rt-kit"><img src="./assets/btn/repo-gtfs-rt-kit.svg" height="40" alt="gtfs-rt-kit: Typed Python client and toolkit for GTFS-Realtime feeds and static GTFS schedules" /></a>
-  <a href="https://github.com/MaciejZiel/verso"><img src="./assets/btn/repo-verso.svg" height="40" alt="verso: Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV" /></a>
   <a href="https://github.com/MaciejZiel/receipt-inflation-index"><img src="./assets/btn/repo-receipt-inflation-index.svg" height="40" alt="receipt-inflation-index: " /></a>
 </p>
 

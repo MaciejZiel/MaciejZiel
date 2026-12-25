@@ -207,6 +207,12 @@
     },
     "repos": [
       {
+        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
+        "homepage": "",
+        "name": "verso",
+        "url": "https://github.com/MaciejZiel/verso"
+      },
+      {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
         "name": "MaciejZiel",
@@ -267,12 +273,6 @@
         "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       },
       {
-        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
-        "homepage": "",
-        "name": "verso",
-        "url": "https://github.com/MaciejZiel/verso"
-      },
-      {
         "description": "",
         "homepage": "",
         "name": "receipt-inflation-index",
@@ -325,22 +325,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5995,
-      "at": "2026-12-25T15:56:23.311331+00:00",
-      "ok": false
+      "aircraft": 6152,
+      "at": "2026-12-25T17:14:12.018490+00:00",
+      "ok": true
     },
     "queryguard": {
-      "at": "2026-12-25T15:56:23.311331+00:00",
+      "at": "2026-12-25T17:14:12.018490+00:00",
       "downloads": 1874
     },
     "reroute": {
-      "at": "2026-12-25T15:56:23.311331+00:00",
-      "on_time": 0.8015265753687033,
+      "at": "2026-12-25T17:14:12.018490+00:00",
+      "on_time": 0.7925740521233385,
       "vehicles": 860,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-25T15:56:23.311331+00:00",
+      "at": "2026-12-25T17:14:12.018490+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
