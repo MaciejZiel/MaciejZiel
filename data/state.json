@@ -34,6 +34,7 @@
     "mediacms-io/mediacms#1678": false,
     "mjhea0/awesome-flask#59": false,
     "mlflow/mlflow#28458": false,
+    "opencve/opencve#856": false,
     "pallets-eco/flask-admin#3029": false,
     "pygments/pygments#3569": false,
     "smithyhq/sqladmin#1201": true,
@@ -188,7 +189,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-25T13:44:12Z",
+        "pushed": "2026-12-25T15:24:21Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -212,16 +213,22 @@
         "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
         "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
         "homepage": "",
         "name": "nplusone-side-by-side",
         "url": "https://github.com/MaciejZiel/nplusone-side-by-side"
+      },
+      {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
       {
         "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
@@ -284,12 +291,6 @@
         "url": "https://github.com/MaciejZiel/quantum_orbital_visualizer"
       },
       {
-        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
-        "name": "pytest-queryguard-action",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
-      },
-      {
         "description": "PostgreSQL schema health checks in pytest: unindexed foreign keys, duplicate indexes, missing primary keys, int4 overflow, with the fix SQL",
         "homepage": "https://pypi.org/project/pytest-pghealth/",
         "name": "pytest-pghealth",
@@ -324,22 +325,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5625,
-      "at": "2026-12-25T14:37:27.992501+00:00",
+      "aircraft": 5986,
+      "at": "2026-12-25T15:54:59.034271+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-25T14:37:27.992501+00:00",
+      "at": "2026-12-25T15:54:59.034271+00:00",
       "downloads": 1874
     },
     "reroute": {
-      "at": "2026-12-25T14:37:27.992501+00:00",
-      "on_time": 0.8134332046940222,
-      "vehicles": 869,
+      "at": "2026-12-25T15:54:59.034271+00:00",
+      "on_time": 0.801262517152248,
+      "vehicles": 863,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-25T14:37:27.992501+00:00",
+      "at": "2026-12-25T15:54:59.034271+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -567,6 +568,10 @@
       "result": "LOAD TOPIC CATEGORIES WITH THE TOPIC LISTS",
       "title": "Load topic categories with the topic lists"
     },
+    "opencve/opencve#856": {
+      "result": "LOAD THE ORGANIZATIONS OF A USER WITH ONE QUERY",
+      "title": "Load the organizations of a user with one query"
+    },
     "pallets-eco/flask-admin#3029": {
       "result": "QUERY RELATION CHOICES ONCE PER PAGE IN THE EDITABLE LIST VIEW",
       "title": "Query relation choices once per page in the editable list view"
@@ -680,6 +685,7 @@
     "mlflow/mlflow#28458": "open",
     "mlflow/mlflow#28459": "closed",
     "nitely/Spirit#355": "merged",
+    "opencve/opencve#856": "open",
     "pallets-eco/flask-admin#3029": "open",
     "pretix/pretix#6856": "merged",
     "pretix/pretix#6915": "merged",
@@ -696,6 +702,6 @@
     "zenml-io/zenml#5577": "open"
   },
   "pypi": {
-    "pytest-queryguard": "1.4.0"
+    "pytest-queryguard": "1.5.0"
   }
 }
