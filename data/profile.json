@@ -180,6 +180,13 @@
       "text": "saving a workout log walked every day and slot of the routine to clear its cache (32 → 1 queries)"
     },
     {
+      "repo": "opencve/opencve",
+      "number": 856,
+      "project": "OPENCVE",
+      "result": "8→2 QUERIES",
+      "text": "every page of a signed-in user loaded each organization on its own (3 organizations: 8 → 2 queries)"
+    },
+    {
       "repo": "mlflow/mlflow",
       "number": 28458,
       "project": "MLFLOW",
