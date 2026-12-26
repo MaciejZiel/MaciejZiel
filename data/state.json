@@ -36,7 +36,6 @@
     "mlflow/mlflow#28458": false,
     "opencve/opencve#856": false,
     "pallets-eco/flask-admin#3029": false,
-    "pygments/pygments#3569": false,
     "smithyhq/sqladmin#1201": true,
     "spiral-project/ihatemoney#1489": false,
     "tconbeer/harlequin#1261": false,
@@ -325,22 +324,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 6152,
-      "at": "2026-12-25T17:14:12.018490+00:00",
+      "aircraft": 9950,
+      "at": "2026-12-26T16:19:12.603332+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-25T17:14:12.018490+00:00",
-      "downloads": 1874
+      "at": "2026-12-26T16:19:12.603332+00:00",
+      "downloads": 2125
     },
     "reroute": {
-      "at": "2026-12-25T17:14:12.018490+00:00",
-      "on_time": 0.7925740521233385,
-      "vehicles": 860,
+      "at": "2026-12-26T16:19:12.603332+00:00",
+      "on_time": 0.7777223209182333,
+      "vehicles": 856,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-25T17:14:12.018490+00:00",
+      "at": "2026-12-26T16:19:12.603332+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -689,7 +688,7 @@
     "pallets-eco/flask-admin#3029": "open",
     "pretix/pretix#6856": "merged",
     "pretix/pretix#6915": "merged",
-    "pygments/pygments#3569": "open",
+    "pygments/pygments#3569": "merged",
     "pytest-dev/pytest#15164": "merged",
     "smithyhq/sqladmin#1173": "merged",
     "smithyhq/sqladmin#1182": "merged",
