@@ -206,16 +206,16 @@
     },
     "repos": [
       {
-        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
-        "homepage": "",
-        "name": "verso",
-        "url": "https://github.com/MaciejZiel/verso"
-      },
-      {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
         "name": "MaciejZiel",
         "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
+        "homepage": "",
+        "name": "verso",
+        "url": "https://github.com/MaciejZiel/verso"
       },
       {
         "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
@@ -324,22 +324,22 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 9950,
-      "at": "2026-12-26T16:19:12.603332+00:00",
+      "aircraft": 10036,
+      "at": "2026-12-27T16:57:25.399098+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-26T16:19:12.603332+00:00",
-      "downloads": 2125
+      "at": "2026-12-27T16:57:25.399098+00:00",
+      "downloads": 2184
     },
     "reroute": {
-      "at": "2026-12-26T16:19:12.603332+00:00",
-      "on_time": 0.7777223209182333,
-      "vehicles": 856,
+      "at": "2026-12-27T16:57:25.399098+00:00",
+      "on_time": 0.7438364876964401,
+      "vehicles": 861,
       "window_min": 120
     },
     "undercut": {
-      "at": "2026-12-26T16:19:12.603332+00:00",
+      "at": "2026-12-27T16:57:25.399098+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,

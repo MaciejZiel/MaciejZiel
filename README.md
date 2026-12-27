@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 856 vehicles on the map); contrail (live, 9 950 aircraft in the air); gravity_studio (live, 0.983 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.5.0, 2 125 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 861 vehicles on the map); contrail (live, 10 036 aircraft in the air); gravity_studio (live, 0.983 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.5.0, 2 184 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
   <a href="https://reroute.maciejzielinski.dev/3d">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/line-reroute-mobile.svg" />
-    <img src="./assets/line-reroute.svg" width="100%" alt="Reroute: Warsaw trams and buses, live on a 3D map, with new positions every 10 seconds. 856 vehicles on the map. The board shows the Palace of Culture and the city at night while a tram and a bus drive past." />
+    <img src="./assets/line-reroute.svg" width="100%" alt="Reroute: Warsaw trams and buses, live on a 3D map, with new positions every 10 seconds. 861 vehicles on the map. The board shows the Palace of Culture and the city at night while a tram and a bus drive past." />
   </picture>
   </a>
 </p>
