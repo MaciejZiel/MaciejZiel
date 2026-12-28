@@ -34,7 +34,6 @@
     "mediacms-io/mediacms#1678": false,
     "mjhea0/awesome-flask#59": false,
     "mlflow/mlflow#28458": false,
-    "opencve/opencve#856": false,
     "pallets-eco/flask-admin#3029": false,
     "smithyhq/sqladmin#1201": true,
     "spiral-project/ihatemoney#1489": false,
@@ -206,16 +205,28 @@
     },
     "repos": [
       {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
+        "description": "Personal portfolio website built with Vite, React and TypeScript",
+        "homepage": "https://maciejzielinski.dev",
+        "name": "maciej-zielinski-portfolio",
+        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       },
       {
         "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
         "homepage": "",
         "name": "verso",
         "url": "https://github.com/MaciejZiel/verso"
+      },
+      {
+        "description": "",
+        "homepage": "",
+        "name": "receipt-inflation-index",
+        "url": "https://github.com/MaciejZiel/receipt-inflation-index"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "The same N+1 queries on PostgreSQL, checked by pytest-queryguard and Rowtrap",
@@ -266,18 +277,6 @@
         "url": "https://github.com/MaciejZiel/gtfs-rt-kit"
       },
       {
-        "description": "Personal portfolio website built with Vite, React and TypeScript",
-        "homepage": "https://maciejzielinski.dev",
-        "name": "maciej-zielinski-portfolio",
-        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
-      },
-      {
-        "description": "",
-        "homepage": "",
-        "name": "receipt-inflation-index",
-        "url": "https://github.com/MaciejZiel/receipt-inflation-index"
-      },
-      {
         "description": "Formula 1 stats, race analytics and predictions (Django + Next.js, event-driven modular monolith)",
         "homepage": "https://undercut.maciejzielinski.dev",
         "name": "undercut",
@@ -324,22 +323,20 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10036,
-      "at": "2026-12-27T16:57:25.399098+00:00",
+      "aircraft": 9057,
+      "at": "2026-12-28T20:48:50.734141+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-27T16:57:25.399098+00:00",
-      "downloads": 2184
+      "at": "2026-12-28T20:48:50.734141+00:00",
+      "downloads": 2221
     },
     "reroute": {
-      "at": "2026-12-27T16:57:25.399098+00:00",
-      "on_time": 0.7438364876964401,
-      "vehicles": 861,
-      "window_min": 120
+      "at": "2026-12-28T20:48:50.734141+00:00",
+      "vehicles": 0
     },
     "undercut": {
-      "at": "2026-12-27T16:57:25.399098+00:00",
+      "at": "2026-12-28T20:48:50.734141+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -684,7 +681,7 @@
     "mlflow/mlflow#28458": "open",
     "mlflow/mlflow#28459": "closed",
     "nitely/Spirit#355": "merged",
-    "opencve/opencve#856": "open",
+    "opencve/opencve#856": "merged",
     "pallets-eco/flask-admin#3029": "open",
     "pretix/pretix#6856": "merged",
     "pretix/pretix#6915": "merged",
