@@ -69,7 +69,7 @@
   "upstream": [
     {
       "repo": "django/django",
-      "number": 22533,
+      "number": 22609,
       "project": "DJANGO",
       "result": "83→4 QUERIES",
       "text": "editable admin lists fetched the same foreign key choices again for every row (80 rows: 83 → 4 queries)"
