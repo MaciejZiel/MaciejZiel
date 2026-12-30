@@ -951,6 +951,8 @@ def metric_of(line: dict, state: dict, today: dt.date | None = None) -> tuple[st
             return None
         return grouped(m["aircraft"]), ("AIRCRAFT IN THE AIR", "AIRCRAFT"), checked
     if lid == "reroute":
+        if not m["vehicles"]:
+            return None  # the city's feed is down; "0 vehicles" says nothing about the app
         second = (
             (f"{round(m['on_time'] * 100)}% ON TIME, LAST {window(m['window_min'])}", f"{round(m['on_time'] * 100)}% ON TIME")
             if "on_time" in m and "window_min" in m
