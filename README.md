@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 0 vehicles on the map); contrail (live, 9 944 aircraft in the air); gravity_studio (live, 0.983 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.5.0, 2 244 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live, 0 vehicles on the map); contrail (live, 5 071 aircraft in the air); gravity_studio (live, 0.983 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.5.0, 2 299 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
