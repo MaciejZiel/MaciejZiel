@@ -190,7 +190,7 @@
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
-        "pushed": "2026-12-30T01:39:47Z",
+        "pushed": "2026-12-30T12:05:44Z",
         "repo": "MaciejZiel/pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
       },
@@ -212,6 +212,12 @@
         "homepage": "",
         "name": "MaciejZiel",
         "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
+        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
+        "name": "pytest-queryguard-action",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
       },
       {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
@@ -248,12 +254,6 @@
         "homepage": "",
         "name": "receipt-inflation-index",
         "url": "https://github.com/MaciejZiel/receipt-inflation-index"
-      },
-      {
-        "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/ci.html",
-        "name": "pytest-queryguard-action",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard-action"
       },
       {
         "description": "Self-hosted status page for a home server: service checks and uptime history, plus a token-protected administrator view for host metrics. Stdlib Python, SQLite.",
@@ -326,20 +326,20 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 5071,
-      "at": "2026-12-30T09:44:00.850504+00:00",
+      "aircraft": 6902,
+      "at": "2026-12-30T12:50:16.418937+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-30T09:44:00.850504+00:00",
+      "at": "2026-12-30T12:50:16.418937+00:00",
       "downloads": 2299
     },
     "reroute": {
-      "at": "2026-12-30T09:44:00.850504+00:00",
+      "at": "2026-12-30T12:50:16.418937+00:00",
       "vehicles": 0
     },
     "undercut": {
-      "at": "2026-12-30T09:44:00.850504+00:00",
+      "at": "2026-12-30T12:50:16.418937+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -706,6 +706,6 @@
     "zenml-io/zenml#5577": "open"
   },
   "pypi": {
-    "pytest-queryguard": "1.5.0"
+    "pytest-queryguard": "1.6.0"
   }
 }
