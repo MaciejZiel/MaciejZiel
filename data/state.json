@@ -14,7 +14,6 @@
     "dj-stripe/dj-stripe#2268": false,
     "django-commons/django-polymorphic#933": false,
     "django-commons/django-push-notifications#839": false,
-    "django-commons/django-silk#947": false,
     "django-commons/django-simple-history#1678": true,
     "django-extensions/django-extensions#2021": false,
     "django-notifications/django-notifications#419": false,
@@ -208,6 +207,18 @@
     },
     "repos": [
       {
+        "description": "Personal portfolio website built with Vite, React and TypeScript",
+        "homepage": "https://maciejzielinski.dev",
+        "name": "maciej-zielinski-portfolio",
+        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
+      },
+      {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
@@ -236,18 +247,6 @@
         "homepage": "https://pypi.org/project/pytest-pghealth/",
         "name": "pytest-pghealth",
         "url": "https://github.com/MaciejZiel/pytest-pghealth"
-      },
-      {
-        "description": "Personal portfolio website built with Vite, React and TypeScript",
-        "homepage": "https://maciejzielinski.dev",
-        "name": "maciej-zielinski-portfolio",
-        "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
-      },
-      {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
         "description": "GitHub Action: run pytest with pytest-queryguard and upload N+1 query findings to code scanning",
@@ -326,20 +325,20 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 10404,
-      "at": "2026-12-30T17:40:09.409554+00:00",
-      "ok": true
+      "aircraft": 5978,
+      "at": "2026-12-31T00:52:32.661881+00:00",
+      "ok": false
     },
     "queryguard": {
-      "at": "2026-12-30T17:40:09.409554+00:00",
+      "at": "2026-12-31T00:52:32.661881+00:00",
       "downloads": 2299
     },
     "reroute": {
-      "at": "2026-12-30T17:40:09.409554+00:00",
+      "at": "2026-12-31T00:52:32.661881+00:00",
       "vehicles": 0
     },
     "undercut": {
-      "at": "2026-12-30T17:40:09.409554+00:00",
+      "at": "2026-12-31T00:52:32.661881+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -654,7 +653,7 @@
     "django-commons/django-debug-toolbar#2550": "merged",
     "django-commons/django-polymorphic#933": "open",
     "django-commons/django-push-notifications#839": "open",
-    "django-commons/django-silk#947": "open",
+    "django-commons/django-silk#947": "merged",
     "django-commons/django-simple-history#1678": "open",
     "django-extensions/django-extensions#2021": "open",
     "django-guardian/django-guardian#1080": "merged",
