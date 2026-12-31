@@ -207,10 +207,10 @@
     },
     "repos": [
       {
-        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
-        "homepage": "",
-        "name": "MaciejZiel",
-        "url": "https://github.com/MaciejZiel/MaciejZiel"
+        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
+        "homepage": "https://maciejziel.github.io/verso/",
+        "name": "verso",
+        "url": "https://github.com/MaciejZiel/verso"
       },
       {
         "description": "Personal portfolio website built with Vite, React and TypeScript",
@@ -219,16 +219,16 @@
         "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
       },
       {
+        "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
+        "homepage": "",
+        "name": "MaciejZiel",
+        "url": "https://github.com/MaciejZiel/MaciejZiel"
+      },
+      {
         "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
         "homepage": "https://maciejziel.github.io/pytest-queryguard/",
         "name": "pytest-queryguard",
         "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
-        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
-        "homepage": "https://maciejziel.github.io/verso/",
-        "name": "verso",
-        "url": "https://github.com/MaciejZiel/verso"
       },
       {
         "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
@@ -325,20 +325,20 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 7853,
-      "at": "2026-12-31T14:32:37.281174+00:00",
+      "aircraft": 9220,
+      "at": "2026-12-31T17:52:10.560374+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-31T14:32:37.281174+00:00",
+      "at": "2026-12-31T17:52:10.560374+00:00",
       "downloads": 2435
     },
     "reroute": {
-      "at": "2026-12-31T14:32:37.281174+00:00",
+      "at": "2026-12-31T17:52:10.560374+00:00",
       "vehicles": 0
     },
     "undercut": {
-      "at": "2026-12-31T14:32:37.281174+00:00",
+      "at": "2026-12-31T17:52:10.560374+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
