@@ -44,7 +44,7 @@ MUTED = "#8b9991"
 LIME = "#c8f958"
 GOLD = "#f2d76b"
 CORAL = "#f07887"
-MINT = "#7be4b8"
+MINT = "#e2ffa3"
 # For pinned repositories that data/profile.json has no colour for.
 AUTO_COLORS = ["#f5a97f", "#9ad1d4", "#b8e986", "#f3a6c8"]
 
