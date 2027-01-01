@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg" />
-    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live); contrail (live, 8 342 aircraft in the air); gravity_studio (live, 0.983 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.6.0, 2 435 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
+    <img src="./assets/hero.svg" width="100%" alt="Departure board: Maciej Zieliński, Python backend engineer in Warsaw. Lines: Reroute (live); contrail (live, 8 385 aircraft in the air); gravity_studio (live, 0.983 AU earth to the sun); pgqueue (v0.1.0); pytest-queryguard (v1.6.0, 2 447 downloads from pypi); undercut (live, 1 172 f1 races in the data). A ticker scrolls through upstream fixes." />
   </picture>
 </p>
 
@@ -48,7 +48,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/upstream-mobile.svg" />
-    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 27 merged, 40 in review." />
+    <img src="./assets/upstream.svg" width="100%" alt="Arrivals board of my pull requests to other projects: 27 merged, 41 in review." />
   </picture>
 </p>
 
@@ -85,7 +85,7 @@
 - [django-organizations #323](https://github.com/bennylope/django-organizations/pull/323): `organization_users` tag loads users in the same query.
 - [django-import-export #2255](https://github.com/django-import-export/django-import-export/pull/2255): Export prefetched querysets with iterator(chunk\_size).
 
-Plus [38 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
+Plus [39 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3AMaciejZiel+-user%3AMaciejZiel&type=pullrequests).
 
 **Issues I opened**
 

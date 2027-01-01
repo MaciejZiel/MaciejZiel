@@ -24,6 +24,7 @@
     "dpgaspar/Flask-AppBuilder#2503": false,
     "ephios-dev/ephios#2005": false,
     "galaxyproject/galaxy#25459": false,
+    "getredash/redash#7995": false,
     "gunthercox/ChatterBot#2512": false,
     "janeczku/calibre-web#3791": false,
     "jowilf/starlette-admin#970": false,
@@ -207,28 +208,28 @@
     },
     "repos": [
       {
-        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
-        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
-        "name": "pytest-queryguard",
-        "url": "https://github.com/MaciejZiel/pytest-queryguard"
-      },
-      {
         "description": "Profile README: a live departure board of my apps and my fixes in other projects, rebuilt daily by GitHub Actions",
         "homepage": "",
         "name": "MaciejZiel",
         "url": "https://github.com/MaciejZiel/MaciejZiel"
       },
       {
-        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
-        "homepage": "https://maciejziel.github.io/verso/",
-        "name": "verso",
-        "url": "https://github.com/MaciejZiel/verso"
-      },
-      {
         "description": "Personal portfolio website built with Vite, React and TypeScript",
         "homepage": "https://maciejzielinski.dev",
         "name": "maciej-zielinski-portfolio",
         "url": "https://github.com/MaciejZiel/maciej-zielinski-portfolio"
+      },
+      {
+        "description": "pytest plugin that catches N+1 queries and enforces query budgets for SQLAlchemy 2 and Django (sync, async, FastAPI)",
+        "homepage": "https://maciejziel.github.io/pytest-queryguard/",
+        "name": "pytest-queryguard",
+        "url": "https://github.com/MaciejZiel/pytest-queryguard"
+      },
+      {
+        "description": "Text editor for GNOME with a live preview for Markdown, JSON, YAML, TOML, XML and CSV",
+        "homepage": "https://maciejziel.github.io/verso/",
+        "name": "verso",
+        "url": "https://github.com/MaciejZiel/verso"
       },
       {
         "description": "Hydrogen-like atomic orbitals in 3D: a PySide6 + ModernGL desktop app that samples the exact wavefunctions",
@@ -325,20 +326,20 @@
   },
   "metrics": {
     "contrail": {
-      "aircraft": 8342,
-      "at": "2027-01-01T18:10:34.865495+00:00",
+      "aircraft": 8385,
+      "at": "2027-01-01T19:00:04.408250+00:00",
       "ok": true
     },
     "queryguard": {
-      "at": "2026-12-31T17:52:10.560374+00:00",
-      "downloads": 2435
+      "at": "2027-01-01T19:00:04.408250+00:00",
+      "downloads": 2447
     },
     "reroute": {
-      "at": "2027-01-01T18:10:34.865495+00:00",
+      "at": "2027-01-01T19:00:04.408250+00:00",
       "vehicles": 0
     },
     "undercut": {
-      "at": "2027-01-01T18:10:34.865495+00:00",
+      "at": "2027-01-01T19:00:04.408250+00:00",
       "leader": "ANT",
       "races": 1172,
       "season": 2026,
@@ -514,6 +515,10 @@
       "result": "LOAD EXPORTED JOBS' RELATIONSHIPS IN BULK",
       "title": "Load exported jobs' relationships in bulk"
     },
+    "getredash/redash#7995": {
+      "result": "LOAD USERS TOGETHER WITH THE ALERT AND QUERY SNIPPET LISTS",
+      "title": "Load users together with the alert and query snippet lists"
+    },
     "gunthercox/ChatterBot#2512": {
       "result": "LOAD STATEMENT TAGS IN FILTER() WITH ONE QUERY PER PAGE",
       "title": "Load statement tags in filter() with one query per page"
@@ -674,6 +679,7 @@
     "flaskbb/flaskbb#770": "merged",
     "galaxyproject/galaxy#25378": "merged",
     "galaxyproject/galaxy#25459": "open",
+    "getredash/redash#7995": "open",
     "gunthercox/ChatterBot#2512": "open",
     "janeczku/calibre-web#3791": "open",
     "jowilf/starlette-admin#970": "open",
