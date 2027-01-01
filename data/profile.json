@@ -187,6 +187,13 @@
       "text": "every page of a signed-in user loaded each organization on its own (3 organizations: 8 → 2 queries)"
     },
     {
+      "repo": "getredash/redash",
+      "number": 7995,
+      "project": "REDASH",
+      "result": "24→4 QUERIES",
+      "text": "alert and query snippet lists loaded each user on its own (10 alerts: 24 → 4 queries)"
+    },
+    {
       "repo": "mlflow/mlflow",
       "number": 28458,
       "project": "MLFLOW",
